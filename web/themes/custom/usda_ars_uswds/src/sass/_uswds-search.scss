@@ -1,0 +1,132 @@
+.block-facets {
+    h2 {
+      text-align: center;
+    }
+  
+    ul {
+      list-style-type: none; /* Remove list bullets */
+      padding: 0;
+      margin: 0;
+    }
+  
+    .facet-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #ccc;
+  
+      &:last-child {
+        margin-bottom: 0;
+      }
+  
+      .facets-checkbox {
+        margin-right: 10px;
+      }
+  
+      label {
+        cursor: pointer;
+        padding: 5px;
+      }
+  
+      a {
+      
+      }
+  
+      input:checked + label {
+        font-weight: bold;
+        color: #007bff;
+      }
+    }
+  }
+  
+  .block-views-blockaris-public-data-projects-search-block {
+    h2 {
+      border-bottom: 5px solid #075211;
+      padding-bottom: 5px;
+      color: #333;
+      text-align: center;
+    }
+  }
+  
+  .views-exposed-form {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 100%;
+    background-color: #d8f5dc;
+    border: 1px solid #ccc;
+    padding: 20px;
+    box-sizing: border-box;
+    margin-bottom: 25px;
+  
+    .form-item {
+      flex: 1;
+      margin-bottom: 10px;
+  
+      .usa-label {
+        display: block;
+        font-weight: bold;
+      }
+  
+      .form-text {
+        width: calc(100% - 120px);
+        padding: 8px;
+        font-size: 16px;
+        border: 1px solid #ccc;
+        box-sizing: border-box;
+      }
+  
+      .form-actions {
+        flex: 0 0 auto;
+        margin-left: 10px;
+      }
+  
+      .form-submit {
+        padding: 10px 20px;
+        background-color: #007bff;
+        color: #fff;
+        border: none;
+        cursor: pointer;
+        font-size: 16px;
+  
+        &:hover {
+          background-color: #0056b3;
+        }
+      }
+    }
+  }
+  
+  .item-list {
+    li {
+      list-style-type: none; /* Remove list bullets */
+      hr {
+        border: none;
+        border-top: 1px solid #ccc;
+        margin: 10px 0;
+      }
+  
+      .views-field-prj-title {
+        margin-bottom: 10px;
+  
+        a {
+          color: #007bff;
+          text-decoration: none;
+          font-weight: bold;
+          display: inline-block;
+          transition: color 0.3s ease;
+  
+          .field-content {
+            font-size: 18px;
+            line-height: 1.5;
+          }
+  
+          &:hover {
+            color: #0056b3;
+          }
+        }
+      }
+    }
+  }
+  

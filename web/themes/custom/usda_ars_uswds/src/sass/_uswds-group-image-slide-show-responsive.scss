@@ -1,0 +1,73 @@
+@media only screen and (max-width: 844px) {
+    ul.quicktabs-tabs {        
+        li {
+            a {
+        text-decoration: none;
+        color: #000;
+        text-transform: uppercase;
+        font-size: 29px;
+        padding: 25px 26px;
+       }
+      }  
+    }
+}
+
+@media only screen and (max-width: 768px) {
+
+    ul.quicktabs-tabs {
+        li { 
+            a {
+                padding: 25px 10px;
+            }
+        }
+     }
+}
+
+
+@media only screen and (max-width: 480px) {
+
+    .quicktabs-main {
+        .img-slider {
+        position: relative;
+        float: left;
+        padding: 10px;
+        min-width: 100%;
+        width: 100%;
+        }
+
+    }
+
+    ul.quicktabs-tabs {
+        float: left;
+        width: 100%;
+        padding: 0px;
+        border-bottom: 0px solid #000;
+
+        li {
+            position: relative;
+            width: 100%;
+            float: left;
+            :before {
+                display: none;
+            }
+
+            a {
+                padding: 11px 10px;
+                display: block;
+                text-align: center;
+                background: #ddd;
+                font-size: 18px;
+            }
+
+            .active a {
+                background: #6c9a66;
+                border-radius: 6px;
+                border: 0px solid #000;
+                color: #fff;               
+
+                 
+            }
+        }
+
+    }
+}

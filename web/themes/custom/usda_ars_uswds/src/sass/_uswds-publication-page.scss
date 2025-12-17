@@ -1,0 +1,274 @@
+.node-type-pubs {
+	.views-row {
+		font-family: Arial, sans-serif;
+		line-height: 1.6;
+
+		.views-field {
+			margin-bottom: 10px;
+		}
+
+		.views-label {
+			font-weight: bold;
+			color: #333;
+		}
+
+		.field-content {
+			color: #666;
+		}
+
+		.views-field-pub-summary,
+		.views-field-pub-abstract {
+			margin-top: 15px;
+
+			strong {
+				display: block;
+				margin-bottom: 5px;
+				color: #222;
+			}
+		}
+	}
+
+	.block-facet-blockpublication-year {
+		align-items: center;
+		flex-wrap: wrap;
+		width: fit-content;
+		position: relative;
+		top: -55px;
+		padding-left: 20px;
+		display: flex;
+		left: 150px;
+
+		h2 {
+			margin-right: 20px;
+			text-align: left;
+		}
+	}
+
+	.facets-widget-dropdown {
+		position: relative;
+		display: inline-block;
+		width: 200px;
+		height: 40px;
+		margin-right: 20px;
+		border: 1px solid gray;
+		background-color: #f9f9f9;
+
+		.item-list__dropdown {
+			display: block;
+			position: absolute;
+			background-color: #f9f9f9;
+			min-width: 160px;
+			box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+			border: 1px solid gray; // Gray border
+			z-index: 1;
+			padding: 0;
+			margin: 0;
+
+			li {
+				padding: 12px 16px;
+				cursor: pointer;
+				list-style: none;
+
+				a {
+					text-decoration: none;
+					color: black;
+					display: block;
+				}
+
+				&:hover,
+				&:focus {
+					background-color: #ddd;
+				}
+			}
+		}
+
+		.facets-dropdown {
+			padding: 10px;
+			font-size: 16px;
+			border: 1px solid gray;
+			background-color: #f9f9f9;
+			width: 100%;
+			height: 100%;
+		}
+	}
+
+	#facet_publication_year_label {
+		margin-top: 10px;
+		font-size: 16px;
+	}
+
+	.location-pubs-block-container {
+		padding: 20px;
+
+		// Styling for the header
+		header {
+			margin-top: 10px;
+			line-height: 1.5;
+			font-size: 16px;
+			text-decoration: none;
+
+			a {
+				text-decoration: none;
+				color: blue;
+				display: inline-block;
+				float: right;
+				padding: 10px 20px;
+				margin-top: 10px;
+				background-color: #007bff;
+				color: #ffffff;
+				border: none;
+				border-radius: 4px;
+				cursor: pointer;
+				text-align: center;
+				font-size: 14px;
+				transition: background-color 0.3s;
+				background-color: green;
+				color: #fff;
+
+				&:hover {
+					background-color: green;
+					text-decoration: none;
+					color: #fff;
+				}
+			}
+		}
+	}
+
+	.usa-table {
+		thead {
+			th {
+				a {
+					text-decoration: none;
+					color: inherit;
+
+					&:hover,
+					&:focus {
+						text-decoration: none;
+					}
+				}
+			}
+		}
+
+		tbody {
+			tr {
+				td {
+					&.views-field-pub-title {
+						a {
+							text-decoration: underline;
+
+							&:hover,
+							&:focus {
+								text-decoration: underline;
+							}
+						}
+					}
+
+					&.views-field-pub-doi {
+						vertical-align: middle;
+
+						a {
+							font-size: 0px;
+							display: flex;
+							justify-content: center;
+
+							&::after {
+								content: "";
+								background-image: url(../../img/documents-icon.jpg);
+								background-size: 100% 100%;
+								height: 30px;
+								width: 30px;
+								display: block;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	.block-usda-ars-location-pubs-list-block {		
+
+		h2 {
+			text-align: center;
+			border-bottom: 5px solid green;
+			line-height: 20px;
+			padding-bottom: 10px; // Added to give some space between text and border
+			
+		}
+	}
+}
+
+.node-detail-page-align {
+
+	.views-field-nothing {
+		.field-content {
+			h3 {
+				color: black;
+				padding: 10px 10px 10px 0px;
+				font-size: 1em;
+
+				a {
+					color: #0071bc;
+				}
+			}
+		}
+	}
+
+	.pub_authors_list {
+		line-height: 25px;
+	}
+
+	.block-views-blockaris-public-data-pub-details-block {
+		.views-field {
+			line-height: 25px;
+		}
+
+		span {
+			font-size: 1rem;
+		}
+
+		p {
+			font-size: 1rem;
+		}
+
+		br {
+			display: block;
+			height: 0;
+			margin: 0;
+			padding: 0;
+			line-height: 0;
+		}
+	}
+
+	.views-exposed-form {
+		.usa-button {
+			background-color: green;
+			color: #fff;
+		}
+	}
+
+	.views-field {
+		line-height: 25px;
+	}
+
+	.views-field-prj-start-date {
+		padding-top: 20px;
+	}
+
+	.views-field-prj-objective {
+		padding-top: 20px;
+	}
+}
+
+.block-views-blockaris-public-data-pubs-list-block {
+	.item-list ul {
+		padding: 0px;
+	}
+}
+
+.publication-authors-container {
+	.pub_authors_list {
+		list-style: none;
+		padding-left: 0;
+	}
+}

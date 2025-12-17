@@ -1,0 +1,7 @@
+name: 'USDA ARS Software Download'
+type: module
+description: 'Manages software downloads, requiring webform submissions before download and access to media item detail page.'
+core_version_requirement: ^10
+package: Custom
+dependencies:
+  - webform:webform

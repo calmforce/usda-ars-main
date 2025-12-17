@@ -1,0 +1,58 @@
+# Migration configuration for USDA ARS group aliases.
+id: usda_create_location_pages_aliases
+label: 3 - USDA ARS Location Default Pages Aliases
+migration_group: post_migration_tasks
+audit: true
+migration_tags:
+  - Umbraco
+  - USDA ARS
+source:
+  plugin: usda_ars_location_nodes
+  constants:
+    langcode: 'en'
+    source_prefix: '/node/'
+    slash: '/'
+destination:
+  plugin: entity:path_alias
+process:
+  gid:
+    - plugin: migration_lookup
+      migration: usda_ars_migrate_locations
+      source: groupId
+      no_stub: true
+    - plugin: skip_on_empty
+      method: row
+      message: "Skipped the group: no map for gid"
+  node_id:
+    # Location Default Page Node ID
+    - plugin: migration_lookup
+      migration: usda_ars_create_location_pages
+      no_stub: true
+      source:
+        - groupId
+        - node_type
+    - plugin: skip_on_empty
+      method: row
+      message: "Skipped the group: no map for nodeId"
+  path:
+    plugin: concat
+    source:
+      - 'constants/source_prefix'
+      - "@node_id"
+  langcode: 'constants/langcode'
+  group_alias:
+    plugin: usda_ars_group_alias
+    source: '@gid'
+  node_suffix:
+    plugin: usda_ars_location_node_suffix
+    source: node_type
+  alias:
+    plugin: concat
+    source:
+      - '@group_alias'
+      - '@node_suffix'
+    delimiter: '/'
+dependencies:
+  enforced:
+    module:
+      - usda_ars_migrate

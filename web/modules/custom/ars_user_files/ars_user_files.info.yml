@@ -1,0 +1,7 @@
+name: USDA ARS User Files
+type: module
+description: 'Builds a list of files referenced in Umbraco HTML content and located in ARSUserFiles directory.'
+package: USDA ARS
+core_version_requirement: ^9 || ^10
+dependencies:
+  - drupal:migrate_plus

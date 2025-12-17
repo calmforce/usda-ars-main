@@ -1,0 +1,45 @@
+id: usda_ars_update_locations
+label: 1 - USDA ARS Update Locations from REE/ARIS
+migration_group: usda_ars_update_from_ree_aris
+
+audit: true
+
+# Define a forced module dependency. This will cause the migration definition to be reloaded,
+# when you uninstall and reinstall your custom module.
+dependencies:
+  enforced:
+    module:
+      - usda_ars_migrate
+
+source:
+  plugin: usda_ars_locations_update
+
+destination:
+  plugin: entity:group
+  overwrite_properties:
+    - field_research_leader
+    - field_leader_title
+    - field_phone
+    - field_fax
+    - field_email
+    - field_mission_statement
+    - field_address
+
+process:
+  id: nodeId
+  type:
+    plugin: usda_ars_group_type
+    source: location_type
+  'field_address/0/organization': facility_name
+  'field_address/0/address_line1': add_line_1
+  'field_address/0/address_line2': add_line_2
+  'field_address/0/locality': city
+  'field_address/0/administrative_area': state_code
+  'field_address/0/postal_code': postal_code
+  'field_address/0/country_code': country_code
+  field_research_leader: research_leader
+  field_leader_title: rl_title
+  field_phone: phone
+  field_fax: fax
+  field_email: email
+  field_mission_statement: mission_statement

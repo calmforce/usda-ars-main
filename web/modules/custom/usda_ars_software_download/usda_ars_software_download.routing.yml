@@ -1,0 +1,15 @@
+usda_ars_software_download.detail:
+  path: '/software/{media_id}'
+  defaults:
+    _controller: '\Drupal\usda_ars_software_download\Controller\SoftwareDetailController::content'
+    _title: 'Software Detail'
+  requirements:
+    _access: 'TRUE'  
+usda_ars_software_download.download:
+  path: '/download/{media_id}'
+  defaults:
+    _controller: '\Drupal\usda_ars_software_download\Controller\DownloadController::download'
+    _title: 'Download File'
+  requirements:
+    _access: 'TRUE'
+    media_id: \d+

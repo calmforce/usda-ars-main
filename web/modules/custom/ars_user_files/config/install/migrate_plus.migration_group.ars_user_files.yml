@@ -1,0 +1,11 @@
+id: ars_user_files
+langcode: en
+status: true
+label: 'ARS User Files List'
+description: 'Builds a list of files referenced in Umbraco HTML content and located in ARSUserFiles directory.'
+source_type: 'Umbraco MS SQL DB'
+shared_configuration: null
+dependencies:
+  enforced:
+    module:
+      - ars_user_files

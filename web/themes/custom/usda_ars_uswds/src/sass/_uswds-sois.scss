@@ -1,0 +1,56 @@
+/* Container styling */
+.location-sois-block-container {
+    padding: 20px;
+    color: #FFFFFF;
+}
+
+.location-sois-block-container-row {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+/* Title styling */
+.location-sois-title {
+    background-color: #333333;
+    font-weight: bold;
+    color: #EAAA00;
+    font-size: 1.2em;
+    padding: 10px;
+    border-radius: 0px;
+    text-align: center;
+    padding: 8px 10px 8px;
+}
+
+/* List container styling */
+.location-sois-items-list {
+    background-color: #D3D3D3;
+    padding: 10px;
+    border-radius: 0px;
+}
+
+/* List styling */
+.location-sois-items-list ul.location-sois-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.location-sois-items-list ul.location-sois-list li {
+    display: inline-block;
+    margin: 5px;
+}
+
+.location-sois-items-list ul.location-sois-list li span {
+    display: inline-block;
+    width: auto;
+    border-right: 1px solid #333;
+    padding-right: 5px;
+    line-height: 30px;
+    text-align: center;
+    color: #333;
+    font-size: 1.0em;
+    font-weight: 700;
+    white-space: nowrap;
+}

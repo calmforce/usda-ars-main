@@ -1,0 +1,45 @@
+.block-usda-ars-location-software-block {
+  display: flex;
+  flex-direction: column;
+  gap: 5px; // Common gap of 5px between elements
+  header p{
+    font-size: 1.2em;
+  }
+  
+  h2 {
+    text-align: center;
+    border-bottom: 5px solid green;
+    line-height: 3rem;
+  }
+
+  .views-row {
+    .views-field {
+      margin-bottom: 5px; // Ensure consistent spacing
+      font-size: 1.2em;
+      &.views-field-field-short-blurb {
+        p {
+          margin: 0;
+          padding: 0; // Remove extra margin and padding
+        }
+
+        br {
+          display: none; // Remove br tags
+        }
+      }
+
+      a {
+        color: #007bff; // Example link color
+        text-decoration: none;
+      
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+
+    hr {
+      display: block; // Remove HR element
+
+    }
+  }
+}

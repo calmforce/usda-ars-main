@@ -1,0 +1,71 @@
+/* Breadcrumb Container */
+.usa-breadcrumb {
+    padding: 16px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+  }
+  
+  /* Breadcrumb List */
+  .usa-breadcrumb__list {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  /* Breadcrumb List Item */
+  .usa-breadcrumb__list-item {
+    display: flex;
+    align-items: center;
+  }
+  
+  /* Breadcrumb Link */
+  .usa-breadcrumb__link {
+    text-decoration: none;
+    color: #5b616b;
+    font-weight: 500;
+  }
+  
+  .usa-breadcrumb__link:hover {
+    text-decoration: underline;
+  }
+  
+  /* Breadcrumb Separator */
+  .usa-breadcrumb__list-item + .usa-breadcrumb__list-item::before {
+    content: ">";
+      margin-right: 8px;
+      color: #5b616b;
+      font-weight: 400;
+      font-size: x-large;
+      padding: 0px;
+      margin-left: 8px;
+      margin-top: 5px;
+  }
+  
+  /* Breadcrumb Last Item */
+  .usa-breadcrumb__list-item:last-child .usa-breadcrumb__link span {
+    color: #1b1b1b; /* Gray color for the last item */
+    pointer-events: none;
+    cursor: default;
+    font-weight:bold;
+    text-decoration: none; /* Remove underline */
+    position: relative;
+    top:4px;
+  }
+  
+  /* Screen Reader Only */
+  .usa-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+  .usa-breadcrumb__list-item:not(:last-child)::after{
+    content: none;
+  }
+  

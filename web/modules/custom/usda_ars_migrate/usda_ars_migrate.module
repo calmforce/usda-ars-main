@@ -1,0 +1,19 @@
+<?php
+
+/* @file
+ * Hook implementations for USDA ARS Groups Module.
+ */
+
+/**
+ * Implements hook_module_implements_alter().
+ */
+function usda_ars_migrate_module_implements_alter(&$implementations, $hook) {
+  if (in_array($hook, ['entity_predelete', 'entity_delete'])) {
+    // \Drupal::moduleHandler()->getImplementationInfo()
+    // iterates through $implementations with a foreach loop which PHP iterates
+    // in the order that the items were added.
+    // To remove implementation by subgroup module to allow migrations
+    // rollbacks we use unset().
+    unset($implementations['subgroup']);
+  }
+}

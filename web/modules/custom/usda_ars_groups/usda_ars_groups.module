@@ -1,0 +1,204 @@
+<?php
+
+/* @file
+ * Hook implementations for USDA ARS Groups Module.
+ */
+
+use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
+use Drupal\group\Entity\GroupInterface;
+use Drupal\group\Entity\GroupRelationshipInterface;
+use Drupal\path_alias\Entity\PathAlias;
+use Drupal\usda_ars_groups\LocationCRUDOps;
+use Drupal\user\UserInterface;
+
+/**
+ * Implements hook_module_implements_alter().
+ */
+function usda_ars_groups_module_implements_alter(&$implementations, $hook) {
+  if ($hook == 'group_relationship_predelete') {
+    // \Drupal::moduleHandler()->getImplementationInfo()
+    // iterates through $implementations with a foreach loop which PHP iterates
+    // in the order that the items were added. To remove implementation by some module
+    // we use unset().
+    unset($implementations['subgroup']);
+  }
+}
+
+/**
+ * Respond to insertion of a new Location entity.
+ *
+ * This hook runs once the entity has been stored. Note that hook
+ * implementations may not alter the stored entity data.
+ *
+ * @param GroupInterface $group
+ *   The group object.
+ *
+ * @ingroup entity_crud
+ * @see hook_ENTITY_TYPE_insert()
+ */
+function usda_ars_groups_group_insert(GroupInterface $group) {
+//  pathauto_entity_insert($group);
+  if (in_array($group->bundle(), ['area', 'rsch_center', 'resrch_unit'])) {
+    \Drupal::service('class_resolver')
+      ->getInstanceFromDefinition(LocationCRUDOps::class)
+      ->onGroupInsert($group);
+  }
+}
+
+/**
+ * Respond to deletion of a GroupRelationship entity.
+ *
+ * This hook runs after entity deletion of a particular entity type.
+ *
+ * @param GroupRelationshipInterface $entity
+ *   The GroupRelationship object.
+ *
+ * @ingroup entity_crud
+ * @see hook_ENTITY_TYPE_delete()
+ */
+function usda_ars_groups_group_relationship_delete(GroupRelationshipInterface $entity) {
+
+  if (in_array($entity->getGroup()->bundle(), ['area', 'rsch_center', 'resrch_unit'])) {
+    \Drupal::service('class_resolver')
+      ->getInstanceFromDefinition(LocationCRUDOps::class)
+      ->onGroupRelationshipDelete($entity);
+  }
+}
+
+/**
+ * Respond to insertion of a GroupRelationship entity.
+ *
+ * This hook runs once the entity has been stored. Note that hook
+ * implementations may not alter the stored entity data.
+ *
+ * @param GroupRelationshipInterface $entity
+ *   The GroupRelationship object.
+ *
+ * @ingroup entity_crud
+ * @see hook_ENTITY_TYPE_insert()
+ */
+function usda_ars_groups_group_relationship_insert(GroupRelationshipInterface $entity) {
+
+  if (in_array($entity->getGroup()->bundle(), ['area', 'city', 'rsch_center'])) {
+    \Drupal::service('class_resolver')
+      ->getInstanceFromDefinition(LocationCRUDOps::class)
+      ->onGroupRelationshipInsert($entity);
+  }
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_insert() for path_alias entity.
+ *
+ * @param PathAlias $path_alias
+ *   The PathAlias object.
+ *
+ * @ingroup entity_crud
+ * @see hook_ENTITY_TYPE_insert()
+ */
+function usda_ars_groups_path_alias_insert(PathAlias $path_alias) {
+  // Check if this is a group path alias.
+  if (str_starts_with($path_alias->getPath(), '/group/')) {
+
+    \Drupal::service('class_resolver')
+      ->getInstanceFromDefinition(LocationCRUDOps::class)
+      ->onGroupPathAliasUpdate($path_alias);
+  }
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_update() for path_alias entity.
+ *
+ * @param PathAlias $path_alias
+ *   The PathAlias object.
+ *
+ * @ingroup entity_crud
+ * @see hook_ENTITY_TYPE_update()
+ */
+function usda_ars_groups_path_alias_update(PathAlias $path_alias) {
+  // Check if this is a group path alias.
+  if (str_starts_with($path_alias->getPath(), '/group/')) {
+
+    \Drupal::service('class_resolver')
+      ->getInstanceFromDefinition(LocationCRUDOps::class)
+      ->onGroupPathAliasUpdate($path_alias);
+  }
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_delete() for path_alias entity.
+ *
+ * @param PathAlias $path_alias
+ *   The PathAlias object.
+ *
+ * @ingroup entity_crud
+ * @see hook_ENTITY_TYPE_delete()
+ */
+function usda_ars_groups_path_alias_delete(PathAlias $path_alias) {
+  // Check if this is a group path alias.
+  if (str_starts_with($path_alias->getPath(), '/group/')) {
+
+    \Drupal::service('class_resolver')
+      ->getInstanceFromDefinition(LocationCRUDOps::class)
+      ->onGroupPathAliasUpdate($path_alias);
+  }
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_view_alter() for user entities.
+ *
+ * This function adds a list of links to all groups the user has access to.
+ */
+function usda_ars_groups_user_view_alter(array &$build, UserInterface $account, EntityViewDisplayInterface $display): void {
+  if ($account->isAuthenticated() && $account->id() != 1 ) {
+    $user_id = $account->id();
+    $entity_type_manager = \Drupal::entityTypeManager();
+    $memberships = $entity_type_manager->getStorage('group_relationship')->loadByProperties([
+      'plugin_id' => 'group_membership',
+      'entity_id' => $user_id,
+    ]);
+    if (!empty($memberships)) {
+      $build['groups_wrapper'] = [
+        '#type' => 'container',
+        '#prefix' => "<div id='user-$user_id-groups-container'>",
+        '#suffix' => '</div>',
+        '#attributes' => [
+          'class' => [
+            'user-groups-container',
+            'container',
+          ],
+        ],
+        '#cache' => [
+          'max-age' => 0,
+        ],
+      ];
+      $title = 'User Groups';
+      $build['groups_wrapper']['title'] = [
+        '#type' => 'html_tag',
+        '#tag' => 'h2',
+        '#value' => $title,
+        '#attributes' => [
+          'class' => [
+            'user-groups-title',
+          ],
+        ],
+      ];
+      foreach ($memberships as $membership) {
+        $group_id = $membership->getGroupId();
+        $group = $membership->getGroup();
+        $build['groups_wrapper']['group'][$group_id] = [
+          '#prefix' => "<div id='user-group-$group_id' class='user-group'>",
+          '#suffix' => '</div>',
+          '#type' => 'link',
+          '#url' => $group->toUrl(),
+          '#title' => $group->label(),
+          '#options' => [
+            'attributes' => [
+              'class' => 'user-group-link',
+              'target' => '_blank'
+            ]
+          ],
+        ];
+      }
+    }
+  }
+}

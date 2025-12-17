@@ -1,0 +1,62 @@
+<?php
+
+/**
+ * @file
+ * Install setup for the ars_user_files module.
+ *
+ */
+
+/**
+* Implements hook_schema().
+*/
+function ars_user_files_schema(): array {
+  $schema = [];
+  $schema['ars_user_files'] = ars_user_files_schema_ars_files_table();
+  return $schema;
+}
+
+/**
+ * The hook_schema definition for ARSUserFiles table.
+ *
+ * @return array
+ *   The schema definition.
+ */
+function ars_user_files_schema_ars_files_table(): array {
+  return [
+    'description' => 'Umbraco ARSUserFiles: names and folders',
+    'fields' => [
+      'fid'  => [
+        'type' => 'varchar',
+        'length' => 30,
+        'not null' => TRUE,
+        'description' => 'Primary Key: unique File ID',
+      ],
+      'nodeId' => [
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'default' => 0,
+        'description' => 'The Umbraco Node ID',
+      ],
+      'filename'  => [
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => TRUE,
+        'description' => 'File name',
+      ],
+      'ext'  => [
+        'type' => 'varchar',
+        'length' => 10,
+        'not null' => FALSE,
+        'description' => 'File extension',
+      ],
+      'uri' => [
+        'type' => 'varchar',
+        'length' => 2048,
+        'not null' => TRUE,
+        'description' => 'Full URI of a file',
+      ],
+    ],
+    'primary key' => ['fid'],
+  ];
+}

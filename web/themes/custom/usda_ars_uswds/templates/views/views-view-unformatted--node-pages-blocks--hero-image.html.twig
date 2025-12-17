@@ -1,0 +1,70 @@
+{#
+/**
+ * @file
+ * Default theme implementation to display a view of unformatted rows.
+ *
+ * Available variables:
+ * - title: The title of this group of rows. May be empty.
+ * - rows: A list of the view's row items.
+ *   - attributes: The row's HTML attributes.
+ *   - content: The row's content.
+ * - view: The view object.
+ * - default_row_class: A flag indicating whether default classes should be
+ *   used on rows.
+ *
+ * @see template_preprocess_views_view_unformatted()
+ *
+ * @ingroup themeable
+ */
+#}
+
+{% if title %}
+  <h3>{{ title }}</h3>
+{% endif %}
+
+{# Define a set of default image paths for various aliases #}
+{% set default_images_by_content_type = {
+  
+  'about_us': file_url('./themes/custom/usda_ars_uswds/img/default_hero/default_about_us_hero.jpg'),
+  'p_page': file_url('./themes/custom/usda_ars_uswds/img/default_hero/default_people_hero.jpg'),
+  'careers': file_url('./themes/custom/usda_ars_uswds/img/default_hero/default_careers_hero.jpg'),
+  'news': file_url('./themes/custom/usda_ars_uswds/img/default_hero/default_news_hero.jpg'),
+  'projects': file_url('./themes/custom/usda_ars_uswds/img/default_hero/default_research_hero.jpg'),
+  'pubs': file_url('./themes/custom/usda_ars_uswds/img/default_hero/default_home_hero.jpg'),
+  'collabs': file_url('./themes/custom/usda_ars_uswds/img/default_hero/default_collaborations_hero.jpg'),
+  'software': file_url('./themes/custom/usda_ars_uswds/img/default_hero/default_software_hero.jpg')
+  
+} %}
+
+{# Get the current node entity and content type #}
+
+{% for row in rows %}
+
+{% set node = row.content['#row']._entity ?? null %}
+  {% set current_content_type = node ? node.getEntityTypeId() == 'node' ? node.bundle() : '' : '' %}
+
+  {%
+    set row_classes = [
+      default_row_class ? 'views-row usa-hero home-banner hero-callout',
+    ]
+  %}
+     	
+		 
+      {% set check_img = row.content['#row']._entity.field_image.entity.uri.value %}
+      {% if check_img %}
+		  {% set image_style1 = 'hero_image_height_450' %} 
+		  {% set image_path = check_img | image_style(image_style1) %}
+		  
+ 			<div {{ row.attributes.addClass(row_classes) }} style="background-image:url('{{ file_url(image_path)}}')">  
+			</div>
+		
+	 {% else %}
+			{# Check the current alias and select the appropriate default image #}
+			{% if default_images_by_content_type[current_content_type] is defined %}
+			  {% set image_path = default_images_by_content_type[current_content_type] %}
+			
+ 			<div {{ row.attributes.addClass(row_classes) }} style="background-image:url('{{ image_path }}')"> 
+			</div>
+		{% endif %}  
+	{% endif %}
+{% endfor %}

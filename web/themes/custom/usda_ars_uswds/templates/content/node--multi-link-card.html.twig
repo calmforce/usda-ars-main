@@ -1,0 +1,23 @@
+{#
+ * @file
+ * Template for a responsive grid of cards, each containing an image, a title, and a list of links.
+ #}
+<div class="margin-bottom-0">
+  <div class="green-multilink-container card border-0 height-full">
+    <div class="multilink-img-container card-img-top">
+      {% if content.field_featured_image[0] is defined %}
+        {{ content.field_featured_image[0] }}
+      {% endif %}
+    </div>
+    <h2 class="green-card-heading text-normal text-center">{{ label }}</h2>
+    <div class="green-link-callout-box padding-3">
+      {% if content.field_links is defined %}
+        {% for item in content.field_links %}
+          {% if item['#url'] is defined %}
+            <a href="{{ item['#url'] }}" class="width-full margin-y-1">{{ item['#title'] }}</a>
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+</div>

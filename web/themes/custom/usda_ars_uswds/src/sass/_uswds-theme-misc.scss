@@ -1,0 +1,72 @@
+.slick--view--homepage-hero-slider .media--ratio--169 {
+  padding-bottom: 35.25%;
+}
+
+@media screen and (max-width: 450px) {
+
+  .x-feed .block-views-blockx-feed-block-1 .grid-row.views-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    flex-direction: column;
+  }
+
+  .slick--view--homepage-hero-slider .blazy .media--blazy img.b-blur,
+  .slick--view--homepage-hero-slider .blazy .media--blazy img.media__element,
+  .slick--view--homepage-hero-slider .blazy .grid figure {
+    margin: 0;
+    height: 520px;
+  }
+
+  .slick--view--homepage-hero-slider .media--ratio--169 {
+    padding-bottom: 50.25%;
+  }
+
+  .menu.menu--right-header-menu-nav.nav {
+    padding-left: 15px;
+  }
+
+  .science-podcast-section {
+
+    ._none.contextual-region {
+      display: flex;
+      flex-direction: column;
+    }
+
+    ._none.contextual-region .field--name-body {
+      order: 1;
+      padding: 10px;
+    }
+
+    ._none.contextual-region .blazy {
+      order: 2;
+      display: flex;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    ._none.contextual-region .blazy img {
+      max-width: 100%;
+      height: auto;
+    }
+  }
+}
+
+.usa-accordion__button::after {
+  content: '+';
+  font-size: 20px;
+  margin-left: 10px;
+  transition: transform 0.2s ease;
+  display: inline-block;
+}
+
+/* Change to minus sign when expanded */
+.usa-accordion__button[aria-expanded="true"]::after {
+  content: '−';
+}
+.block-field-blocknodepersontitle {
+  border-bottom: 1px #000 solid;
+  padding-top: 10px;
+  line-height: 2;
+  text-align: left;
+}

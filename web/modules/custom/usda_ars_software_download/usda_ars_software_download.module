@@ -1,0 +1,120 @@
+<?php
+
+use Drupal\webform\WebformSubmissionInterface;
+use Drupal\media\Entity\Media;
+use Symfony\Component\HttpFoundation\RedirectResponse;
+
+/**
+ * Implements hook_mail().
+ *
+ * Configures email notifications for software downloads.
+ */
+function usda_ars_software_download_mail($key, &$message, $params) {
+  if ($key === 'software_download_notification') {
+    $message['subject'] = $params['subject'];
+    $message['body'][] = $params['message'];
+    $message['headers'] = $params['headers'];
+  }
+}
+
+/**
+ * Implements hook_webform_submission_insert().
+ *
+ * After the user submits the webform at /form/download?group_id={id}&media_id={mid}:
+ * - Sends emails to recipients defined on the media entity (field_recipients).
+ * - Sets a cookie granting anonymous users access for 1 hour.
+ * - Redirects the user to /media/{mid}.
+ */
+function usda_ars_software_download_webform_submission_insert(WebformSubmissionInterface $submission) {
+  $webform_id = 'download_form'; // Change to your actual webform machine name
+
+  if ($submission->getWebform()->id() === $webform_id) {
+    $data = $submission->getData();
+
+    if (isset($data['media_id']) && is_numeric($data['media_id'])) {
+      $media_id = (int) $data['media_id'];
+      $media = Media::load($media_id);
+
+      // Send emails if recipients field is present
+      if ($media && $media->hasField('field_recipients')) {
+        $recipients = $media->get('field_recipients')->getValue();
+        $recipient_emails = array_filter(array_column($recipients, 'value'));
+
+        if (!empty($recipient_emails)) {
+          $mailManager = \Drupal::service('plugin.manager.mail');
+          $name = $data['name'] ?? 'Unknown User';
+          $subject = 'New Software Download Request - ' . $name;
+
+          $message_body = "A new download request has been submitted for the software: " . $media->label() . "\n\n";
+          foreach ($data as $field => $value) {
+            $message_body .= ucfirst(str_replace('_', ' ', $field)) . ": " .
+              (is_array($value) ? implode(', ', $value) : $value) . "\n";
+          }
+
+          $params = [
+            'subject' => $subject,
+            'message' => $message_body,
+            'headers' => [
+              'Content-Type' => 'text/plain; charset=UTF-8',
+              'MIME-Version' => '1.0',
+              'From' => 'USDA ARS <webmaster@ars.usda.gov>',
+              'Reply-To' => 'no-reply@ars.usda.gov',
+            ],
+          ];
+
+          $mailManager->mail(
+            'usda_ars_software_download',
+            'software_download_notification',
+            implode(', ', $recipient_emails),
+            \Drupal::languageManager()->getDefaultLanguage()->getId(),
+            $params
+          );
+        }
+      }
+
+      // Set a cookie granting access for 1 hour (for anonymous users)
+      $expire = time() + 3600; // 1 hour
+      $cookie_name = 'software_access_' . $media_id;
+      $cookie_value = 'granted';
+
+      $response = new RedirectResponse('/media/' . $media_id);
+      $response->headers->setCookie(
+        new \Symfony\Component\HttpFoundation\Cookie($cookie_name, $cookie_value, $expire, '/', NULL, FALSE, TRUE)
+      );
+      $response->send();
+      exit();
+    }
+    else {
+      \Drupal::messenger()->addError('Invalid media ID provided.');
+    }
+  }
+}
+
+/**
+ * Implements hook_entity_access().
+ *
+ * Controls view access to media items of type "software":
+ * - Authenticated users: Always allowed.
+ * - Anonymous users: Must have the cookie set by form submission.
+ */
+function usda_ars_software_download_entity_access(\Drupal\Core\Entity\EntityInterface $entity, $operation, \Drupal\Core\Session\AccountInterface $account) {
+  if ($entity->getEntityTypeId() === 'media' && $entity->bundle() === 'software') {
+    if ($operation === 'view') {
+      // If the user is authenticated, grant access
+      if ($account->isAuthenticated()) {
+        return \Drupal\Core\Access\AccessResult::allowed();
+      }
+
+      // If the user is anonymous, require the cookie
+      $cookie_name = 'software_access_' . $entity->id();
+      $cookies = \Drupal::request()->cookies;
+      if (!$cookies->has($cookie_name)) {
+        return \Drupal\Core\Access\AccessResult::forbidden();
+      }
+      else {
+        return \Drupal\Core\Access\AccessResult::allowed();
+      }
+    }
+  }
+  return \Drupal\Core\Access\AccessResult::neutral();
+}
