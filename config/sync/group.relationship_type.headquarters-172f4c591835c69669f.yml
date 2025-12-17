@@ -1,0 +1,17 @@
+uuid: 10068ef7-b26c-404b-9d9c-9d984ca4784d
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.hot_topics_section
+    - group.type.headquarters
+  module:
+    - block_content
+    - groupblock
+id: headquarters-172f4c591835c69669f
+group_type: headquarters
+content_plugin: 'group_block:hot_topics_section'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false

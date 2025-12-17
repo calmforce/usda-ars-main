@@ -1,0 +1,27 @@
+uuid: cb401e96-7fb8-40ae-bf4e-cf0b3ac6b654
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.nat_prog_grp
+    - user.role.authenticated
+id: nat_prog_grp-outsider
+label: Outsider
+weight: -101
+admin: false
+scope: outsider
+global_role: authenticated
+group_type: nat_prog_grp
+permissions:
+  - 'view group'
+  - 'view group_media:audio entity'
+  - 'view group_media:document entity'
+  - 'view group_media:image entity'
+  - 'view group_media:remote_video entity'
+  - 'view group_media:video entity'
+  - 'view group_node:article entity'
+  - 'view group_node:image_card entity'
+  - 'view group_node:image_card relationship'
+  - 'view group_node:news_article entity'
+  - 'view group_node:page entity'
+  - 'view group_node:person entity'

@@ -1,0 +1,23 @@
+uuid: 4dbabc23-6715-469b-8866-6b97a26ab260
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.subgroup_tree
+    - group.type.nat_prog_grp
+id: group.nat_prog_grp.subgroup_tree
+field_name: subgroup_tree
+entity_type: group
+bundle: nat_prog_grp
+label: Tree
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

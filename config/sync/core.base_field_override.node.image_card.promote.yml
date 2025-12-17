@@ -1,0 +1,22 @@
+uuid: 3f10612c-ffde-45fa-8ee9-33eff284bc73
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.image_card
+id: node.image_card.promote
+field_name: promote
+entity_type: node
+bundle: image_card
+label: 'Promoted to front page'
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

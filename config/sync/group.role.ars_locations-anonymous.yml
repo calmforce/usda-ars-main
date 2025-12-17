@@ -1,0 +1,15 @@
+uuid: 663c5ffb-bc3d-4d5d-b19f-b9f6015a8b30
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.ars_locations
+    - user.role.anonymous
+id: ars_locations-anonymous
+label: Anonymous
+weight: -102
+admin: false
+scope: outsider
+global_role: anonymous
+group_type: ars_locations
+permissions: {  }

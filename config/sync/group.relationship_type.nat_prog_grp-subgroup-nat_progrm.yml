@@ -1,0 +1,16 @@
+uuid: 28476e42-7483-40ce-bb19-0050893ffd21
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.nat_prog_grp
+    - group.type.nat_progrm
+  module:
+    - subgroup
+id: nat_prog_grp-subgroup-nat_progrm
+group_type: nat_prog_grp
+content_plugin: 'subgroup:nat_progrm'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false

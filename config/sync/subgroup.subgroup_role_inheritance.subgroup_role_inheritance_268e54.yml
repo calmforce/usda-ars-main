@@ -1,0 +1,11 @@
+uuid: 31b23b05-54e0-4ea2-9df4-9514681df199
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.role.area-group_content_editor
+    - group.role.city-group_content_editor
+id: subgroup_role_inheritance_268e54
+source: area-group_content_editor
+target: city-group_content_editor
+tree: ars_locations

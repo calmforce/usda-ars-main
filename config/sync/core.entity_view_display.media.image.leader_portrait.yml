@@ -1,0 +1,49 @@
+uuid: 9fda24fd-580f-44fa-93d5-b8c8c03c2a7d
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.media.leader_portrait
+    - field.field.media.image.field_media_image
+    - image.style.leader_portrait
+    - media.type.image
+  module:
+    - field_layout
+    - image
+    - layout_builder
+    - media_parent_entity_link
+third_party_settings:
+  field_layout:
+    id: layout_onecol
+    settings:
+      label: ''
+  layout_builder:
+    enabled: false
+    allow_custom: false
+_core:
+  default_config_hash: 73xaTNkI5J6sfFcBmNYeuk070X3mQS_iwwWaPYyfG2M
+id: media.image.leader_portrait
+targetEntityType: media
+bundle: image
+mode: leader_portrait
+content:
+  field_media_image:
+    type: image
+    label: visually_hidden
+    settings:
+      image_link: ''
+      image_style: leader_portrait
+      image_loading:
+        attribute: lazy
+    third_party_settings:
+      media_parent_entity_link:
+        link_to_parent: '0'
+    weight: 1
+    region: content
+hidden:
+  created: true
+  langcode: true
+  name: true
+  search_api_excerpt: true
+  thumbnail: true
+  uid: true

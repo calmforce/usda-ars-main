@@ -1,0 +1,15 @@
+uuid: de570212-3f6d-41f3-a63d-5c2429fc106e
+langcode: en
+status: true
+dependencies: {  }
+name: leader_portrait
+label: 'Leader Portrait (300x300)'
+effects:
+  a5e61911-ea68-4d23-b444-162ce6549192:
+    uuid: a5e61911-ea68-4d23-b444-162ce6549192
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 300
+      height: 300
+      anchor: center-center

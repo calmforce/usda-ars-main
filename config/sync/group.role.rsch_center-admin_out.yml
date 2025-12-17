@@ -1,0 +1,15 @@
+uuid: d15f7228-95cf-41e2-815c-63564813686a
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.rsch_center
+    - user.role.administrator
+id: rsch_center-admin_out
+label: Administrator
+weight: 101
+admin: true
+scope: outsider
+global_role: administrator
+group_type: rsch_center
+permissions: {  }

@@ -1,0 +1,42 @@
+uuid: 6c72655b-b4a3-42e3-acb0-694d1879cbd2
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.hot_topics_section
+    - field.field.block_content.hot_topics_section.body
+    - field.field.block_content.hot_topics_section.field_image_cards
+  module:
+    - layout_builder
+    - layout_library
+    - text
+third_party_settings:
+  layout_builder:
+    enabled: false
+    allow_custom: false
+  layout_library:
+    enable: false
+id: block_content.hot_topics_section.default
+targetEntityType: block_content
+bundle: hot_topics_section
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_image_cards:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: full
+      link: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  langcode: true
+  search_api_excerpt: true

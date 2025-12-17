@@ -1,0 +1,14 @@
+uuid: e2ded1d9-3bd4-4745-84a0-e1c4f1966f24
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.area
+id: area-admin
+label: 'Group Admin'
+weight: 100
+admin: true
+scope: individual
+global_role: null
+group_type: area
+permissions: {  }

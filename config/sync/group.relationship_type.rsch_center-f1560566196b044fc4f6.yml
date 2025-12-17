@@ -1,0 +1,17 @@
+uuid: 1b19fbc4-7144-4074-aceb-f5d788715100
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.rsch_center
+    - node.type.image_card
+  module:
+    - gnode
+    - node
+id: rsch_center-f1560566196b044fc4f6
+group_type: rsch_center
+content_plugin: 'group_node:image_card'
+plugin_config:
+  group_cardinality: 0
+  entity_cardinality: 1
+  use_creation_wizard: false

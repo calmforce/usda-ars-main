@@ -1,0 +1,21 @@
+uuid: 8b25ba74-9861-47ca-a74c-a0864fc121a6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_phone
+    - group.type.rsch_center
+  module:
+    - telephone
+id: group.rsch_center.field_phone
+field_name: field_phone
+entity_type: group
+bundle: rsch_center
+label: Phone
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: telephone

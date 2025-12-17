@@ -1,0 +1,20 @@
+uuid: bdb86064-3b10-4f0b-9e79-acd739f106b2
+langcode: en
+status: true
+dependencies:
+  module:
+    - subgroup
+third_party_settings:
+  subgroup:
+    depth: 1
+    left: 2
+    right: 9
+    tree: ars_locations
+id: area
+label: 'Geo Area'
+description: 'US Geographical Area, such as Midwest, Northeast, etc.'
+new_revision: false
+creator_membership: true
+creator_wizard: false
+creator_roles:
+  - area-admin

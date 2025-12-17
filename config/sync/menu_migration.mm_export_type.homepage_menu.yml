@@ -1,0 +1,13 @@
+uuid: 0b0eb960-f613-4225-a68d-dd5d8bfe6e1c
+langcode: en
+status: true
+dependencies: {  }
+name: homepage_menu
+label: 'Homepage Menu'
+destination: codebase
+destination_config:
+  format: yaml
+  menus:
+    homepage-menu: homepage-menu
+  export_path: ../config/sync/menu/homepage_menu
+weight: 0

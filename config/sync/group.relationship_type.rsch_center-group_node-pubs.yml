@@ -1,0 +1,17 @@
+uuid: a16c68e7-fd03-4623-9599-2281675c93c1
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.rsch_center
+    - node.type.pubs
+  module:
+    - gnode
+    - node
+id: rsch_center-group_node-pubs
+group_type: rsch_center
+content_plugin: 'group_node:pubs'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false

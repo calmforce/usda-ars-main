@@ -1,0 +1,26 @@
+uuid: 74a0f457-e547-4fe4-95f2-5cd970b5db53
+langcode: en
+status: false
+dependencies:
+  module:
+    - node
+id: content_node_pattern
+label: 'Content Node Pattern'
+type: 'canonical_entities:node'
+pattern: '[node:title]'
+selection_criteria:
+  3c1f341a-3250-4f81-8de9-750d2a1e4ea7:
+    id: 'entity_bundle:node'
+    negate: false
+    uuid: 3c1f341a-3250-4f81-8de9-750d2a1e4ea7
+    context_mapping:
+      node: node
+    bundles:
+      article: article
+      news_article: news_article
+      page: page
+      person: person
+      p_page: p_page
+selection_logic: and
+weight: -5
+relationships: {  }

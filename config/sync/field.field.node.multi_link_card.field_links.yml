@@ -1,0 +1,23 @@
+uuid: 823280c8-98cd-4bfe-8450-61b0c3207413
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_links
+    - node.type.multi_link_card
+  module:
+    - link
+id: node.multi_link_card.field_links
+field_name: field_links
+entity_type: node
+bundle: multi_link_card
+label: Links
+description: 'Link to internal or external content'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 1
+  link_type: 17
+field_type: link

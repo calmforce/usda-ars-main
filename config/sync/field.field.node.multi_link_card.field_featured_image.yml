@@ -1,0 +1,29 @@
+uuid: b2a97a18-8f6c-4399-b68f-d4c2048ec7b7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_featured_image
+    - media.type.image
+    - node.type.multi_link_card
+id: node.multi_link_card.field_featured_image
+field_name: field_featured_image
+entity_type: node
+bundle: multi_link_card
+label: Image
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

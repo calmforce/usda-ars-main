@@ -1,0 +1,24 @@
+uuid: 3fd3d280-8e6c-47b2-81ad-7edf33c1e497
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.hot_topics_section
+    - field.storage.block_content.body
+  module:
+    - text
+id: block_content.hot_topics_section.body
+field_name: body
+entity_type: block_content
+bundle: hot_topics_section
+label: Body
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: false
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

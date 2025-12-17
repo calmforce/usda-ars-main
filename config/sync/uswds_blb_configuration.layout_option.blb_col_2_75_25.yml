@@ -1,0 +1,16 @@
+uuid: 2602d5df-2e09-40b2-ba19-a040a407eb8b
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: 6iMJX9BkzPVRbp9liMabvyW8ftYA50q4Pth8wuwX8ys
+id: blb_col_2_75_25
+layout_id: blb_col_2
+label: '75% 25%'
+structure: '9 3'
+breakpoints:
+  desktop: desktop
+  mobile: mobile
+  tablet: tablet
+default_breakpoints: {  }
+weight: -8

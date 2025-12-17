@@ -1,0 +1,23 @@
+uuid: 58b9c434-7445-4e34-af87-33c868915ac2
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_hero_link
+    - group.type.resrch_unit
+  module:
+    - link
+id: group.resrch_unit.field_hero_link
+field_name: field_hero_link
+entity_type: group
+bundle: resrch_unit
+label: 'Hero Link'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 1
+  link_type: 17
+field_type: link

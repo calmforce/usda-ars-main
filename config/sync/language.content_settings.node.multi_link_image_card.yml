@@ -1,0 +1,11 @@
+uuid: de2eb527-4b2f-41b7-82ef-44b9032ccf99
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.multi_link_image_card
+id: node.multi_link_image_card
+target_entity_type_id: node
+target_bundle: multi_link_image_card
+default_langcode: site_default
+language_alterable: false

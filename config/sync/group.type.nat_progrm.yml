@@ -1,0 +1,20 @@
+uuid: 2c8eca75-e2ae-4756-b354-a85cb1882b75
+langcode: en
+status: true
+dependencies:
+  module:
+    - subgroup
+third_party_settings:
+  subgroup:
+    depth: 3
+    left: 4
+    right: 5
+    tree: headquarters
+id: nat_progrm
+label: 'National Program'
+description: 'Program within a National Program Area'
+new_revision: true
+creator_membership: true
+creator_wizard: false
+creator_roles:
+  - nat_progrm-admin

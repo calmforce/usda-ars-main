@@ -1,0 +1,10 @@
+uuid: ef723f8b-1a63-451a-970f-c7e3ad3ced55
+langcode: en
+status: true
+dependencies: {  }
+id: disabled_migrations
+label: 'ARS Migrations Disabled'
+description: 'The migrations that are no longer used, due to the changed backend structures'
+source_type: 'Umbraco MS SQL DB'
+module: null
+shared_configuration: null

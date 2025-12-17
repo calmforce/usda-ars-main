@@ -1,0 +1,68 @@
+uuid: 8dff0e74-7b67-416a-9e72-0b427ea502b5
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.group.mission_statement
+    - field.field.group.nat_progrm.field_breadcrumb_label
+    - field.field.group.nat_progrm.field_geo_location
+    - field.field.group.nat_progrm.field_hero_image
+    - field.field.group.nat_progrm.field_hide_page_title
+    - field.field.group.nat_progrm.field_learn_more
+    - field.field.group.nat_progrm.field_meta_tags
+    - field.field.group.nat_progrm.field_mission_statement
+    - field.field.group.nat_progrm.field_modecode
+    - field.field.group.nat_progrm.field_national_program_team
+    - field.field.group.nat_progrm.field_np_code
+    - field.field.group.nat_progrm.field_research_focus
+    - field.field.group.nat_progrm.field_umbraco_node_url
+    - field.field.group.nat_progrm.field_umbraco_path
+    - field.field.group.nat_progrm.layout_builder__layout
+    - field.field.group.nat_progrm.subgroup_depth
+    - field.field.group.nat_progrm.subgroup_left
+    - field.field.group.nat_progrm.subgroup_right
+    - field.field.group.nat_progrm.subgroup_tree
+    - group.type.nat_progrm
+id: group.nat_progrm.mission_statement
+targetEntityType: group
+bundle: nat_progrm
+mode: mission_statement
+content:
+  field_mission_statement:
+    type: basic_string
+    label: visually_hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 11
+    region: content
+  label:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: -5
+    region: content
+hidden:
+  changed: true
+  created: true
+  field_breadcrumb_label: true
+  field_geo_location: true
+  field_hero_image: true
+  field_hide_page_title: true
+  field_learn_more: true
+  field_meta_tags: true
+  field_modecode: true
+  field_national_program_team: true
+  field_np_code: true
+  field_research_focus: true
+  field_umbraco_node_url: true
+  field_umbraco_path: true
+  langcode: true
+  layout_builder__layout: true
+  search_api_excerpt: true
+  subgroup_depth: true
+  subgroup_left: true
+  subgroup_right: true
+  subgroup_tree: true
+  uid: true

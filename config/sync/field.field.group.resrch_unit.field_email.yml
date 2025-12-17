@@ -1,0 +1,19 @@
+uuid: c6887da5-e46f-4587-a9ae-006f3222f68e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_email
+    - group.type.resrch_unit
+id: group.resrch_unit.field_email
+field_name: field_email
+entity_type: group
+bundle: resrch_unit
+label: Email
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: email

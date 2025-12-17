@@ -1,0 +1,23 @@
+uuid: 8ad7207f-0bfe-4eb7-943e-d3c28d8be269
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.subgroup_left
+    - group.type.nat_prog_grp
+id: group.nat_prog_grp.subgroup_left
+field_name: subgroup_left
+entity_type: group
+bundle: nat_prog_grp
+label: Left
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

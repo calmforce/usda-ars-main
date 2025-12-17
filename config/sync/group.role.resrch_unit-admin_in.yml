@@ -1,0 +1,15 @@
+uuid: 5e2ea209-78d7-4c5e-86ec-782564efef27
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.resrch_unit
+    - user.role.administrator
+id: resrch_unit-admin_in
+label: Administrator
+weight: 102
+admin: true
+scope: insider
+global_role: administrator
+group_type: resrch_unit
+permissions: {  }

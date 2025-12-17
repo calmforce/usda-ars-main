@@ -1,0 +1,23 @@
+uuid: db57221b-a504-45d5-b269-ff117d501ad6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.subgroup_depth
+    - group.type.rsch_center
+id: group.rsch_center.subgroup_depth
+field_name: subgroup_depth
+entity_type: group
+bundle: rsch_center
+label: Depth
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

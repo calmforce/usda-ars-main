@@ -1,0 +1,12 @@
+uuid: d7adeb0b-77b2-46ed-9a0a-6c5de03d9f3e
+langcode: en
+status: true
+dependencies: {  }
+id: lab_locations
+label: 'Lab Locations'
+description: ''
+use_admin_theme: false
+path: /lab-locations
+access_logic: and
+access_conditions: {  }
+parameters: {  }

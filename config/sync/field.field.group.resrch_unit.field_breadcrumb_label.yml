@@ -1,0 +1,19 @@
+uuid: a9311ca1-0670-4c9a-a587-923c3dedbcd2
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_breadcrumb_label
+    - group.type.resrch_unit
+id: group.resrch_unit.field_breadcrumb_label
+field_name: field_breadcrumb_label
+entity_type: group
+bundle: resrch_unit
+label: 'Breadcrumb Label'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

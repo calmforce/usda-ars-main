@@ -1,0 +1,11 @@
+uuid: 26099e39-4fc7-4b9f-a8f4-bd030cb409fc
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.news_section_block
+id: block_content.news_section_block
+target_entity_type_id: block_content
+target_bundle: news_section_block
+default_langcode: site_default
+language_alterable: false

@@ -1,0 +1,18 @@
+uuid: bd1c442c-30cb-4a5a-af98-42eb13002798
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.city
+    - media.type.image
+  module:
+    - groupmedia
+    - media
+id: city-group_media-image
+group_type: city
+content_plugin: 'group_media:image'
+plugin_config:
+  group_cardinality: 0
+  entity_cardinality: 1
+  use_creation_wizard: false
+  tracking_enabled: 1

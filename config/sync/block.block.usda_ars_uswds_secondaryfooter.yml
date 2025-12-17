@@ -1,0 +1,25 @@
+uuid: 8a5bdf79-e41e-4dba-bf77-7283e22e1770
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.secondary-footer
+  module:
+    - system
+  theme:
+    - usda_ars_uswds
+id: usda_ars_uswds_secondaryfooter
+theme: usda_ars_uswds
+region: footer_secondary
+weight: -16
+provider: null
+plugin: 'system_menu_block:secondary-footer'
+settings:
+  id: 'system_menu_block:secondary-footer'
+  label: 'Secondary Footer'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 0
+  expand_all_items: false
+visibility: {  }

@@ -1,0 +1,40 @@
+uuid: 392cb9d2-54b7-4dfe-b7d3-2628da314b38
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.hot_topics_section
+    - core.entity_view_mode.block_content.full
+    - field.field.block_content.hot_topics_section.body
+    - field.field.block_content.hot_topics_section.field_image_cards
+  module:
+    - blazy
+    - layout_builder
+    - layout_library
+third_party_settings:
+  layout_builder:
+    enabled: false
+    allow_custom: false
+  layout_library:
+    enable: false
+id: block_content.hot_topics_section.full
+targetEntityType: block_content
+bundle: hot_topics_section
+mode: full
+content:
+  field_image_cards:
+    type: blazy_entity
+    label: hidden
+    settings:
+      view_mode: full
+      grid: 5x1
+      grid_medium: 3X2
+      grid_small: 2X3
+      style: flex
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  body: true
+  langcode: true
+  search_api_excerpt: true

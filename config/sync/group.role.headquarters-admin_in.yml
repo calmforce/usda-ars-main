@@ -1,0 +1,15 @@
+uuid: f5296bc1-7aca-4700-98a9-72865e3bffd3
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.headquarters
+    - user.role.administrator
+id: headquarters-admin_in
+label: 'Site Admin Member'
+weight: 102
+admin: true
+scope: insider
+global_role: administrator
+group_type: headquarters
+permissions: {  }

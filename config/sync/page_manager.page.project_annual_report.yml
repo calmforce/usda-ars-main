@@ -1,0 +1,12 @@
+uuid: a95c714f-47c5-4295-9c5a-53e6ef59f21e
+langcode: en
+status: true
+dependencies: {  }
+id: project_annual_report
+label: 'Project Annual Report'
+description: 'Complete Project Annual Report for particular Fiscal Year'
+use_admin_theme: false
+path: '/research/project/{arg_0}/{arg_1}'
+access_logic: and
+access_conditions: {  }
+parameters: {  }

@@ -1,0 +1,17 @@
+uuid: 96fa7b01-4710-4689-8f4e-3b26d589d818
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.resrch_unit
+    - node.type.page
+  module:
+    - gnode
+    - node
+id: resrch_unit-group_node-page
+group_type: resrch_unit
+content_plugin: 'group_node:page'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false

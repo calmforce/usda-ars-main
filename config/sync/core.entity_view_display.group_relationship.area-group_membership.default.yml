@@ -1,0 +1,25 @@
+uuid: 9e69bad2-3b29-41ea-80e0-6c7b8b58b16f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.group_relationship.area-group_membership.group_roles
+    - group.relationship_type.area-group_membership
+id: group_relationship.area-group_membership.default
+targetEntityType: group_relationship
+bundle: area-group_membership
+mode: default
+content:
+  group_roles:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: -4
+    region: content
+hidden:
+  entity_id: true
+  langcode: true
+  search_api_excerpt: true
+  uid: true

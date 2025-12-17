@@ -1,0 +1,393 @@
+langcode: en
+blocks: {  }
+menus:
+  -
+    menu_name: right-header-menu-nav
+    title: Videos
+    parent: null
+    uri: 'internal:#'
+    link_title: ''
+    description: Videos
+    enabled: true
+    expanded: false
+    weight: 1
+    langcode: en
+    uuid: 9c7a2c1e-5e07-4890-b027-9a945aede7c2
+    options: {  }
+  -
+    menu_name: right-header-menu-nav
+    title: Features
+    parent: null
+    uri: 'internal:/features'
+    link_title: ''
+    description: Features
+    enabled: true
+    expanded: false
+    weight: 2
+    langcode: en
+    uuid: 071e960a-cf61-42e7-903a-ce6248707926
+    options: {  }
+  -
+    menu_name: right-header-menu-nav
+    title: AgLab
+    parent: null
+    uri: 'https://aglab.ars.usda.gov/'
+    link_title: ''
+    description: AgLab
+    enabled: true
+    expanded: false
+    weight: 3
+    langcode: en
+    uuid: 75d7a10a-4e13-47d0-9678-e732c70c7f26
+    options: {  }
+  -
+    menu_name: secondary-footer
+    title: COL1
+    parent: null
+    uri: 'internal:#'
+    link_title: ''
+    description: null
+    enabled: true
+    expanded: true
+    weight: 1
+    langcode: en
+    uuid: 5803bdcb-a8ff-40d0-870e-4b61b74eecdc
+    options: {  }
+  -
+    menu_name: secondary-footer
+    title: 'ARS Home'
+    parent: 'menu_link_content:5803bdcb-a8ff-40d0-870e-4b61b74eecdc'
+    uri: 'internal:/arshome'
+    link_title: ''
+    description: 'ARS Home'
+    enabled: true
+    expanded: false
+    weight: 11
+    langcode: en
+    uuid: 8124bb21-7d1b-4c58-9207-d95c7e1e10fe
+    options: {  }
+  -
+    menu_name: secondary-footer
+    title: 'Civil Rights Statements'
+    parent: 'menu_link_content:5803bdcb-a8ff-40d0-870e-4b61b74eecdc'
+    uri: 'internal:/civil-rights-statemnt'
+    link_title: ''
+    description: 'Civil Rights Statements'
+    enabled: true
+    expanded: false
+    weight: 12
+    langcode: en
+    uuid: cdcf30e5-37eb-4930-b147-0921b9b3af02
+    options: {  }
+  -
+    menu_name: secondary-footer
+    title: 'Privacy Policy'
+    parent: 'menu_link_content:5803bdcb-a8ff-40d0-870e-4b61b74eecdc'
+    uri: 'internal:/'
+    link_title: ''
+    description: 'Privacy Policy'
+    enabled: true
+    expanded: false
+    weight: 13
+    langcode: en
+    uuid: 76c1f226-e1a0-4c20-a503-03b1a926b1b4
+    options: {  }
+  -
+    menu_name: secondary-footer
+    title: WhiteHouse.gov
+    parent: 'menu_link_content:5803bdcb-a8ff-40d0-870e-4b61b74eecdc'
+    uri: 'https://www.whitehouse.gov/'
+    link_title: ''
+    description: WhiteHouse.gov
+    enabled: true
+    expanded: false
+    weight: 14
+    langcode: en
+    uuid: a384bfa7-0f1f-4a8b-b292-9a66ffc4732c
+    options: {  }
+  -
+    menu_name: secondary-footer
+    title: COL2
+    parent: null
+    uri: 'internal:#'
+    link_title: ''
+    description: COL2
+    enabled: true
+    expanded: true
+    weight: 2
+    langcode: en
+    uuid: 262c734d-5447-4ea4-90c0-54a08dc3d2d8
+    options: {  }
+  -
+    menu_name: secondary-footer
+    title: USDA.gov
+    parent: 'menu_link_content:262c734d-5447-4ea4-90c0-54a08dc3d2d8'
+    uri: 'https://www.usda.gov/'
+    link_title: ''
+    description: USDA.gov
+    enabled: true
+    expanded: false
+    weight: 21
+    langcode: en
+    uuid: 10c4c331-575d-4e73-83b6-9bf85a298383
+    options: {  }
+  -
+    menu_name: secondary-footer
+    title: 'Language Access Services'
+    parent: 'menu_link_content:262c734d-5447-4ea4-90c0-54a08dc3d2d8'
+    uri: 'https://www.ars.usda.gov/office-of-outreach-diversity-and-equal-opportunity/ars-language-access-services/'
+    link_title: ''
+    description: 'Language Access Services'
+    enabled: true
+    expanded: false
+    weight: 22
+    langcode: en
+    uuid: 77f83bf5-14b1-40f1-99b5-01eccd003191
+    options: {  }
+  -
+    menu_name: secondary-footer
+    title: 'Non-Discrimination Statement'
+    parent: 'menu_link_content:262c734d-5447-4ea4-90c0-54a08dc3d2d8'
+    uri: 'internal:#'
+    link_title: ''
+    description: 'Non-Discrimination Statement'
+    enabled: true
+    expanded: false
+    weight: 23
+    langcode: en
+    uuid: 1b3e5507-71d8-4d06-be5c-f8f6598997ff
+    options: {  }
+  -
+    menu_name: secondary-footer
+    title: 'Ask USDA'
+    parent: 'menu_link_content:262c734d-5447-4ea4-90c0-54a08dc3d2d8'
+    uri: 'internal:#'
+    link_title: ''
+    description: 'Ask USDA'
+    enabled: true
+    expanded: false
+    weight: 24
+    langcode: en
+    uuid: 72ee8058-1a34-4140-85df-468ec4b8264f
+    options: {  }
+  -
+    menu_name: secondary-footer
+    title: COL3
+    parent: null
+    uri: 'internal:#'
+    link_title: ''
+    description: COL3
+    enabled: true
+    expanded: true
+    weight: 3
+    langcode: en
+    uuid: a451a80c-a05c-42f9-92df-acb65823e81d
+    options: {  }
+  -
+    menu_name: secondary-footer
+    title: 'Plain Writing'
+    parent: 'menu_link_content:a451a80c-a05c-42f9-92df-acb65823e81d'
+    uri: 'internal:#'
+    link_title: ''
+    description: 'Plain Writing'
+    enabled: true
+    expanded: false
+    weight: -48
+    langcode: en
+    uuid: 8fb12af4-207e-48c8-8f91-e8907a915510
+    options: {  }
+  -
+    menu_name: secondary-footer
+    title: FOIA
+    parent: 'menu_link_content:a451a80c-a05c-42f9-92df-acb65823e81d'
+    uri: 'internal:#'
+    link_title: ''
+    description: FOIA
+    enabled: true
+    expanded: false
+    weight: -49
+    langcode: en
+    uuid: 91761b04-11b5-4cb5-b0cc-5026e47c684f
+    options: {  }
+  -
+    menu_name: secondary-footer
+    title: 'Quality of Information'
+    parent: 'menu_link_content:a451a80c-a05c-42f9-92df-acb65823e81d'
+    uri: 'internal:#'
+    link_title: ''
+    description: 'Quality of Information'
+    enabled: true
+    expanded: false
+    weight: -50
+    langcode: en
+    uuid: d7c0c879-ba85-4fac-887f-f7c57074294f
+    options: {  }
+  -
+    menu_name: secondary-footer
+    title: COL4
+    parent: null
+    uri: 'internal:#'
+    link_title: ''
+    description: COL4
+    enabled: true
+    expanded: true
+    weight: 4
+    langcode: en
+    uuid: 6a623d3c-a368-44b1-af34-10562a632299
+    options: {  }
+  -
+    menu_name: secondary-footer
+    title: 'Policies & Links'
+    parent: 'menu_link_content:6a623d3c-a368-44b1-af34-10562a632299'
+    uri: 'internal:#'
+    link_title: ''
+    description: 'Policies & Links'
+    enabled: true
+    expanded: false
+    weight: 41
+    langcode: en
+    uuid: 71492f66-5f7a-4d90-8029-3f9fabe17154
+    options: {  }
+  -
+    menu_name: secondary-footer
+    title: 'Accessibility Statement'
+    parent: 'menu_link_content:6a623d3c-a368-44b1-af34-10562a632299'
+    uri: 'internal:#'
+    link_title: ''
+    description: 'Accessibility Statement'
+    enabled: true
+    expanded: false
+    weight: 42
+    langcode: en
+    uuid: ed7b7032-3f49-4cc7-af38-a61e2d15688c
+    options: {  }
+  -
+    menu_name: secondary-footer
+    title: USA.gov
+    parent: 'menu_link_content:6a623d3c-a368-44b1-af34-10562a632299'
+    uri: 'internal:#'
+    link_title: ''
+    description: USA.gov
+    enabled: true
+    expanded: false
+    weight: 43
+    langcode: en
+    uuid: 39be42c2-ef22-4b11-95af-b35e91be8f4b
+    options: {  }
+  -
+    menu_name: footer
+    title: Research
+    parent: null
+    uri: 'internal:/research'
+    link_title: ''
+    description: Research
+    enabled: true
+    expanded: false
+    weight: 1
+    langcode: en
+    uuid: 5297b9cb-9d73-43e4-9656-4e524478bdaa
+    options: {  }
+  -
+    menu_name: footer
+    title: Media
+    parent: null
+    uri: 'internal:/media'
+    link_title: ''
+    description: Media
+    enabled: true
+    expanded: false
+    weight: 2
+    langcode: en
+    uuid: c821703f-5b6b-4341-be14-9d678c1a29d5
+    options: {  }
+  -
+    menu_name: footer
+    title: 'About ARS'
+    parent: null
+    uri: 'internal:/about_ars'
+    link_title: ''
+    description: 'About ARS'
+    enabled: true
+    expanded: false
+    weight: 3
+    langcode: en
+    uuid: f56dd3e0-ba30-4de0-935d-b6a4849076c6
+    options: {  }
+  -
+    menu_name: footer
+    title: 'Work With Us'
+    parent: null
+    uri: 'internal:/workwithus'
+    link_title: ''
+    description: 'Work With Us'
+    enabled: true
+    expanded: false
+    weight: 4
+    langcode: en
+    uuid: c44f39da-8c6b-4d62-9762-233bfbe31696
+    options: {  }
+  -
+    menu_name: homepage-menu
+    title: 'Quick Links'
+    parent: null
+    uri: 'internal:#'
+    link_title: ''
+    description: 'Quick Links'
+    enabled: true
+    expanded: false
+    weight: 1
+    langcode: en
+    uuid: 17f68421-7b08-4a28-93f4-8791eafa601d
+    options: {  }
+  -
+    menu_name: homepage-menu
+    title: Research
+    parent: null
+    uri: 'internal:#'
+    link_title: ''
+    description: Research
+    enabled: true
+    expanded: false
+    weight: 2
+    langcode: en
+    uuid: 57c3d8b4-774b-4cd2-8364-842a913787aa
+    options: {  }
+  -
+    menu_name: homepage-menu
+    title: 'News Room'
+    parent: null
+    uri: 'internal:/newsroom'
+    link_title: ''
+    description: 'News Room'
+    enabled: true
+    expanded: false
+    weight: 3
+    langcode: en
+    uuid: d6d8243c-20cc-482c-b361-39f8dc6a028c
+    options: {  }
+  -
+    menu_name: homepage-menu
+    title: 'About Us'
+    parent: null
+    uri: 'internal:/aboutus'
+    link_title: ''
+    description: 'About Us'
+    enabled: true
+    expanded: false
+    weight: 4
+    langcode: en
+    uuid: bf178710-43db-4b2f-9dd9-b8be79560eea
+    options: {  }
+  -
+    menu_name: homepage-menu
+    title: 'Lab Locations'
+    parent: null
+    uri: 'internal:/lablocations'
+    link_title: ''
+    description: 'Lab Locations'
+    enabled: true
+    expanded: false
+    weight: 5
+    langcode: en
+    uuid: 8f7e2ac1-873a-40f5-8354-7f18f34d84b2
+    options: {  }

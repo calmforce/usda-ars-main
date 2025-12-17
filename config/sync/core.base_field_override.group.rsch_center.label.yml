@@ -1,0 +1,18 @@
+uuid: e0bdbf33-8a2c-4de4-a51c-17f528bc2e6d
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.rsch_center
+id: group.rsch_center.label
+field_name: label
+entity_type: group
+bundle: rsch_center
+label: Name
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

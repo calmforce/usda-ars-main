@@ -1,0 +1,12 @@
+uuid: fec1423a-b9e7-4135-a4c8-3e0680a3d7db
+langcode: en
+status: true
+dependencies: {  }
+id: project_publications
+label: 'Project Publications'
+description: ''
+use_admin_theme: false
+path: '/research/project/{arg_0}/pubs'
+access_logic: and
+access_conditions: {  }
+parameters: {  }

@@ -1,0 +1,16 @@
+uuid: 70045bcb-aa75-4aa7-b2e9-21bdb070dc0c
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.area
+    - group.type.ars_locations
+  module:
+    - subgroup
+id: ars_locations-subgroup-area
+group_type: ars_locations
+content_plugin: 'subgroup:area'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false

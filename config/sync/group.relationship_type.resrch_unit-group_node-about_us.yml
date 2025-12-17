@@ -1,0 +1,17 @@
+uuid: dc598ff7-e567-4eb2-927b-288af6b4f633
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.resrch_unit
+    - node.type.about_us
+  module:
+    - gnode
+    - node
+id: resrch_unit-group_node-about_us
+group_type: resrch_unit
+content_plugin: 'group_node:about_us'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false

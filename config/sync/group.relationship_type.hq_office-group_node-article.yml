@@ -1,0 +1,17 @@
+uuid: e8a4f0fc-9a36-4222-ad47-145eab1ae739
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.hq_office
+    - node.type.article
+  module:
+    - gnode
+    - node
+id: hq_office-group_node-article
+group_type: hq_office
+content_plugin: 'group_node:article'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false

@@ -1,0 +1,17 @@
+uuid: b20b286a-0892-4315-b1c2-1fca3e61a701
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.news_section_block
+    - group.type.headquarters
+  module:
+    - block_content
+    - groupblock
+id: headquarters-ad3250c1fc517141353
+group_type: headquarters
+content_plugin: 'group_block:news_section_block'
+plugin_config:
+  group_cardinality: 0
+  entity_cardinality: 1
+  use_creation_wizard: false

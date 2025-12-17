@@ -1,0 +1,19 @@
+uuid: ea2a7e3a-af1b-4843-ab19-668bfced2deb
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_modecode
+    - group.type.nat_progrm
+id: group.nat_progrm.field_modecode
+field_name: field_modecode
+entity_type: group
+bundle: nat_progrm
+label: MODECODE
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

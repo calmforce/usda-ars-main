@@ -1,0 +1,16 @@
+uuid: 260c48bb-8a10-4121-8f62-5e47a0cddec0
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.nat_progrm
+  module:
+    - groupmedia
+    - media
+id: nat_progrm-group_media_type
+group_type: nat_progrm
+content_plugin: group_media_type
+plugin_config:
+  group_cardinality: 0
+  entity_cardinality: 0
+  use_creation_wizard: false

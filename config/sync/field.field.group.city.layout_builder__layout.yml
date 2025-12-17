@@ -1,0 +1,21 @@
+uuid: da536bd3-62b6-4db2-ad14-bf8f22623c47
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.layout_builder__layout
+    - group.type.city
+  module:
+    - layout_builder
+id: group.city.layout_builder__layout
+field_name: layout_builder__layout
+entity_type: group
+bundle: city
+label: Layout
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: layout_section

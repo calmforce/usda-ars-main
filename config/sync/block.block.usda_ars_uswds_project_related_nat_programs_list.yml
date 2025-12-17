@@ -1,0 +1,25 @@
+uuid: 6ae427bc-32d1-478d-a562-31018570b51f
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+    - usda_aris_public_data
+  theme:
+    - usda_ars_uswds
+id: usda_ars_uswds_project_related_nat_programs_list
+theme: usda_ars_uswds
+region: sidebar_first
+weight: -4
+provider: null
+plugin: usda_aris_related_nat_programs_block
+settings:
+  id: usda_aris_related_nat_programs_block
+  label: 'Related National Programs'
+  label_display: visible
+  provider: usda_aris_public_data
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '/research/project/*'

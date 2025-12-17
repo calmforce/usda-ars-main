@@ -1,0 +1,25 @@
+uuid: 7f38c508-7460-4fbe-a650-bd4bef1ad12a
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+    - usda_ars_groups
+  theme:
+    - usda_ars_uswds
+id: usda_ars_location_operations_menu_block
+theme: usda_ars_uswds
+region: footer_menu
+weight: -17
+provider: null
+plugin: usda_ars_location_operations_menu_block
+settings:
+  id: usda_ars_location_operations_menu_block
+  label: 'Location Operations'
+  label_display: visible
+  provider: usda_ars_groups
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '/group/*'

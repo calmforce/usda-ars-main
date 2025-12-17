@@ -1,0 +1,18 @@
+uuid: 534dacef-ce98-406d-9f24-1a2895c97615
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.city
+    - media.type.document
+  module:
+    - groupmedia
+    - media
+id: city-group_media-document
+group_type: city
+content_plugin: 'group_media:document'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false
+  tracking_enabled: 1

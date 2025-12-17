@@ -1,0 +1,24 @@
+uuid: 77464578-55d7-4aeb-a01e-d20c514b539d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_information
+    - filter.format.full_html
+    - media.type.software
+  module:
+    - text
+id: media.software.field_information
+field_name: field_information
+entity_type: media
+bundle: software
+label: Information
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - full_html
+field_type: text_long

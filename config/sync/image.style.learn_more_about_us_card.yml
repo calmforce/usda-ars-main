@@ -1,0 +1,17 @@
+uuid: bf93c8cc-51c8-470b-8a27-f4b187f11900
+langcode: en
+status: true
+dependencies:
+  module:
+    - focal_point
+name: learn_more_about_us_card
+label: 'Learn More About Us Card (216x270)'
+effects:
+  aa930d7c-3f30-466b-99a6-4a526e599874:
+    uuid: aa930d7c-3f30-466b-99a6-4a526e599874
+    id: focal_point_scale_and_crop
+    weight: 1
+    data:
+      width: 216
+      height: 270
+      crop_type: focal_point

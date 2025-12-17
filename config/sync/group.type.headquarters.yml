@@ -1,0 +1,20 @@
+uuid: 3f5840c3-1a2f-4507-ae91-9dfc2e46249f
+langcode: en
+status: true
+dependencies:
+  module:
+    - subgroup
+third_party_settings:
+  subgroup:
+    depth: 0
+    left: 1
+    right: 10
+    tree: headquarters
+id: headquarters
+label: 'ARS Headquarters'
+description: 'The only one Group of this type may exist on the site'
+new_revision: false
+creator_membership: true
+creator_wizard: false
+creator_roles:
+  - headquarters-admin

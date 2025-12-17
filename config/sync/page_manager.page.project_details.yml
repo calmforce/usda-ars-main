@@ -1,0 +1,12 @@
+uuid: f372fc98-2b93-4c50-a07f-005f8d304bd4
+langcode: en
+status: true
+dependencies: {  }
+id: project_details
+label: 'Project Details'
+description: ''
+use_admin_theme: false
+path: '/research/project/{arg_0}'
+access_logic: and
+access_conditions: {  }
+parameters: {  }

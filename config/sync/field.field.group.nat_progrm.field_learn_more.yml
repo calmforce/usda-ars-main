@@ -1,0 +1,29 @@
+uuid: fa7c0b77-bc3b-41e9-95db-11c279a8c1bf
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_learn_more
+    - group.type.nat_progrm
+    - node.type.image_card
+id: group.nat_progrm.field_learn_more
+field_name: field_learn_more
+entity_type: group
+bundle: nat_progrm
+label: 'Learn More about Our National Program'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      image_card: image_card
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

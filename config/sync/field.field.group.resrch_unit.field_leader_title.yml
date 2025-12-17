@@ -1,0 +1,19 @@
+uuid: aa81fdfd-6213-4e81-9380-92f1d5bcd70d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_leader_title
+    - group.type.resrch_unit
+id: group.resrch_unit.field_leader_title
+field_name: field_leader_title
+entity_type: group
+bundle: resrch_unit
+label: 'Leader/Director Title'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

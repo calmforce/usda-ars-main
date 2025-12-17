@@ -1,0 +1,18 @@
+uuid: 866bd280-b545-488f-af67-8e79404cfbb3
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.city
+    - media.type.video
+  module:
+    - groupmedia
+    - media
+id: city-group_media-video
+group_type: city
+content_plugin: 'group_media:video'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false
+  tracking_enabled: 1

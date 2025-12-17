@@ -1,0 +1,60 @@
+uuid: f759c9aa-5fea-42d5-8c59-8cef449f9848
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.large_video
+    - field.field.block_content.large_video.field_background_color
+    - field.field.block_content.large_video.field_video
+    - image.style.media_library
+  module:
+    - blazy
+id: block_content.large_video.default
+targetEntityType: block_content
+bundle: large_video
+mode: default
+content:
+  field_video:
+    type: blazy_media
+    label: visually_hidden
+    settings:
+      caption: {  }
+      class: ''
+      image: ''
+      link: ''
+      overlay: ''
+      title: ''
+      vanilla: false
+      layout: ''
+      view_mode: full
+      cache: 0
+      background: false
+      box_caption: ''
+      box_caption_custom: ''
+      box_media_style: ''
+      loading: ''
+      preload: false
+      responsive_image_style: ''
+      use_theme_field: false
+      box_style: ''
+      image_style: media_library
+      media_switch: ''
+      ratio: '16:9'
+      thumbnail_style: media_library
+      grid: ''
+      grid_medium: ''
+      grid_small: ''
+      style: ''
+      svg_inline: false
+      svg_fill: false
+      svg_sanitize: true
+      svg_sanitize_remote: false
+      svg_hide_caption: false
+      svg_attributes: ''
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_background_color: true
+  langcode: true
+  search_api_excerpt: true

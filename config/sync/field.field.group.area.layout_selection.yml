@@ -1,0 +1,21 @@
+uuid: 798890eb-bc95-4cef-bc48-160837ddf5f2
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.layout_selection
+    - group.type.area
+id: group.area.layout_selection
+field_name: layout_selection
+entity_type: group
+bundle: area
+label: Layout
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: layout_library
+  handler_settings: {  }
+field_type: entity_reference

@@ -1,0 +1,15 @@
+uuid: 4b3d7359-879a-427d-a42f-65b1bf085a7c
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.city
+    - user.role.administrator
+id: city-admin_in
+label: Administrator
+weight: 102
+admin: true
+scope: insider
+global_role: administrator
+group_type: city
+permissions: {  }

@@ -1,0 +1,29 @@
+uuid: e9431035-2375-4b4f-95ac-7325f4c84365
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.subjects_of_investigation
+  module:
+    - facets
+    - system
+  theme:
+    - usda_ars_uswds
+id: usda_ars_uswds_subjectsofinvestigation
+theme: usda_ars_uswds
+region: sidebar_first
+weight: -12
+provider: null
+plugin: 'facet_block:subjects_of_investigation'
+settings:
+  id: 'facet_block:subjects_of_investigation'
+  label: 'Subjects of Investigation'
+  label_display: visible
+  provider: facets
+  context_mapping: {  }
+  block_id: usda_ars_uswds_subjectsofinvestigation
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '/research/projects/*'

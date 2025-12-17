@@ -1,0 +1,21 @@
+uuid: 2d4dcf11-31d6-4936-b67b-765aefeb99d6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.layout_selection
+    - group.type.city
+id: group.city.layout_selection
+field_name: layout_selection
+entity_type: group
+bundle: city
+label: Layout
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: layout_library
+  handler_settings: {  }
+field_type: entity_reference

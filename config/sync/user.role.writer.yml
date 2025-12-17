@@ -1,0 +1,9 @@
+uuid: bce25265-36e5-4f83-9c3f-7582c726e04b
+langcode: en
+status: true
+dependencies: {  }
+id: writer
+label: Writer
+weight: 4
+is_admin: null
+permissions: {  }

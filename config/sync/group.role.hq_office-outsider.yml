@@ -1,0 +1,45 @@
+uuid: cc2b1c13-db65-4d22-a120-5dc3113c389f
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.hq_office
+    - user.role.authenticated
+id: hq_office-outsider
+label: Outsider
+weight: -101
+admin: false
+scope: outsider
+global_role: authenticated
+group_type: hq_office
+permissions:
+  - 'view group'
+  - 'view group_media:audio entity'
+  - 'view group_media:audio relationship'
+  - 'view group_media:document entity'
+  - 'view group_media:document relationship'
+  - 'view group_media:image entity'
+  - 'view group_media:image relationship'
+  - 'view group_media:remote_video entity'
+  - 'view group_media:remote_video relationship'
+  - 'view group_media:video entity'
+  - 'view group_media:video relationship'
+  - 'view group_node:article entity'
+  - 'view group_node:article relationship'
+  - 'view group_node:careers relationship'
+  - 'view group_node:image_card entity'
+  - 'view group_node:image_card relationship'
+  - 'view group_node:news entity'
+  - 'view group_node:news relationship'
+  - 'view group_node:news_article entity'
+  - 'view group_node:news_article relationship'
+  - 'view group_node:p_page entity'
+  - 'view group_node:p_page relationship'
+  - 'view group_node:page entity'
+  - 'view group_node:page relationship'
+  - 'view group_node:person entity'
+  - 'view group_node:person relationship'
+  - 'view group_term:ars_news_years entity'
+  - 'view group_term:image_cards_categories relationship'
+  - 'view group_term:news_topics entity'
+  - 'view subgroup:nat_prog_grp relationship'

@@ -1,0 +1,21 @@
+uuid: d16db6e9-71fc-46cd-b327-d9dbf5b1ba55
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_geo_location
+    - group.type.resrch_unit
+  module:
+    - geofield
+id: group.resrch_unit.field_geo_location
+field_name: field_geo_location
+entity_type: group
+bundle: resrch_unit
+label: 'Geo Location'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: geofield

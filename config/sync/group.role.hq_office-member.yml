@@ -1,0 +1,63 @@
+uuid: 21652bb8-7845-44b9-9e37-c9dbf989199d
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.hq_office
+    - user.role.authenticated
+id: hq_office-member
+label: Member
+weight: -100
+admin: false
+scope: insider
+global_role: authenticated
+group_type: hq_office
+permissions:
+  - 'create group_node:p_page entity'
+  - 'create group_node:person entity'
+  - 'delete own group_node:p_page entity'
+  - 'delete own group_node:p_page relationship'
+  - 'delete own group_node:person entity'
+  - 'delete own group_node:person relationship'
+  - 'update own group_node:p_page entity'
+  - 'update own group_node:p_page relationship'
+  - 'update own group_node:person entity'
+  - 'update own group_node:person relationship'
+  - 'view group'
+  - 'view group_media:audio entity'
+  - 'view group_media:audio relationship'
+  - 'view group_media:document entity'
+  - 'view group_media:document relationship'
+  - 'view group_media:image entity'
+  - 'view group_media:image relationship'
+  - 'view group_media:remote_video entity'
+  - 'view group_media:remote_video relationship'
+  - 'view group_media:video entity'
+  - 'view group_media:video relationship'
+  - 'view group_media_type relationship'
+  - 'view group_membership relationship'
+  - 'view group_node:article entity'
+  - 'view group_node:article relationship'
+  - 'view group_node:careers entity'
+  - 'view group_node:careers relationship'
+  - 'view group_node:image_card entity'
+  - 'view group_node:image_card relationship'
+  - 'view group_node:news entity'
+  - 'view group_node:news relationship'
+  - 'view group_node:news_article entity'
+  - 'view group_node:news_article relationship'
+  - 'view group_node:p_page entity'
+  - 'view group_node:p_page relationship'
+  - 'view group_node:page entity'
+  - 'view group_node:page relationship'
+  - 'view group_node:person entity'
+  - 'view group_node:person relationship'
+  - 'view group_term:ars_news_years entity'
+  - 'view group_term:ars_news_years relationship'
+  - 'view group_term:image_cards_categories entity'
+  - 'view group_term:image_cards_categories relationship'
+  - 'view group_term:news_topics entity'
+  - 'view group_term:news_topics relationship'
+  - 'view own unpublished group_node:p_page entity'
+  - 'view own unpublished group_node:person entity'
+  - 'view subgroup:nat_prog_grp relationship'

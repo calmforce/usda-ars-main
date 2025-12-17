@@ -1,0 +1,19 @@
+uuid: 862a7c50-3335-4015-9b77-c3281b1bb274
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_mission_statement
+    - group.type.hq_office
+id: group.hq_office.field_mission_statement
+field_name: field_mission_statement
+entity_type: group
+bundle: hq_office
+label: 'Mission Statement'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

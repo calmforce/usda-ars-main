@@ -1,0 +1,14 @@
+uuid: a30d8920-703a-46eb-bf7b-ee283f4a53b6
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.nat_prog_grp
+id: nat_prog_grp-admin
+label: 'Group Admin'
+weight: 100
+admin: true
+scope: individual
+global_role: null
+group_type: nat_prog_grp
+permissions: {  }

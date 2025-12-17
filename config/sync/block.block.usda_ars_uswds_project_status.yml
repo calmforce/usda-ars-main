@@ -1,0 +1,29 @@
+uuid: a2ad0727-5459-40df-bf64-a3d731b694c1
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.prj_status
+  module:
+    - facets
+    - system
+  theme:
+    - usda_ars_uswds
+id: usda_ars_uswds_project_status
+theme: usda_ars_uswds
+region: sidebar_first
+weight: -9
+provider: null
+plugin: 'facet_block:prj_status'
+settings:
+  id: 'facet_block:prj_status'
+  label: 'Project Status'
+  label_display: '0'
+  provider: facets
+  context_mapping: {  }
+  block_id: usda_ars_uswds_project_status
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '/research/project-list-by-program/*'

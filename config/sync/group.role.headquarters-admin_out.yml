@@ -1,0 +1,15 @@
+uuid: 976b1d2a-29cc-4ec7-94e1-eba68ce366e1
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.headquarters
+    - user.role.administrator
+id: headquarters-admin_out
+label: 'Site Admin'
+weight: 101
+admin: true
+scope: outsider
+global_role: administrator
+group_type: headquarters
+permissions: {  }

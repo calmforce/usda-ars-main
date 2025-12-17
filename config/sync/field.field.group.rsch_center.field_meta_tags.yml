@@ -1,0 +1,21 @@
+uuid: 9de649f1-2357-4c66-b0ed-a67f1c66650e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_meta_tags
+    - group.type.rsch_center
+  module:
+    - metatag
+id: group.rsch_center.field_meta_tags
+field_name: field_meta_tags
+entity_type: group
+bundle: rsch_center
+label: 'Meta tags'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: metatag

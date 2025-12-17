@@ -1,0 +1,29 @@
+uuid: f2db8fdb-d5c8-4045-99d1-d75150b03676
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.publication_type
+  module:
+    - facets
+    - system
+  theme:
+    - usda_ars_uswds
+id: usda_ars_uswds_publication_type
+theme: usda_ars_uswds
+region: sidebar_first
+weight: -11
+provider: null
+plugin: 'facet_block:publication_type'
+settings:
+  id: 'facet_block:publication_type'
+  label: 'Publication Type'
+  label_display: '0'
+  provider: facets
+  context_mapping: {  }
+  block_id: usda_ars_uswds_publication_type
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: "/research/publications/find-a-publication/*\r\n"

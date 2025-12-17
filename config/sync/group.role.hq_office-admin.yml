@@ -1,0 +1,14 @@
+uuid: 8566f4a2-1b17-4591-b341-3cd06c167c72
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.hq_office
+id: hq_office-admin
+label: 'Group Admin'
+weight: 100
+admin: true
+scope: individual
+global_role: null
+group_type: hq_office
+permissions: {  }

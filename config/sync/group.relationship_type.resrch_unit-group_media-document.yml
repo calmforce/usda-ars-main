@@ -1,0 +1,18 @@
+uuid: bd9fa44d-ab61-407c-b308-96de9249a9b5
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.resrch_unit
+    - media.type.document
+  module:
+    - groupmedia
+    - media
+id: resrch_unit-group_media-document
+group_type: resrch_unit
+content_plugin: 'group_media:document'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false
+  tracking_enabled: 1

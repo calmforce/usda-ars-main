@@ -1,0 +1,10 @@
+uuid: cf5ab4d5-2f99-412e-94ff-ccb8be31aeb9
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: NIGys9cVmX6IdEsQjtz9Mum4S6iwo_ARKssHyUpl8Cc
+id: tablet
+label: Tablet
+base_class: 'tablet:grid-col'
+weight: 6

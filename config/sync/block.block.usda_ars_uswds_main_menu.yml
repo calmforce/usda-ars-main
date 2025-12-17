@@ -1,0 +1,41 @@
+uuid: 95d1fdbf-ca25-46e7-a685-8ca9595f8f66
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.main
+  module:
+    - node
+    - system
+  theme:
+    - usda_ars_uswds
+_core:
+  default_config_hash: CiOVRRFi-zBVLcYE4aBImixhfcA3o29Tof76DZwasgQ
+id: usda_ars_uswds_main_menu
+theme: usda_ars_uswds
+region: primary_menu
+weight: -17
+provider: null
+plugin: 'system_menu_block:main'
+settings:
+  id: 'system_menu_block:main'
+  label: 'Main navigation'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 2
+  expand_all_items: false
+visibility:
+  request_path:
+    id: request_path
+    negate: true
+    pages: "/group/*\r\n/node/*\r\n<front>"
+  'entity_bundle:node':
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: '@node.node_route_context:node'
+    bundles:
+      article: article
+      news_article: news_article
+      page: page

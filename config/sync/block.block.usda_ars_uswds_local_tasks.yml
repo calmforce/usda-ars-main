@@ -1,0 +1,22 @@
+uuid: 83b282fc-386c-4d42-b840-872c41bd36fe
+langcode: en
+status: true
+dependencies:
+  theme:
+    - usda_ars_uswds
+_core:
+  default_config_hash: fYogw1FsBVhAWg84yO16U1rrJsGgI2gGnywZ7CMqujM
+id: usda_ars_uswds_local_tasks
+theme: usda_ars_uswds
+region: content
+weight: -15
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: Tabs
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: true
+visibility: {  }

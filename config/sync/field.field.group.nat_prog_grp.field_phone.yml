@@ -1,0 +1,21 @@
+uuid: 12fc65cb-b327-4390-b86f-945c05cdfeaa
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_phone
+    - group.type.nat_prog_grp
+  module:
+    - telephone
+id: group.nat_prog_grp.field_phone
+field_name: field_phone
+entity_type: group
+bundle: nat_prog_grp
+label: Phone
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: telephone

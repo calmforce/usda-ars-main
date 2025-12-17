@@ -1,0 +1,11 @@
+uuid: fae8de65-5500-427b-b093-76e8e55ef77e
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.soi
+id: taxonomy_term.soi
+target_entity_type_id: taxonomy_term
+target_bundle: soi
+default_langcode: site_default
+language_alterable: false

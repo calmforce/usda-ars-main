@@ -1,0 +1,19 @@
+uuid: ace76da1-35b5-4d3c-ab55-5f6519b81677
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_places_modecodes
+    - node.type.news_article
+id: node.news_article.field_places_modecodes
+field_name: field_places_modecodes
+entity_type: node
+bundle: news_article
+label: 'Labs in the News MODECODEs'
+description: 'MODECODEs of Research Labs and Centers mentioned in the News'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

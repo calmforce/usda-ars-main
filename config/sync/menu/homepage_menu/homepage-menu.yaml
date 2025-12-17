@@ -1,0 +1,74 @@
+-
+  url: ''
+  title: 'Quick Links'
+  description: 'Quick Links'
+  options: {  }
+  enabled: '1'
+  expanded: '0'
+  weight: '1'
+  menu_name: homepage-menu
+  link:
+    uri: 'internal:#'
+    title: ''
+    options: {  }
+  translations: {  }
+-
+  url: ''
+  title: Research
+  description: Research
+  options:
+    query: {  }
+  enabled: '1'
+  expanded: '0'
+  weight: '2'
+  menu_name: homepage-menu
+  link:
+    uri: 'internal:/research'
+    title: ''
+    options: {  }
+  translations: {  }
+-
+  url: ''
+  title: 'News Room'
+  description: 'News Room'
+  options:
+    query: {  }
+  enabled: '1'
+  expanded: '0'
+  weight: '3'
+  menu_name: homepage-menu
+  link:
+    uri: 'internal:/oc/press-room'
+    title: ''
+    options: {  }
+  translations: {  }
+-
+  url: ''
+  title: 'About Us'
+  description: 'About Us'
+  options:
+    query: {  }
+  enabled: '1'
+  expanded: '0'
+  weight: '4'
+  menu_name: homepage-menu
+  link:
+    uri: 'internal:/about-ars'
+    title: ''
+    options: {  }
+  translations: {  }
+-
+  url: ''
+  title: 'Lab Locations'
+  description: 'Lab Locations'
+  options:
+    query: {  }
+  enabled: '1'
+  expanded: '0'
+  weight: '5'
+  menu_name: homepage-menu
+  link:
+    uri: 'internal:/lab-locations'
+    title: ''
+    options: {  }
+  translations: {  }

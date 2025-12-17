@@ -1,0 +1,21 @@
+uuid: 28f12047-a9d6-41bc-96ab-9b1258f65bed
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_geo_location
+    - group.type.rsch_center
+  module:
+    - geofield
+id: group.rsch_center.field_geo_location
+field_name: field_geo_location
+entity_type: group
+bundle: rsch_center
+label: 'Geo Location'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: geofield

@@ -1,0 +1,29 @@
+uuid: cd7fc190-1948-41be-ba59-83804bba7e88
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.hot_topics_section
+    - field.storage.block_content.field_image_cards
+    - node.type.image_card
+id: block_content.hot_topics_section.field_image_cards
+field_name: field_image_cards
+entity_type: block_content
+bundle: hot_topics_section
+label: 'Hot Topics Image Cards'
+description: 'References to Image Cards'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      image_card: image_card
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: image_card
+field_type: entity_reference

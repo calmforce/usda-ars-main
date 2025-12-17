@@ -1,0 +1,19 @@
+uuid: dd769b50-11f4-4977-8559-06671eaa5231
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_mission_statement
+    - group.type.nat_progrm
+id: group.nat_progrm.field_mission_statement
+field_name: field_mission_statement
+entity_type: group
+bundle: nat_progrm
+label: 'Mission Statement'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

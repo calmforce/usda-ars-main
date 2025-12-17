@@ -1,0 +1,9 @@
+uuid: 025bf844-8b9d-4a0a-a681-a1ea8c81bc5e
+langcode: en
+status: true
+dependencies: {  }
+name: 'Subjects Of Investigation'
+vid: soi
+description: "Project's Subjects Of Investigation, with colors for front-end"
+weight: 0
+new_revision: false

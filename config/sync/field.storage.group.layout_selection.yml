@@ -1,0 +1,20 @@
+uuid: 09035fb8-7647-44f8-aa05-66f3a34b98f7
+langcode: en
+status: true
+dependencies:
+  module:
+    - group
+    - layout_library
+id: group.layout_selection
+field_name: layout_selection
+entity_type: group
+type: entity_reference
+settings:
+  target_type: layout
+module: core
+locked: true
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

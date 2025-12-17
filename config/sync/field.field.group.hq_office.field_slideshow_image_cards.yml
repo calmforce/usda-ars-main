@@ -1,0 +1,29 @@
+uuid: cc21a210-772f-48c5-b19d-c37c9ca5f579
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_slideshow_image_cards
+    - group.type.hq_office
+    - node.type.image_card
+id: group.hq_office.field_slideshow_image_cards
+field_name: field_slideshow_image_cards
+entity_type: group
+bundle: hq_office
+label: 'Slideshow Image Cards'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      image_card: image_card
+    sort:
+      field: field_category
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

@@ -1,0 +1,23 @@
+uuid: 2c58ddd0-e1e5-4e2b-afff-f60a049c93dc
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.subgroup_depth
+    - group.type.hq_office
+id: group.hq_office.subgroup_depth
+field_name: subgroup_depth
+entity_type: group
+bundle: hq_office
+label: Depth
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

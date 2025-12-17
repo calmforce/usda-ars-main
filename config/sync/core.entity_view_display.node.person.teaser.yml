@@ -1,0 +1,60 @@
+uuid: 38c98e84-e329-4c10-938f-7c50ad1883a6
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.person.body
+    - field.field.node.person.field_aris_person_id
+    - field.field.node.person.field_bottom_html
+    - field.field.node.person.field_breadcrumb_label
+    - field.field.node.person.field_email
+    - field.field.node.person.field_emp_id
+    - field.field.node.person.field_hide_page_title
+    - field.field.node.person.field_image
+    - field.field.node.person.field_meta_tags
+    - field.field.node.person.field_mode_code
+    - field.field.node.person.field_umbraco_path
+    - field.field.node.person.layout_builder__layout
+    - field.field.node.person.layout_selection
+    - image.style.medium
+    - node.type.person
+  module:
+    - image
+    - user
+id: node.person.teaser
+targetEntityType: node
+bundle: person
+mode: teaser
+content:
+  field_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: content
+      image_style: medium
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 102
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  body: true
+  field_aris_person_id: true
+  field_bottom_html: true
+  field_breadcrumb_label: true
+  field_email: true
+  field_emp_id: true
+  field_hide_page_title: true
+  field_meta_tags: true
+  field_mode_code: true
+  field_umbraco_path: true
+  langcode: true
+  layout_builder__layout: true
+  layout_selection: true
+  search_api_excerpt: true

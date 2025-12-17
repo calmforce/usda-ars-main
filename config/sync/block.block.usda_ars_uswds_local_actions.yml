@@ -1,0 +1,20 @@
+uuid: ef7f259b-c6e6-4090-a3c6-4af91ac78ff4
+langcode: en
+status: true
+dependencies:
+  theme:
+    - usda_ars_uswds
+_core:
+  default_config_hash: JKZASPT3lMWKyIVj_2Q0cWkTo14wEhnJAb0pM5R3ZVY
+id: usda_ars_uswds_local_actions
+theme: usda_ars_uswds
+region: content
+weight: -16
+provider: null
+plugin: local_actions_block
+settings:
+  id: local_actions_block
+  label: 'Primary admin actions'
+  label_display: '0'
+  provider: core
+visibility: {  }

@@ -1,0 +1,17 @@
+uuid: 14c4f911-bc93-4a27-9b25-e3864db7bd6e
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.resrch_unit
+    - node.type.pubs
+  module:
+    - gnode
+    - node
+id: resrch_unit-group_node-pubs
+group_type: resrch_unit
+content_plugin: 'group_node:pubs'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false

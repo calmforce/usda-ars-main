@@ -1,0 +1,17 @@
+uuid: 814befbc-7210-420d-99f6-fb5f3936965d
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.city
+    - node.type.image_card
+  module:
+    - gnode
+    - node
+id: city-group_node-image_card
+group_type: city
+content_plugin: 'group_node:image_card'
+plugin_config:
+  group_cardinality: 0
+  entity_cardinality: 1
+  use_creation_wizard: false

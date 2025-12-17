@@ -1,0 +1,23 @@
+uuid: 0ed2ef7d-2a3a-4f3d-82fc-1a73f777ed8a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.subgroup_depth
+    - group.type.city
+id: group.city.subgroup_depth
+field_name: subgroup_depth
+entity_type: group
+bundle: city
+label: Depth
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

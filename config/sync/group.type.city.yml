@@ -1,0 +1,20 @@
+uuid: 10cbdf0e-0744-47ff-80b1-33b39a4a11a8
+langcode: en
+status: true
+dependencies:
+  module:
+    - subgroup
+third_party_settings:
+  subgroup:
+    depth: 2
+    left: 3
+    right: 8
+    tree: ars_locations
+id: city
+label: City
+description: 'Geo Area City'
+new_revision: true
+creator_membership: true
+creator_wizard: false
+creator_roles:
+  - city-admin

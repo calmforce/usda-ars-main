@@ -1,0 +1,20 @@
+uuid: 41bed70b-63f5-47d4-a4fc-872afd853a83
+langcode: en
+status: true
+dependencies:
+  module:
+    - block_content
+    - node
+id: block_content.field_videos_image_cards
+field_name: field_videos_image_cards
+entity_type: block_content
+type: entity_reference
+settings:
+  target_type: node
+module: core
+locked: false
+cardinality: 3
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

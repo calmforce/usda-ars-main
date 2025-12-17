@@ -1,0 +1,18 @@
+uuid: 407e6533-e68d-4693-86f8-1efc40168ee4
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+id: media.field_recipients
+field_name: field_recipients
+entity_type: media
+type: email
+settings: {  }
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

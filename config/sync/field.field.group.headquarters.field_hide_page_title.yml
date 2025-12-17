@@ -1,0 +1,21 @@
+uuid: b524f427-da5e-407d-8bdb-0fc04ec430c6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_hide_page_title
+    - group.type.headquarters
+id: group.headquarters.field_hide_page_title
+field_name: field_hide_page_title
+entity_type: group
+bundle: headquarters
+label: 'Hide Page Title'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'Yes'
+  off_label: 'No'
+field_type: boolean

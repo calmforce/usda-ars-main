@@ -1,0 +1,10 @@
+uuid: b9005eb5-21d5-4317-88e2-7e25a6f7034a
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: W0f2BSxhUnOmlMm0qMY9CRfCTCEWARUTbDjHnp1J0Gs
+id: desktop
+label: Desktop
+base_class: 'desktop:grid-col'
+weight: 4

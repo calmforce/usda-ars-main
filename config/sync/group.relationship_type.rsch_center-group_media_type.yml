@@ -1,0 +1,16 @@
+uuid: dddc914f-840c-449e-81db-46c160672361
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.rsch_center
+  module:
+    - groupmedia
+    - media
+id: rsch_center-group_media_type
+group_type: rsch_center
+content_plugin: group_media_type
+plugin_config:
+  group_cardinality: 0
+  entity_cardinality: 0
+  use_creation_wizard: false

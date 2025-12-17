@@ -1,0 +1,876 @@
+uuid: 693d6ebb-a721-4d99-a494-12aee9b6b25f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_address
+    - field.storage.group.field_email
+    - field.storage.group.field_mission_statement
+    - field.storage.group.field_modecode
+    - field.storage.group.field_research_focus
+    - field.storage.group.field_research_leader
+    - field.storage.node.body
+    - field.storage.node.field_article_date
+    - field.storage.node.field_bottom_html
+    - field.storage.node.field_person
+    - field.storage.node.field_year
+  module:
+    - group
+    - node
+    - search_api_solr
+    - usda_aris_public_data
+third_party_settings:
+  search_api_solr:
+    finalize: false
+    commit_before_finalize: false
+    commit_after_finalize: false
+    debug_finalize: false
+    highlighter:
+      maxAnalyzedChars: 51200
+      fragmenter: gap
+      usePhraseHighlighter: true
+      highlightMultiTerm: true
+      preserveMulti: false
+      regex:
+        slop: 0.5
+        pattern: blank
+        maxAnalyzedChars: 10000
+      highlight:
+        mergeContiguous: false
+        requireFieldMatch: false
+        snippets: 3
+        fragsize: 0
+    mlt:
+      mintf: 1
+      mindf: 1
+      maxdf: 0
+      maxdfpct: 0
+      minwl: 0
+      maxwl: 0
+      maxqt: 100
+      maxntp: 2000
+      boost: false
+      interestingTerms: none
+    term_modifiers:
+      slop: 3
+      fuzzy: 1
+      fuzzy_analyzer: true
+    advanced:
+      index_prefix: ''
+      collection: ''
+      timezone: ''
+    multilingual:
+      limit_to_content_language: false
+      include_language_independent: true
+      use_language_undefined_as_fallback_language: false
+      specific_languages:
+        en: '0'
+      use_universal_collation: false
+id: aris_public_data
+name: 'ARIS Public Data'
+description: ''
+read_only: false
+field_settings:
+  address_line1:
+    label: 'Address » The first line of the address block'
+    datasource_id: 'entity:group'
+    property_path: 'field_address:address_line1'
+    type: text
+    dependencies:
+      config:
+        - field.storage.group.field_address
+  administrative_area:
+    label: 'Address » The top-level administrative subdivision of the country'
+    datasource_id: 'entity:group'
+    property_path: 'field_address:administrative_area'
+    type: string
+    dependencies:
+      config:
+        - field.storage.group.field_address
+  aggregated_field:
+    label: 'Aggregated field'
+    property_path: aggregated_field
+    type: string
+    configuration:
+      type: union
+      separator: |
+
+      fields: {  }
+  ar_accomplishments:
+    label: Accomplishments
+    datasource_id: 'aris:aris_reports'
+    property_path: ar_accomplishments
+    type: text
+  ar_nat_program:
+    label: 'National Program'
+    datasource_id: 'aris:aris_reports'
+    property_path: ar_nat_program
+    type: integer
+  ar_progress_report:
+    label: 'Progress Report'
+    datasource_id: 'aris:aris_reports'
+    property_path: ar_progress_report
+    type: text
+    boost: 21.0
+  ar_project_id:
+    label: 'Project ID'
+    datasource_id: 'aris:aris_reports'
+    property_path: ar_project_id
+    type: integer
+  ar_report_id:
+    label: 'Annual Report ID'
+    datasource_id: 'aris:aris_reports'
+    property_path: ar_report_id
+    type: string
+  ar_report_year:
+    label: 'Annual Report Year'
+    datasource_id: 'aris:aris_reports'
+    property_path: ar_report_year
+    type: integer
+  ar_review_pubs:
+    label: 'Review Publications'
+    datasource_id: 'aris:aris_reports'
+    property_path: ar_review_pubs
+    type: integer
+  aris_project_source_plugin_id:
+    label: 'ARIS Data Source Plugin ID'
+    datasource_id: 'aris:aris_projects'
+    property_path: aris_source_plugin_id
+    type: string
+  aris_pub_source_plugin_id:
+    label: 'ARIS Data Source Plugin ID'
+    datasource_id: 'aris:aris_people'
+    property_path: aris_source_plugin_id
+    type: string
+  aris_reports_source_plugin_id:
+    label: 'ARIS Data Source Plugin ID'
+    datasource_id: 'aris:aris_reports'
+    property_path: aris_source_plugin_id
+    type: string
+  aris_source_plugin_id:
+    label: 'ARIS Data Source Plugin ID'
+    datasource_id: 'aris:aris_pubs'
+    property_path: aris_source_plugin_id
+    type: string
+  ars_doc_type:
+    label: 'ARS document/entity type'
+    property_path: ars_doc_type
+    type: string
+  body:
+    label: Body
+    datasource_id: 'entity:node'
+    property_path: body
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.body
+  city:
+    label: 'Address » The locality (i.e. city)'
+    datasource_id: 'entity:group'
+    property_path: 'field_address:locality'
+    type: text
+    dependencies:
+      config:
+        - field.storage.group.field_address
+  dependent_locality:
+    label: 'Address » The dependent locality (i.e. neighbourhood)'
+    datasource_id: 'entity:group'
+    property_path: 'field_address:dependent_locality'
+    type: string
+    dependencies:
+      config:
+        - field.storage.group.field_address
+  field_article_date:
+    label: 'Article Date'
+    datasource_id: 'entity:node'
+    property_path: field_article_date
+    type: date
+    dependencies:
+      config:
+        - field.storage.node.field_article_date
+  field_bottom_html:
+    label: 'Bottom HTML'
+    datasource_id: 'entity:node'
+    property_path: field_bottom_html
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_bottom_html
+  field_email:
+    label: Email
+    datasource_id: 'entity:group'
+    property_path: field_email
+    type: string
+    dependencies:
+      config:
+        - field.storage.group.field_email
+  field_mission_statement:
+    label: 'Mission Statement'
+    datasource_id: 'entity:group'
+    property_path: field_mission_statement
+    type: text
+    boost: 13.0
+    dependencies:
+      config:
+        - field.storage.group.field_mission_statement
+  field_modecode:
+    label: MODECODE
+    datasource_id: 'entity:group'
+    property_path: field_modecode
+    type: string
+    dependencies:
+      config:
+        - field.storage.group.field_modecode
+  field_person:
+    label: Person
+    datasource_id: 'entity:node'
+    property_path: field_person
+    type: integer
+    dependencies:
+      config:
+        - field.storage.node.field_person
+  field_research_focus:
+    label: 'Our Research Focuses On'
+    datasource_id: 'entity:group'
+    property_path: field_research_focus
+    type: text
+    boost: 8.0
+    dependencies:
+      config:
+        - field.storage.group.field_research_focus
+  field_research_leader:
+    label: 'Research Leader/Director'
+    datasource_id: 'entity:group'
+    property_path: field_research_leader
+    type: solr_text_wstoken
+    boost: 5.0
+    dependencies:
+      config:
+        - field.storage.group.field_research_leader
+  field_year:
+    label: Year
+    datasource_id: 'entity:node'
+    property_path: field_year
+    type: integer
+    dependencies:
+      config:
+        - field.storage.node.field_year
+  id:
+    label: ID
+    datasource_id: 'entity:group'
+    property_path: id
+    type: integer
+    dependencies:
+      module:
+        - group
+  label:
+    label: Title
+    datasource_id: 'entity:group'
+    property_path: label
+    type: text
+    boost: 21.0
+    dependencies:
+      module:
+        - group
+  nid:
+    label: ID
+    datasource_id: 'entity:node'
+    property_path: nid
+    type: integer
+    dependencies:
+      module:
+        - node
+  node_type:
+    label: 'Content type'
+    datasource_id: 'entity:node'
+    property_path: type
+    type: string
+    dependencies:
+      module:
+        - node
+  people_address_bldg_abbr:
+    label: Building
+    datasource_id: 'aris:aris_people'
+    property_path: people_address_bldg_abbr
+    type: string
+  people_address_city:
+    label: City
+    datasource_id: 'aris:aris_people'
+    property_path: people_address_city
+    type: string
+  people_address_line1:
+    label: 'Address Line 1'
+    datasource_id: 'aris:aris_people'
+    property_path: people_address_line1
+    type: string
+  people_address_line2:
+    label: 'Address Line 2'
+    datasource_id: 'aris:aris_people'
+    property_path: people_address_line2
+    type: string
+  people_address_state:
+    label: State
+    datasource_id: 'aris:aris_people'
+    property_path: people_address_state
+    type: string
+  people_address_zip:
+    label: Zip
+    datasource_id: 'aris:aris_people'
+    property_path: people_address_zip
+    type: string
+  people_aggregated_field:
+    label: 'People Aggregated field'
+    property_path: aggregated_field
+    type: text
+    boost: 21.0
+    configuration:
+      type: union
+      fields:
+        - 'aris:aris_people/people_address_city'
+        - 'aris:aris_people/people_address_state'
+        - 'aris:aris_people/people_first_name'
+        - 'aris:aris_people/people_last_name'
+        - 'aris:aris_people/people_location_modecode'
+  people_common_name:
+    label: 'Common Name'
+    datasource_id: 'aris:aris_people'
+    property_path: people_common_name
+    type: string
+  people_date_last_mod:
+    label: 'Updated Date'
+    datasource_id: 'aris:aris_people'
+    property_path: people_date_last_mod
+    type: date
+  people_email:
+    label: Email
+    datasource_id: 'aris:aris_people'
+    property_path: people_email
+    type: string
+  people_employee_id:
+    label: 'Employee ID'
+    datasource_id: 'aris:aris_people'
+    property_path: people_employee_id
+    type: string
+  people_fax:
+    label: Fax
+    datasource_id: 'aris:aris_people'
+    property_path: people_fax
+    type: string
+  people_fax_area_code:
+    label: 'Fax Area Code'
+    datasource_id: 'aris:aris_people'
+    property_path: people_fax_area_code
+    type: string
+  people_first_name:
+    label: 'First Name'
+    datasource_id: 'aris:aris_people'
+    property_path: people_first_name
+    type: string
+  people_honor_name:
+    label: 'Honorific Name'
+    datasource_id: 'aris:aris_people'
+    property_path: people_honor_name
+    type: string
+  people_last_name:
+    label: 'Last Name'
+    datasource_id: 'aris:aris_people'
+    property_path: people_last_name
+    type: string
+  people_location_modecode:
+    label: 'Location MODECODE'
+    datasource_id: 'aris:aris_people'
+    property_path: people_location_modecode
+    type: 'solr_text_custom:edgestring'
+  people_middle_name:
+    label: 'Middle Name'
+    datasource_id: 'aris:aris_people'
+    property_path: people_middle_name
+    type: string
+  people_modecode:
+    label: 'Person MODECODE'
+    datasource_id: 'aris:aris_people'
+    property_path: people_modecode
+    type: string
+  people_name_suffix:
+    label: 'Name Suffix'
+    datasource_id: 'aris:aris_people'
+    property_path: people_name_suffix
+    type: string
+  people_person_id:
+    label: 'Person ID'
+    datasource_id: 'aris:aris_people'
+    property_path: people_person_id
+    type: integer
+  people_phone:
+    label: Phone
+    datasource_id: 'aris:aris_people'
+    property_path: people_phone
+    type: string
+  people_phone_area_code:
+    label: 'Phone Area Code'
+    datasource_id: 'aris:aris_people'
+    property_path: people_phone_area_code
+    type: string
+  people_phone_ext:
+    label: ext.
+    datasource_id: 'aris:aris_people'
+    property_path: people_phone_ext
+    type: string
+  people_room_num:
+    label: Room
+    datasource_id: 'aris:aris_people'
+    property_path: people_room_num
+    type: string
+  people_title:
+    label: Title
+    datasource_id: 'aris:aris_people'
+    property_path: people_title
+    type: text
+    boost: 5.0
+  postal_code:
+    label: 'Address » The postal code'
+    datasource_id: 'entity:group'
+    property_path: 'field_address:postal_code'
+    type: string
+    dependencies:
+      config:
+        - field.storage.group.field_address
+  prj_approach:
+    label: Approach
+    datasource_id: 'aris:aris_projects'
+    property_path: prj_approach
+    type: text
+  prj_city:
+    label: 'Project City'
+    datasource_id: 'aris:aris_projects'
+    property_path: prj_city
+    type: string
+  prj_city_state:
+    label: 'Project City, ST'
+    property_path: aggregated_field
+    type: string
+    configuration:
+      type: concat
+      separator: ', '
+      fields:
+        - 'aris:aris_projects/prj_city'
+        - 'aris:aris_projects/prj_state'
+  prj_collaborator:
+    label: 'Project Collaborator'
+    datasource_id: 'aris:aris_projects'
+    property_path: prj_collaborator
+    type: string
+  prj_end_date:
+    label: 'End Date'
+    datasource_id: 'aris:aris_projects'
+    property_path: prj_end_date
+    type: date
+  prj_leader:
+    label: 'Principal Investigator'
+    datasource_id: 'aris:aris_projects'
+    property_path: prj_leader
+    type: string
+  prj_leader_name:
+    label: 'Principal Investigator Name'
+    datasource_id: 'aris:aris_projects'
+    property_path: prj_leader_name
+    type: text
+    boost: 8.0
+  prj_loc_modecode:
+    label: 'Project Location MODECODE'
+    datasource_id: 'aris:aris_projects'
+    property_path: prj_loc_modecode
+    type: 'solr_text_custom:edgestring'
+  prj_loc_name:
+    label: 'Project Location Name'
+    datasource_id: 'aris:aris_projects'
+    property_path: prj_loc_name
+    type: string
+  prj_modecode:
+    label: 'Project MODECODE'
+    datasource_id: 'aris:aris_projects'
+    property_path: prj_modecode
+    type: string
+  prj_nat_programs:
+    label: 'National Programs'
+    datasource_id: 'aris:aris_projects'
+    property_path: prj_nat_programs
+    type: integer
+  prj_nat_programs_names:
+    label: 'National Programs Names'
+    datasource_id: 'aris:aris_projects'
+    property_path: prj_nat_programs_names
+    type: text
+  prj_number:
+    label: 'Project Number'
+    datasource_id: 'aris:aris_projects'
+    property_path: prj_number
+    type: string
+  prj_objective:
+    label: Objective
+    datasource_id: 'aris:aris_projects'
+    property_path: prj_objective
+    type: text
+  prj_project_id:
+    label: 'Project ID'
+    datasource_id: 'aris:aris_projects'
+    property_path: prj_project_id
+    type: integer
+  prj_soi_codes:
+    label: 'SOI Codes'
+    datasource_id: 'aris:aris_projects'
+    property_path: prj_soi_codes
+    type: integer
+  prj_soi_labels:
+    label: 'SOI Labels'
+    datasource_id: 'aris:aris_projects'
+    property_path: prj_soi_labels
+    type: string
+  prj_start_date:
+    label: 'Start Date'
+    datasource_id: 'aris:aris_projects'
+    property_path: prj_start_date
+    type: date
+  prj_state:
+    label: 'Project State Code'
+    datasource_id: 'aris:aris_projects'
+    property_path: prj_state
+    type: string
+  prj_state_name:
+    label: 'Project State Name'
+    datasource_id: 'aris:aris_projects'
+    property_path: prj_state_name
+    type: string
+  prj_status:
+    label: 'Project Status'
+    datasource_id: 'aris:aris_projects'
+    property_path: prj_status
+    type: string
+  prj_status_label:
+    label: 'Project Status Label'
+    datasource_id: 'aris:aris_projects'
+    property_path: prj_status_label
+    type: string
+  prj_team:
+    label: 'Project Team'
+    datasource_id: 'aris:aris_projects'
+    property_path: prj_team
+    type: integer
+  prj_team_links:
+    label: 'Project Team Links'
+    datasource_id: 'aris:aris_projects'
+    property_path: prj_team_names
+    type: string
+  prj_team_names:
+    label: 'Project Team Names'
+    datasource_id: 'aris:aris_projects'
+    property_path: prj_team_names
+    type: text
+    boost: 8.0
+  prj_title:
+    label: 'Project Title'
+    datasource_id: 'aris:aris_projects'
+    property_path: prj_title
+    type: text
+    boost: 21.0
+  prj_type:
+    label: 'Project Type'
+    datasource_id: 'aris:aris_projects'
+    property_path: prj_type
+    type: string
+  prj_type_label:
+    label: 'Project Type Label'
+    datasource_id: 'aris:aris_projects'
+    property_path: prj_type_label
+    type: string
+  pub_abstract:
+    label: Abstract
+    datasource_id: 'aris:aris_pubs'
+    property_path: pub_abstract
+    type: text
+  pub_acceptance_date:
+    label: 'Acceptance Date'
+    datasource_id: 'aris:aris_pubs'
+    property_path: pub_acceptance_date
+    type: date
+  pub_approval_date:
+    label: 'Approval Date'
+    datasource_id: 'aris:aris_pubs'
+    property_path: pub_approval_date
+    type: date
+  pub_authors:
+    label: 'Publication Authors'
+    datasource_id: 'aris:aris_pubs'
+    property_path: pub_authors
+    type: string
+  pub_authors_ids:
+    label: 'Publication Authors IDs'
+    datasource_id: 'aris:aris_pubs'
+    property_path: pub_authors_ids
+    type: integer
+  pub_citation:
+    label: Citation
+    datasource_id: 'aris:aris_pubs'
+    property_path: pub_citation
+    type: text
+    boost: 13.0
+  pub_composite_date:
+    label: 'Publication Composite Date'
+    property_path: composite_date_field
+    type: date
+  pub_date_active:
+    label: 'Date Active'
+    datasource_id: 'aris:aris_pubs'
+    property_path: pub_date_active
+    type: date
+  pub_date_created:
+    label: 'Created Date'
+    datasource_id: 'aris:aris_pubs'
+    property_path: pub_date_created
+    type: date
+  pub_date_last_mod:
+    label: 'Updated Date'
+    datasource_id: 'aris:aris_pubs'
+    property_path: pub_date_last_mod
+    type: date
+  pub_doi:
+    label: 'Digital Object Indicator'
+    datasource_id: 'aris:aris_pubs'
+    property_path: pub_doi
+    type: string
+  pub_journal:
+    label: Journal
+    datasource_id: 'aris:aris_pubs'
+    property_path: pub_journal
+    type: string
+  pub_journal_code:
+    label: 'Journal Code'
+    datasource_id: 'aris:aris_pubs'
+    property_path: pub_journal_code
+    type: string
+  pub_loc_modecode:
+    label: 'Publication Location MODECODE'
+    datasource_id: 'aris:aris_pubs'
+    property_path: pub_loc_modecode
+    type: 'solr_text_custom:edgestring'
+  pub_modecode:
+    label: 'Publication MODECODE'
+    datasource_id: 'aris:aris_pubs'
+    property_path: pub_modecode
+    type: string
+  pub_nat_programs:
+    label: 'National Programs'
+    datasource_id: 'aris:aris_pubs'
+    property_path: pub_nat_programs
+    type: integer
+  pub_project_id:
+    label: 'Publication Project ID'
+    datasource_id: 'aris:aris_pubs'
+    property_path: pub_project_id
+    type: integer
+  pub_pub_id:
+    label: 'Publication ID'
+    datasource_id: 'aris:aris_pubs'
+    property_path: pub_pub_id
+    type: integer
+  pub_publication_date:
+    label: 'Publication Date'
+    datasource_id: 'aris:aris_pubs'
+    property_path: pub_publication_date
+    type: date
+  pub_summary:
+    label: Summary
+    datasource_id: 'aris:aris_pubs'
+    property_path: pub_summary
+    type: text
+    boost: 5.0
+  pub_title:
+    label: 'Publication Title'
+    datasource_id: 'aris:aris_pubs'
+    property_path: pub_title
+    type: text
+    boost: 21.0
+  pub_type:
+    label: 'Publication Type'
+    datasource_id: 'aris:aris_pubs'
+    property_path: pub_type
+    type: string
+  pub_url:
+    label: 'Reprint URL'
+    datasource_id: 'aris:aris_pubs'
+    property_path: pub_url
+    type: string
+  pub_year:
+    label: 'Publication Year'
+    property_path: pub_year_string_field
+    type: string
+  state:
+    label: 'Address » The top-level administrative subdivision of the country'
+    datasource_id: 'entity:group'
+    property_path: 'field_address:administrative_area'
+    type: text
+    dependencies:
+      config:
+        - field.storage.group.field_address
+  status:
+    label: Boolean
+    datasource_id: 'entity:node'
+    property_path: status
+    type: boolean
+    dependencies:
+      module:
+        - node
+  title:
+    label: Title
+    datasource_id: 'entity:node'
+    property_path: title
+    type: text
+    boost: 21.0
+    dependencies:
+      module:
+        - node
+  type:
+    label: 'Group type'
+    datasource_id: 'entity:group'
+    property_path: type
+    type: string
+    dependencies:
+      module:
+        - group
+  uid:
+    label: 'Entity reference'
+    datasource_id: 'entity:node'
+    property_path: uid
+    type: integer
+    dependencies:
+      module:
+        - node
+datasource_settings:
+  'aris:aris_people':
+    bundles:
+      default: '0'
+      selected:
+        - people
+  'aris:aris_projects': {  }
+  'aris:aris_pubs':
+    bundles:
+      default: '0'
+      selected:
+        - pubs
+  'aris:aris_reports': {  }
+  'entity:group':
+    bundles:
+      default: true
+      selected:
+        - headquarters
+    languages:
+      default: true
+      selected: {  }
+  'entity:node':
+    bundles:
+      default: false
+      selected:
+        - article
+        - news_article
+        - p_page
+        - page
+        - person
+    languages:
+      default: true
+      selected: {  }
+processor_settings:
+  add_url: {  }
+  aggregated_field: {  }
+  ars_doc_type: {  }
+  auto_aggregated_fulltext_field: {  }
+  composite_date_field: {  }
+  custom_value: {  }
+  entity_status: {  }
+  entity_type: {  }
+  html_filter:
+    weights:
+      preprocess_index: -15
+      preprocess_query: -15
+    all_fields: false
+    fields:
+      - ar_accomplishments
+      - ar_progress_report
+      - body
+      - field_bottom_html
+      - field_mission_statement
+      - field_research_focus
+      - people_address_bldg_abbr
+      - people_address_city
+      - people_address_line1
+      - people_address_line2
+      - people_address_state
+      - people_address_zip
+      - people_aggregated_field
+      - people_common_name
+      - people_email
+      - people_employee_id
+      - people_fax
+      - people_fax_area_code
+      - people_first_name
+      - people_honor_name
+      - people_last_name
+      - people_location_modecode
+      - people_middle_name
+      - people_modecode
+      - people_name_suffix
+      - people_phone
+      - people_phone_area_code
+      - people_phone_ext
+      - people_room_num
+      - people_title
+      - prj_approach
+      - prj_city
+      - prj_city_state
+      - prj_collaborator
+      - prj_leader
+      - prj_leader_name
+      - prj_loc_modecode
+      - prj_loc_name
+      - prj_modecode
+      - prj_number
+      - prj_soi_labels
+      - prj_state
+      - prj_state_name
+      - prj_status
+      - prj_status_label
+      - prj_team_names
+      - prj_title
+      - prj_type
+      - prj_type_label
+      - pub_authors
+      - pub_journal
+      - pub_journal_code
+      - pub_loc_modecode
+      - pub_modecode
+      - pub_title
+      - pub_type
+      - pub_url
+      - pub_year
+    title: true
+    alt: true
+    tags:
+      b: 2.0
+      h1: 5.0
+      h2: 3.0
+      h3: 2.0
+      strong: 2.0
+  language_with_fallback: {  }
+  pub_year_string_field: {  }
+  rendered_item: {  }
+  solr_date_range:
+    weights:
+      preprocess_index: 0
+tracker_settings:
+  default:
+    indexing_order: fifo
+options:
+  cron_limit: 50
+  delete_on_fail: false
+  index_directly: true
+  track_changes_in_references: true
+server: null

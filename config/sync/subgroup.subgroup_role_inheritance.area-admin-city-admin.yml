@@ -1,0 +1,11 @@
+uuid: 4a782931-e313-43c8-afc5-fac90936649e
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.role.area-admin
+    - group.role.city-admin
+id: area-admin-city-admin
+source: area-admin
+target: city-admin
+tree: ars_locations

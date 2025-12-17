@@ -1,0 +1,15 @@
+uuid: 8b2a6410-ccdb-446b-92c0-0db18c6cdd2f
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.headquarters
+  module:
+    - groupmedia
+    - media
+id: headquarters-group_media_type
+group_type: headquarters
+content_plugin: group_media_type
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 0

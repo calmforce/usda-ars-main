@@ -1,0 +1,23 @@
+uuid: 57477ce8-1f87-4f84-8ed7-c436bf08f4bd
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_aris_person_id
+    - node.type.person
+id: node.person.field_aris_person_id
+field_name: field_aris_person_id
+entity_type: node
+bundle: person
+label: 'ARIS Person ID'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

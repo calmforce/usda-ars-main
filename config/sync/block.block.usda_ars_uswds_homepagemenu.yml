@@ -1,0 +1,29 @@
+uuid: 6e260256-3301-4b87-89b6-1550f5e0b883
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.homepage-menu
+  module:
+    - system
+  theme:
+    - usda_ars_uswds
+id: usda_ars_uswds_homepagemenu
+theme: usda_ars_uswds
+region: primary_menu
+weight: -14
+provider: null
+plugin: 'system_menu_block:homepage-menu'
+settings:
+  id: 'system_menu_block:homepage-menu'
+  label: 'Homepage Menu'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 0
+  expand_all_items: false
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'

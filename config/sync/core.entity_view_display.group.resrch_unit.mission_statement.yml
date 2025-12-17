@@ -1,0 +1,86 @@
+uuid: 9ffbba40-caab-48e7-bb34-0b603aeb3dde
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.group.mission_statement
+    - field.field.group.resrch_unit.field_address
+    - field.field.group.resrch_unit.field_breadcrumb_label
+    - field.field.group.resrch_unit.field_email
+    - field.field.group.resrch_unit.field_fax
+    - field.field.group.resrch_unit.field_geo_location
+    - field.field.group.resrch_unit.field_hero_callout
+    - field.field.group.resrch_unit.field_hero_image
+    - field.field.group.resrch_unit.field_hero_link
+    - field.field.group.resrch_unit.field_hide_page_title
+    - field.field.group.resrch_unit.field_join_ars_image
+    - field.field.group.resrch_unit.field_join_ars_link
+    - field.field.group.resrch_unit.field_leader_title
+    - field.field.group.resrch_unit.field_meta_tags
+    - field.field.group.resrch_unit.field_mission_statement
+    - field.field.group.resrch_unit.field_modecode
+    - field.field.group.resrch_unit.field_phone
+    - field.field.group.resrch_unit.field_research_leader
+    - field.field.group.resrch_unit.field_slideshow_image_cards
+    - field.field.group.resrch_unit.field_umbraco_node_url
+    - field.field.group.resrch_unit.field_umbraco_path
+    - field.field.group.resrch_unit.layout_builder__layout
+    - field.field.group.resrch_unit.layout_selection
+    - field.field.group.resrch_unit.subgroup_depth
+    - field.field.group.resrch_unit.subgroup_left
+    - field.field.group.resrch_unit.subgroup_right
+    - field.field.group.resrch_unit.subgroup_tree
+    - group.type.resrch_unit
+  module:
+    - layout_builder
+    - layout_library
+third_party_settings:
+  layout_builder:
+    enabled: false
+    allow_custom: false
+  layout_library:
+    enable: true
+id: group.resrch_unit.mission_statement
+targetEntityType: group
+bundle: resrch_unit
+mode: mission_statement
+content:
+  field_mission_statement:
+    type: basic_string
+    label: visually_hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 11
+    region: content
+hidden:
+  changed: true
+  created: true
+  field_address: true
+  field_breadcrumb_label: true
+  field_email: true
+  field_fax: true
+  field_geo_location: true
+  field_hero_callout: true
+  field_hero_image: true
+  field_hero_link: true
+  field_hide_page_title: true
+  field_join_ars_image: true
+  field_join_ars_link: true
+  field_leader_title: true
+  field_meta_tags: true
+  field_modecode: true
+  field_phone: true
+  field_research_leader: true
+  field_slideshow_image_cards: true
+  field_umbraco_node_url: true
+  field_umbraco_path: true
+  label: true
+  langcode: true
+  layout_builder__layout: true
+  layout_selection: true
+  search_api_excerpt: true
+  subgroup_depth: true
+  subgroup_left: true
+  subgroup_right: true
+  subgroup_tree: true
+  uid: true

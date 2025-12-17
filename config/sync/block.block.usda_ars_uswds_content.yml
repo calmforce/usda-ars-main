@@ -1,0 +1,22 @@
+uuid: 5a610577-0122-490b-8876-c22b212003e4
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - usda_ars_uswds
+_core:
+  default_config_hash: FvOVFiMTVN45_3fO53AWUhghw_CpXVYTU_WY4l_Rgbo
+id: usda_ars_uswds_content
+theme: usda_ars_uswds
+region: content
+weight: -14
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Main page content'
+  label_display: '0'
+  provider: system
+visibility: {  }

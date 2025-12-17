@@ -1,0 +1,17 @@
+uuid: 562e4df9-b8ca-4b3c-87ac-f286ed577516
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.nat_progrm
+    - node.type.news_article
+  module:
+    - gnode
+    - node
+id: nat_progrm-381af3376544abe62a394
+group_type: nat_progrm
+content_plugin: 'group_node:news_article'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false

@@ -1,0 +1,23 @@
+uuid: 27b8eff9-fe91-4f11-b2b1-ec8922164606
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.subgroup_left
+    - group.type.hq_office
+id: group.hq_office.subgroup_left
+field_name: subgroup_left
+entity_type: group
+bundle: hq_office
+label: Left
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

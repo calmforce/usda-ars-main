@@ -1,0 +1,17 @@
+uuid: 4a0a946a-4f16-416f-9d68-2d58b9d66a04
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.rsch_center
+    - node.type.article
+  module:
+    - gnode
+    - node
+id: rsch_center-group_node-article
+group_type: rsch_center
+content_plugin: 'group_node:article'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false

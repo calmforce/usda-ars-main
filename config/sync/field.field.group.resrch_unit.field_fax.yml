@@ -1,0 +1,21 @@
+uuid: eebea238-f78a-4122-9b41-5aa277d8aeea
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_fax
+    - group.type.resrch_unit
+  module:
+    - telephone
+id: group.resrch_unit.field_fax
+field_name: field_fax
+entity_type: group
+bundle: resrch_unit
+label: Fax
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: telephone

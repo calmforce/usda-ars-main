@@ -1,0 +1,21 @@
+uuid: 4b8117b6-1c61-4b98-a5cb-051ea1018520
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.layout_selection
+    - node.type.staff
+id: node.staff.layout_selection
+field_name: layout_selection
+entity_type: node
+bundle: staff
+label: Layout
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: layout_library
+  handler_settings: {  }
+field_type: entity_reference

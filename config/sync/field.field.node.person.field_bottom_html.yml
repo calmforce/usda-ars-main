@@ -1,0 +1,30 @@
+uuid: 79a71e23-68d0-4b72-af0c-e25daaed2eab
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_bottom_html
+    - filter.format.basic_html
+    - filter.format.full_html
+    - filter.format.plain_text
+    - filter.format.restricted_html
+    - node.type.person
+  module:
+    - text
+id: node.person.field_bottom_html
+field_name: field_bottom_html
+entity_type: node
+bundle: person
+label: 'Bottom HTML'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - basic_html
+    - restricted_html
+    - full_html
+    - plain_text
+field_type: text_long

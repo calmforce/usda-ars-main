@@ -1,0 +1,10 @@
+uuid: ad409ab1-2adb-4adc-baba-a313342159e8
+langcode: en
+status: true
+dependencies: {  }
+id: post_migration_tasks
+label: 'Post-Migration Tasks'
+description: 'Some tasks that should be executed after migrations'
+source_type: 'Umbraco MS SQL DB'
+module: null
+shared_configuration: null

@@ -1,0 +1,26 @@
+uuid: fd761ebe-95a6-4b16-94bd-8ffdf663b50e
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.multi_link_image_card.field_featured_image
+    - field.field.node.multi_link_image_card.field_link
+    - node.type.multi_link_image_card
+  module:
+    - user
+id: node.multi_link_image_card.teaser
+targetEntityType: node
+bundle: multi_link_image_card
+mode: teaser
+content:
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_featured_image: true
+  field_link: true
+  langcode: true
+  search_api_excerpt: true

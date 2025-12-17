@@ -1,0 +1,32 @@
+uuid: 297a73b7-dec4-4d7a-9776-7582a729cdc8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.p_page.body
+    - field.field.node.p_page.field_person
+    - node.type.p_page
+  module:
+    - text
+    - user
+id: node.p_page.default
+targetEntityType: node
+bundle: p_page
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_person: true
+  langcode: true
+  search_api_excerpt: true

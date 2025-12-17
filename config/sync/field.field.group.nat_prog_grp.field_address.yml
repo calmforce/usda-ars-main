@@ -1,0 +1,34 @@
+uuid: 11e483b8-62ee-45c2-8d09-52538821d9b9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_address
+    - group.type.nat_prog_grp
+  module:
+    - address
+id: group.nat_prog_grp.field_address
+field_name: field_address
+entity_type: group
+bundle: nat_prog_grp
+label: Address
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  available_countries:
+    US: US
+  langcode_override: ''
+  field_overrides:
+    givenName:
+      override: hidden
+    additionalName:
+      override: hidden
+    familyName:
+      override: hidden
+    sortingCode:
+      override: hidden
+  fields: {  }
+field_type: address

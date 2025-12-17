@@ -1,0 +1,19 @@
+uuid: 6d41a91f-164b-4013-8828-eb44aa9a0fc8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_leader_title
+    - group.type.nat_prog_grp
+id: group.nat_prog_grp.field_leader_title
+field_name: field_leader_title
+entity_type: group
+bundle: nat_prog_grp
+label: 'Leader/Director Title'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,29 @@
+uuid: ecce5e40-98b0-4260-a9fb-98e40ad877b9
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.aris_solr_data
+  module:
+    - system
+    - views
+  theme:
+    - usda_ars_uswds
+id: usda_ars_uswds_project_reports_years
+theme: usda_ars_uswds
+region: sidebar_first
+weight: -6
+provider: null
+plugin: 'views_block:aris_solr_data-project_reports_years'
+settings:
+  id: 'views_block:aris_solr_data-project_reports_years'
+  label: 'Project Annual Reports'
+  label_display: visible
+  provider: views
+  views_label: 'Project Annual Reports'
+  items_per_page: none
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '/research/project/*'

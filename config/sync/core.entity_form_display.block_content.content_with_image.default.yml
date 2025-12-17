@@ -1,0 +1,62 @@
+uuid: 084f8782-3bb3-449c-bfc5-b927ce157c0e
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.content_with_image
+    - field.field.block_content.content_with_image.body
+    - field.field.block_content.content_with_image.field_background_color
+    - field.field.block_content.content_with_image.field_featured_image
+  module:
+    - color_field
+    - field_layout
+    - layout_discovery
+    - text
+third_party_settings:
+  field_layout:
+    id: layout_onecol
+    settings:
+      label: ''
+id: block_content.content_with_image.default
+targetEntityType: block_content
+bundle: content_with_image
+mode: default
+content:
+  body:
+    type: text_textarea_with_summary
+    weight: 2
+    region: content
+    settings:
+      rows: 9
+      summary_rows: 3
+      placeholder: ''
+      show_summary: false
+    third_party_settings: {  }
+  field_background_color:
+    type: color_field_widget_default
+    weight: 3
+    region: content
+    settings:
+      placeholder_color: ''
+      placeholder_opacity: ''
+    third_party_settings: {  }
+  field_featured_image:
+    type: entity_reference_autocomplete
+    weight: 1
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  info:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  langcode: true

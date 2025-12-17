@@ -1,0 +1,12 @@
+uuid: 7e61fca7-83d0-4104-830f-df36caf8fea0
+langcode: en
+status: true
+dependencies: {  }
+id: project_list_by_state
+label: 'Project List For Program By States'
+description: ''
+use_admin_theme: false
+path: '/research/research-programs-by-state/{arg_0}'
+access_logic: and
+access_conditions: {  }
+parameters: {  }

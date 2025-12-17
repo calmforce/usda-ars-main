@@ -1,0 +1,27 @@
+uuid: d06e0443-77fa-4bc7-b1f7-f9b25e863e52
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_media_file
+    - media.type.software
+  module:
+    - file
+id: media.software.field_media_file
+field_name: field_media_file
+entity_type: media
+bundle: software
+label: 'File Downloads'
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: '[date:custom:Y]-[date:custom:m]'
+  file_extensions: 'txt doc docx wpd pdf zip gz exe jar msi r sh xls xlsx'
+  max_filesize: ''
+  description_field: true
+field_type: file

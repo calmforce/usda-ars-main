@@ -1,0 +1,21 @@
+_core:
+  default_config_hash: g5cFjz6-RQXG7n-9LLK-ZpAlM5blpT8YkOp_mto5ztY
+bot_blocker_return_gone: true
+bot_blocker_html: '<h1>Access denied</h1><p>Excessive crawling detected.</p>'
+bot_blocker_banned_substrings:
+  - Scrapy
+  - HTTrack
+  - Go-http-client
+  - GPTBot
+  - ChatGPT-User
+  - Google-Extended
+  - CCBot
+  - PerplexityBot
+  - ClaudeBot
+  - anthropic-ai
+bot_blocker_min_versions:
+  chrome: 80
+  firefox: 72
+  safari: 13
+  edge: 78
+  opera: 66

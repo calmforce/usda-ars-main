@@ -1,0 +1,29 @@
+uuid: 2e2c10e5-635d-400c-b72d-808971d683ad
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_hero_image
+    - group.type.headquarters
+    - media.type.image
+id: group.headquarters.field_hero_image
+field_name: field_hero_image
+entity_type: group
+bundle: headquarters
+label: 'Hero Slider Image'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

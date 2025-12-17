@@ -1,0 +1,18 @@
+uuid: 7eb099d8-25d5-4a6a-a3f1-845db048b27a
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.rsch_center
+    - media.type.image
+  module:
+    - groupmedia
+    - media
+id: rsch_center-group_media-image
+group_type: rsch_center
+content_plugin: 'group_media:image'
+plugin_config:
+  group_cardinality: 0
+  entity_cardinality: 1
+  use_creation_wizard: false
+  tracking_enabled: 1

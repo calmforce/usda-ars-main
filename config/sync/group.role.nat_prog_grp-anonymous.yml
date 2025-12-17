@@ -1,0 +1,27 @@
+uuid: f96e7b68-7beb-47c7-bcd8-fcf86ac8eeec
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.nat_prog_grp
+    - user.role.anonymous
+id: nat_prog_grp-anonymous
+label: Anonymous
+weight: -102
+admin: false
+scope: outsider
+global_role: anonymous
+group_type: nat_prog_grp
+permissions:
+  - 'view group'
+  - 'view group_media:audio entity'
+  - 'view group_media:document entity'
+  - 'view group_media:image entity'
+  - 'view group_media:remote_video entity'
+  - 'view group_media:video entity'
+  - 'view group_node:article entity'
+  - 'view group_node:image_card entity'
+  - 'view group_node:image_card relationship'
+  - 'view group_node:news_article entity'
+  - 'view group_node:page entity'
+  - 'view group_node:person entity'

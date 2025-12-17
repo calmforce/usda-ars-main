@@ -1,0 +1,11 @@
+uuid: b3a20953-3bdf-4d16-85f9-023e8efa8cb4
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.collabs
+id: node.collabs
+target_entity_type_id: node
+target_bundle: collabs
+default_langcode: site_default
+language_alterable: false

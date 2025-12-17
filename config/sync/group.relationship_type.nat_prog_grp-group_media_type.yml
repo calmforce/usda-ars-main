@@ -1,0 +1,16 @@
+uuid: 3cd91c4d-2a8f-406a-92ec-cfd54b5dd00e
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.nat_prog_grp
+  module:
+    - groupmedia
+    - media
+id: nat_prog_grp-group_media_type
+group_type: nat_prog_grp
+content_plugin: group_media_type
+plugin_config:
+  group_cardinality: 0
+  entity_cardinality: 0
+  use_creation_wizard: false

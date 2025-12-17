@@ -1,0 +1,33 @@
+uuid: 15492966-6aba-4115-a4cd-0c5914b5b3e5
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.image_cards
+    - field.field.block_content.image_cards.body
+    - field.field.block_content.image_cards.field_image_cards
+  module:
+    - text
+id: block_content.image_cards.default
+targetEntityType: block_content
+bundle: image_cards
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_image_cards:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  langcode: true
+  search_api_excerpt: true

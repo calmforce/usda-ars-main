@@ -1,0 +1,11 @@
+uuid: a9583da6-2341-4ac8-855d-4e89c856dfe1
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.role.resrch_unit-admin
+    - group.role.rsch_center-admin
+id: subgroup_role_inheritance_df6f08
+source: rsch_center-admin
+target: resrch_unit-admin
+tree: ars_locations

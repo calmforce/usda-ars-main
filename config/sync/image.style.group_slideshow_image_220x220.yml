@@ -1,0 +1,15 @@
+uuid: 736e2900-b284-430f-ad34-2056b2f2b526
+langcode: en
+status: true
+dependencies: {  }
+name: group_slideshow_image_220x220
+label: 'Group Slideshow image 220x220'
+effects:
+  36b5a0cb-01ea-4eac-8ce4-e36061b1224e:
+    uuid: 36b5a0cb-01ea-4eac-8ce4-e36061b1224e
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 220
+      height: 220
+      anchor: center-center

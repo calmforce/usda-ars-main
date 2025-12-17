@@ -1,0 +1,13 @@
+uuid: a21a557b-c2d8-4bc6-ac40-9b5f50bdc460
+langcode: en
+status: true
+dependencies: {  }
+name: homepage_menu
+label: 'Homepage Menu'
+source: codebase
+source_config:
+  format: yaml
+  menus:
+    homepage-menu: homepage-menu
+  import_path: ../config/sync/menu/homepage_menu
+weight: 0

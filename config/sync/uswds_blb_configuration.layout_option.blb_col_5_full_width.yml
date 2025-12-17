@@ -1,0 +1,19 @@
+uuid: aa5f2cad-b82d-43c1-b872-7de0bc68ab9c
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: DxXggq6CpWkaHAD8onDl_6oPN4I-qO9QlVLkRv4JcBI
+id: blb_col_5_full_width
+layout_id: blb_col_5
+label: 'Full width'
+structure: '12'
+default_breakpoints:
+  desktop: desktop
+  mobile: '0'
+  tablet: '0'
+breakpoints:
+  desktop: desktop
+  mobile: mobile
+  tablet: tablet
+weight: 0

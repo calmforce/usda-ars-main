@@ -1,0 +1,37 @@
+uuid: 6d1ad480-df7c-4c84-8bd4-5417ec3b546a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_places
+    - group.type.area
+    - group.type.city
+    - group.type.nat_prog_grp
+    - group.type.resrch_unit
+    - group.type.rsch_center
+    - node.type.news_article
+id: node.news_article.field_places
+field_name: field_places
+entity_type: node
+bundle: news_article
+label: 'Labs in the News'
+description: 'Research Labs and Centers mentioned in the News'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:group'
+  handler_settings:
+    target_bundles:
+      city: city
+      area: area
+      nat_prog_grp: nat_prog_grp
+      rsch_center: rsch_center
+      resrch_unit: resrch_unit
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: area
+field_type: entity_reference

@@ -1,0 +1,19 @@
+uuid: 2ff389a2-71f9-49d3-bd52-ca90cea6553f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_leader_title
+    - group.type.hq_office
+id: group.hq_office.field_leader_title
+field_name: field_leader_title
+entity_type: group
+bundle: hq_office
+label: 'Leader/Director Title'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

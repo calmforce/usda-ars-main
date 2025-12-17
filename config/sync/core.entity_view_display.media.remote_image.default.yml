@@ -1,0 +1,41 @@
+uuid: 02bdb285-e350-47d2-bcb2-5a1a8cae7325
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.media.remote_image.field_media_oembed_image
+    - media.type.remote_image
+  module:
+    - media
+_core:
+  default_config_hash: VsdDq-n-PMWxf_B0Nkn89X7aeQl1_KhFcz0X1iDf3Tc
+id: media.remote_image.default
+targetEntityType: media
+bundle: remote_image
+mode: default
+content:
+  field_media_oembed_image:
+    type: oembed
+    label: visually_hidden
+    settings:
+      max_width: 0
+      max_height: 0
+      loading:
+        attribute: eager
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  name:
+    type: string
+    label: visually_hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  created: true
+  langcode: true
+  search_api_excerpt: true
+  thumbnail: true
+  uid: true

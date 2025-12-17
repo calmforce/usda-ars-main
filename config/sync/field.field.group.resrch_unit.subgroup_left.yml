@@ -1,0 +1,23 @@
+uuid: b78fcef0-4873-4fe1-af54-deb0b3d38fd5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.subgroup_left
+    - group.type.resrch_unit
+id: group.resrch_unit.subgroup_left
+field_name: subgroup_left
+entity_type: group
+bundle: resrch_unit
+label: Left
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

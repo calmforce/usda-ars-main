@@ -1,0 +1,19 @@
+uuid: c9b88325-30f8-4041-9f1e-bda56a0a60b9
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.area
+    - group_content_menu.group_content_menu_type.research_group_menu
+  module:
+    - group_content_menu
+id: area-76edfe13414ffea4703b3b8544c
+group_type: area
+content_plugin: 'group_content_menu:research_group_menu'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false
+  auto_create_group_menu: false
+  auto_create_home_link: false
+  auto_create_home_link_title: Home

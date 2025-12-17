@@ -1,0 +1,24 @@
+uuid: 33a406f5-55a4-402e-94fd-e5ec82fd0834
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.pubs
+  module:
+    - text
+id: node.pubs.body
+field_name: body
+entity_type: node
+bundle: pubs
+label: Body
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

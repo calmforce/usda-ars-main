@@ -1,0 +1,18 @@
+uuid: 9cb56710-a5b9-4caa-8c42-dc50a42bfd7c
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus:
+      - main
+    parent: 'main:'
+name: 'News page'
+type: news
+description: 'Location News page'
+help: null
+new_revision: false
+preview_mode: 1
+display_submitted: false

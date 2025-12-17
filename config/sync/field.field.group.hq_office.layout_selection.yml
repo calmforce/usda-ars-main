@@ -1,0 +1,21 @@
+uuid: 366d4496-7c3e-4cdb-98e8-920a3d7e505b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.layout_selection
+    - group.type.hq_office
+id: group.hq_office.layout_selection
+field_name: layout_selection
+entity_type: group
+bundle: hq_office
+label: Layout
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: layout_library
+  handler_settings: {  }
+field_type: entity_reference

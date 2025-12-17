@@ -1,0 +1,11 @@
+uuid: 84aa3905-2445-4d1e-a69c-caf66d4b49bd
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.role.city-group_content_editor
+    - group.role.rsch_center-grp_content_edit
+id: subgroup_role_inheritance_1ec33d
+source: city-group_content_editor
+target: rsch_center-grp_content_edit
+tree: ars_locations

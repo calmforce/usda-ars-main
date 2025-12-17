@@ -1,0 +1,19 @@
+uuid: fa65998d-b596-49e2-aca5-d526d742af65
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_research_leader
+    - group.type.hq_office
+id: group.hq_office.field_research_leader
+field_name: field_research_leader
+entity_type: group
+bundle: hq_office
+label: 'Research Leader/Director'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

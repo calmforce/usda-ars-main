@@ -1,0 +1,25 @@
+uuid: 661fbcef-8a20-477b-85f9-a261d39c39af
+langcode: en
+status: false
+dependencies:
+  module:
+    - system
+  theme:
+    - usda_ars_uswds
+_core:
+  default_config_hash: 7gmaBz8bOHMrDveIVeYki3NOC-Kjm5s6B4oRjFGdIGU
+id: usda_ars_uswds_branding
+theme: usda_ars_uswds
+region: header
+weight: -9
+provider: null
+plugin: system_branding_block
+settings:
+  id: system_branding_block
+  label: 'Site branding'
+  label_display: '0'
+  provider: system
+  use_site_logo: true
+  use_site_name: true
+  use_site_slogan: false
+visibility: {  }

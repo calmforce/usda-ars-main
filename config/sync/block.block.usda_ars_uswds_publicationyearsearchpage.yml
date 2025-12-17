@@ -1,0 +1,29 @@
+uuid: d1c96082-a44d-47a4-b957-6bb4bb532d63
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.search_page_pub_year
+  module:
+    - facets
+    - system
+  theme:
+    - usda_ars_uswds
+id: usda_ars_uswds_publicationyearsearchpage
+theme: usda_ars_uswds
+region: sidebar_first
+weight: -10
+provider: null
+plugin: 'facet_block:search_page_pub_year'
+settings:
+  id: 'facet_block:search_page_pub_year'
+  label: 'Publication Year'
+  label_display: '0'
+  provider: facets
+  context_mapping: {  }
+  block_id: usda_ars_uswds_publicationyearsearchpage
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: "/research/publications/find-a-publication/*\r\n"

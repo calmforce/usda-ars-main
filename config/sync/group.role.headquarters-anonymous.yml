@@ -1,0 +1,29 @@
+uuid: e0b4bb0c-5b62-4f3f-881b-dfdb4effe231
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.headquarters
+    - user.role.anonymous
+id: headquarters-anonymous
+label: Anonymous
+weight: -102
+admin: false
+scope: outsider
+global_role: anonymous
+group_type: headquarters
+permissions:
+  - 'view group'
+  - 'view group_media:audio entity'
+  - 'view group_media:document entity'
+  - 'view group_media:image entity'
+  - 'view group_media:remote_video entity'
+  - 'view group_media:software entity'
+  - 'view group_media:software relationship'
+  - 'view group_media:video entity'
+  - 'view group_node:article entity'
+  - 'view group_node:news_article entity'
+  - 'view group_node:page entity'
+  - 'view group_node:person entity'
+  - 'view group_node:software entity'
+  - 'view group_node:software relationship'

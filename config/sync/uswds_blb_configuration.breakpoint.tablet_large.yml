@@ -1,0 +1,10 @@
+uuid: f894b413-5047-4587-b115-ca6d2b873669
+langcode: en
+status: false
+dependencies: {  }
+_core:
+  default_config_hash: tBzgmHm6TdQ0M0_U5vkikiGbMuoqDrjnTbj5TzAqpB0
+id: tablet_large
+label: 'Tablet Large'
+base_class: 'tablet-lg:grid-col'
+weight: 5

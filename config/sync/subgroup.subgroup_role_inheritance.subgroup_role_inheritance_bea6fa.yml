@@ -1,0 +1,11 @@
+uuid: ee5549cd-67d7-4c3a-ae80-c71616ba7c03
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.role.headquarters-admin
+    - group.role.hq_office-admin
+id: subgroup_role_inheritance_bea6fa
+source: headquarters-admin
+target: hq_office-admin
+tree: headquarters

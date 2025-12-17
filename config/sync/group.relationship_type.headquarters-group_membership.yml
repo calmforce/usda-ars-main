@@ -1,0 +1,15 @@
+uuid: 2e90269c-c4ea-4abe-8109-5e1ad48d85cd
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.headquarters
+  module:
+    - user
+id: headquarters-group_membership
+group_type: headquarters
+content_plugin: group_membership
+plugin_config:
+  group_cardinality: 0
+  entity_cardinality: 1
+  use_creation_wizard: false

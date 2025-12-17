@@ -1,0 +1,24 @@
+uuid: 42d13446-905e-4e5c-8e7f-bbf7871942f0
+langcode: en
+status: true
+dependencies: {  }
+id: staging
+label: Staging
+description: ''
+weight: 0
+stackable: false
+no_patching: false
+storage: folder
+folder: ../config/staging
+module:
+  dblog: 0
+  key: 0
+  openid_connect: 0
+  openid_connect_windows_aad: 0
+theme: {  }
+complete_list: {  }
+partial_list:
+  - config_split.config_split.staging
+  - search_api.index.aris_public_data
+  - search_api.server.aris_public_data
+  - search_api.server.usda_ars_solr

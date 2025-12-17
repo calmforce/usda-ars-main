@@ -1,0 +1,19 @@
+uuid: 3c2b06b8-3704-42aa-9c42-f39d7ef04940
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: EXn6L11-qfKP1GY64Ik7gWAkiEtVrjru_yoI-B0bgNw
+id: blb_col_2_two_equal_columns
+layout_id: blb_col_2
+label: 'Two equal columns'
+structure: '6 6'
+default_breakpoints:
+  desktop: desktop
+  mobile: '0'
+  tablet: '0'
+breakpoints:
+  desktop: desktop
+  mobile: mobile
+  tablet: tablet
+weight: -10

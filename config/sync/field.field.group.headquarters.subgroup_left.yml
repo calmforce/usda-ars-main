@@ -1,0 +1,23 @@
+uuid: 784a6302-9dd2-490a-8209-3b3fe0cbab4c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.subgroup_left
+    - group.type.headquarters
+id: group.headquarters.subgroup_left
+field_name: subgroup_left
+entity_type: group
+bundle: headquarters
+label: Left
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

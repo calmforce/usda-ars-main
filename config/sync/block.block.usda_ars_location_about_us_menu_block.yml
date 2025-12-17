@@ -1,0 +1,25 @@
+uuid: 268a9b80-c7e0-459b-8a3b-979a4822e23d
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+    - usda_ars_groups
+  theme:
+    - usda_ars_uswds
+id: usda_ars_location_about_us_menu_block
+theme: usda_ars_uswds
+region: primary_menu
+weight: -15
+provider: null
+plugin: usda_ars_location_about_us_menu_block
+settings:
+  id: usda_ars_location_about_us_menu_block
+  label: 'USDA ARS Location About Us Menu Block'
+  label_display: '0'
+  provider: usda_ars_groups
+visibility:
+  request_path:
+    id: request_path
+    negate: true
+    pages: '<front>'

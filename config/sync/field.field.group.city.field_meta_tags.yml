@@ -1,0 +1,21 @@
+uuid: 728866c7-b5f0-4448-99ef-4d8787468a02
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_meta_tags
+    - group.type.city
+  module:
+    - metatag
+id: group.city.field_meta_tags
+field_name: field_meta_tags
+entity_type: group
+bundle: city
+label: 'Meta tags'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: metatag

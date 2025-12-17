@@ -1,0 +1,98 @@
+uuid: e1d99476-2bbe-4aed-b646-a4c336b45703
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.full_html
+  module:
+    - ckeditor5
+_core:
+  default_config_hash: OPWefDnwy4tmy2n7dGK-VjZwSnqspgJ6m8148XlsA0A
+format: full_html
+editor: ckeditor5
+settings:
+  toolbar:
+    items:
+      - bold
+      - italic
+      - strikethrough
+      - underline
+      - superscript
+      - subscript
+      - removeFormat
+      - heading
+      - '|'
+      - link
+      - showBlocks
+      - '|'
+      - bulletedList
+      - numberedList
+      - indent
+      - outdent
+      - alignment
+      - '|'
+      - blockQuote
+      - drupalMedia
+      - drupalInsertImage
+      - insertTable
+      - horizontalLine
+      - UswdsAccordionToolbar
+      - uswdsGrid
+      - '|'
+      - sourceEditing
+  plugins:
+    ckeditor5_alignment:
+      enabled_alignments:
+        - center
+        - justify
+        - left
+        - right
+    ckeditor5_heading:
+      enabled_headings:
+        - heading2
+        - heading3
+        - heading4
+        - heading5
+        - heading6
+    ckeditor5_imageResize:
+      allow_resize: true
+    ckeditor5_list:
+      properties:
+        reversed: true
+        startIndex: true
+      multiBlock: true
+    ckeditor5_sourceEditing:
+      allowed_tags: {  }
+    linkit_extension:
+      linkit_enabled: false
+    media_media:
+      allow_view_mode_override: true
+    uswds_ckeditor_integration_accordion:
+      bordered: true
+    uswds_ckeditor_integration_ckeditor5_overrides:
+      override_lists: true
+      override_links: true
+      override_tables: true
+    uswds_ckeditor_integration_ckeditor5_table_content_items:
+      table_content_items: true
+    uswds_ckeditor_integration_grid:
+      available_columns:
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+      available_breakpoints:
+        - mobile
+        - mobile-lg
+        - tablet
+        - tablet-lg
+        - desktop
+        - desktop-lg
+image_upload:
+  status: true
+  scheme: public
+  directory: inline-images
+  max_size: null
+  max_dimensions:
+    width: null
+    height: null

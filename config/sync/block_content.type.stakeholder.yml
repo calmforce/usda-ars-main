@@ -1,0 +1,8 @@
+uuid: af33ac48-2074-4baa-a362-781a5c801300
+langcode: en
+status: true
+dependencies: {  }
+id: stakeholder
+label: 'Stakeholder Block'
+revision: false
+description: 'References to Multi-link Image Cards'

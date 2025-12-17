@@ -1,0 +1,19 @@
+uuid: c1575064-f106-46c4-820b-cba8585f87fe
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_research_leader
+    - group.type.resrch_unit
+id: group.resrch_unit.field_research_leader
+field_name: field_research_leader
+entity_type: group
+bundle: resrch_unit
+label: 'Research Leader/Director'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

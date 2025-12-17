@@ -1,0 +1,22 @@
+uuid: d8e05699-8d98-42fc-b869-e1b7cee19231
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group_relationship.group_roles
+    - group.relationship_type.ars_locations-group_membership
+id: group_relationship.ars_locations-group_membership.group_roles
+field_name: group_roles
+entity_type: group_relationship
+bundle: ars_locations-group_membership
+label: Roles
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'group_type:group_role'
+  handler_settings:
+    group_type_id: ars_locations
+field_type: entity_reference

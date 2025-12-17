@@ -1,0 +1,31 @@
+uuid: 1688112c-0cc6-4931-8996-8850a25903a2
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.footer
+  module:
+    - system
+  theme:
+    - usda_ars_uswds
+_core:
+  default_config_hash: YXaVPHE987ppeqFfjh_0s0ESqIvH8cgWWVcBjDj1p1w
+id: usda_ars_uswds_footer
+theme: usda_ars_uswds
+region: footer_menu
+weight: -16
+provider: null
+plugin: 'system_menu_block:footer'
+settings:
+  id: 'system_menu_block:footer'
+  label: 'Footer menu'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 0
+  expand_all_items: false
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'

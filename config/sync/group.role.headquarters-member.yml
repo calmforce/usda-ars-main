@@ -1,0 +1,36 @@
+uuid: 2b06de83-9b43-4b65-be25-a1b83e554558
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.headquarters
+    - user.role.authenticated
+id: headquarters-member
+label: Member
+weight: -100
+admin: false
+scope: insider
+global_role: authenticated
+group_type: headquarters
+permissions:
+  - 'create group_node:person entity'
+  - 'delete own group_node:person entity'
+  - 'delete own group_node:person relationship'
+  - 'update own group_node:person entity'
+  - 'update own group_node:person relationship'
+  - 'view group'
+  - 'view group_media:audio entity'
+  - 'view group_media:document entity'
+  - 'view group_media:image entity'
+  - 'view group_media:remote_video entity'
+  - 'view group_media:software entity'
+  - 'view group_media:software relationship'
+  - 'view group_media:video entity'
+  - 'view group_membership relationship'
+  - 'view group_node:article entity'
+  - 'view group_node:news_article entity'
+  - 'view group_node:page entity'
+  - 'view group_node:person entity'
+  - 'view group_node:software entity'
+  - 'view group_node:software relationship'
+  - 'view own unpublished group_node:person entity'

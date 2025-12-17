@@ -1,0 +1,21 @@
+uuid: de16da60-9f3c-4874-875e-c3c40f5e74e6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_meta_tags
+    - group.type.area
+  module:
+    - metatag
+id: group.area.field_meta_tags
+field_name: field_meta_tags
+entity_type: group
+bundle: area
+label: 'Meta tags'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: metatag

@@ -1,0 +1,18 @@
+uuid: 9d9725c0-e0dd-4f8a-97f2-b929af39044f
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.nat_progrm
+    - media.type.remote_video
+  module:
+    - groupmedia
+    - media
+id: nat_progrm-75b95924cbf69473fe8a9
+group_type: nat_progrm
+content_plugin: 'group_media:remote_video'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false
+  tracking_enabled: 1

@@ -1,0 +1,23 @@
+uuid: 4554d195-7f32-49c8-9f79-9a6131c51a32
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+_core:
+  default_config_hash: 2PtZNZX5iCNEIuMVspBg6Jn4lpepNSmHKwaUJJwUb9E
+id: media.field_media_oembed_image
+field_name: field_media_oembed_image
+entity_type: media
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

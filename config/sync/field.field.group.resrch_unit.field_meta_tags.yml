@@ -1,0 +1,21 @@
+uuid: c21bcfd5-dbb7-44e6-b324-ad4dd46d5393
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_meta_tags
+    - group.type.resrch_unit
+  module:
+    - metatag
+id: group.resrch_unit.field_meta_tags
+field_name: field_meta_tags
+entity_type: group
+bundle: resrch_unit
+label: 'Meta tags'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: metatag

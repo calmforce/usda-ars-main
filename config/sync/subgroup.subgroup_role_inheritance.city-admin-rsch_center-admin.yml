@@ -1,0 +1,11 @@
+uuid: 14e27396-8fdb-4025-bea2-0d8bdf291746
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.role.city-admin
+    - group.role.rsch_center-admin
+id: city-admin-rsch_center-admin
+source: city-admin
+target: rsch_center-admin
+tree: ars_locations

@@ -1,0 +1,16 @@
+uuid: 046bef85-8441-4566-94a7-66611fbeb75d
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.city
+    - group.type.rsch_center
+  module:
+    - subgroup
+id: city-subgroup-rsch_center
+group_type: city
+content_plugin: 'subgroup:rsch_center'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false

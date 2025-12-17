@@ -1,0 +1,17 @@
+uuid: eac38996-c056-4c2b-8866-3518db8379fa
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.headquarters
+    - node.type.software
+  module:
+    - gnode
+    - node
+id: headquarters-group_node-software
+group_type: headquarters
+content_plugin: 'group_node:software'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false

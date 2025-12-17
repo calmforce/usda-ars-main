@@ -1,0 +1,22 @@
+uuid: 70d1a918-3d59-4b2b-bd56-9eedab02123b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group_relationship.group_roles
+    - group.relationship_type.nat_prog_grp-group_membership
+id: group_relationship.nat_prog_grp-group_membership.group_roles
+field_name: group_roles
+entity_type: group_relationship
+bundle: nat_prog_grp-group_membership
+label: Roles
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'group_type:group_role'
+  handler_settings:
+    group_type_id: nat_prog_grp
+field_type: entity_reference

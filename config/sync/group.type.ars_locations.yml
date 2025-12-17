@@ -1,0 +1,19 @@
+uuid: db351cd8-227f-4d7b-82bc-486743207c17
+langcode: en
+status: true
+dependencies:
+  module:
+    - subgroup
+third_party_settings:
+  subgroup:
+    depth: 0
+    left: 1
+    right: 10
+    tree: ars_locations
+id: ars_locations
+label: 'ARS Locations'
+description: 'The root of Locations tree, may not have members or content'
+new_revision: true
+creator_membership: false
+creator_wizard: true
+creator_roles: {  }

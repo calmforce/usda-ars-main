@@ -1,0 +1,19 @@
+uuid: 23b4940c-f668-4534-882c-bd360ae84cef
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_umbraco_path
+    - group.type.nat_prog_grp
+id: group.nat_prog_grp.field_umbraco_path
+field_name: field_umbraco_path
+entity_type: group
+bundle: nat_prog_grp
+label: 'Umbraco Path'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,11 @@
+uuid: 4b71a2e9-0d9f-4a08-a1b4-983d8d2453fd
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.pubs
+id: node.pubs
+target_entity_type_id: node
+target_bundle: pubs
+default_langcode: site_default
+language_alterable: false

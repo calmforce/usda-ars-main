@@ -1,0 +1,20 @@
+uuid: 2d1b7eaa-3108-4dd8-9438-6788da581e1b
+langcode: en
+status: true
+dependencies:
+  module:
+    - group
+    - node
+id: group.field_slideshow_image_cards
+field_name: field_slideshow_image_cards
+entity_type: group
+type: entity_reference
+settings:
+  target_type: node
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

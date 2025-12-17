@@ -1,0 +1,17 @@
+uuid: 20edffc8-2718-4f9c-8890-26ef456015bb
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.nat_prog_grp
+    - node.type.news_article
+  module:
+    - gnode
+    - node
+id: nat_prog_grp-381af3376544abe62a3
+group_type: nat_prog_grp
+content_plugin: 'group_node:news_article'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false

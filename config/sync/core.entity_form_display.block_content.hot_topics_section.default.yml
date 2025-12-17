@@ -1,0 +1,42 @@
+uuid: 32d2ec4d-9aa7-4922-b438-35a8337eb0b7
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.hot_topics_section
+    - field.field.block_content.hot_topics_section.body
+    - field.field.block_content.hot_topics_section.field_image_cards
+  module:
+    - field_layout
+    - layout_discovery
+third_party_settings:
+  field_layout:
+    id: layout_onecol
+    settings:
+      label: ''
+id: block_content.hot_topics_section.default
+targetEntityType: block_content
+bundle: hot_topics_section
+mode: default
+content:
+  field_image_cards:
+    type: entity_reference_autocomplete
+    weight: 1
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  info:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  body: true
+  langcode: true

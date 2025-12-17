@@ -1,0 +1,35 @@
+uuid: d92b4541-137b-4f25-9034-1f87850d678d
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - system
+  theme:
+    - usda_ars_uswds
+_core:
+  default_config_hash: 9uLzzgbfmr4D9woWMPImyBUoRVd1grSXxdkIqnSXpyI
+id: usda_ars_uswds_page_title
+theme: usda_ars_uswds
+region: content
+weight: -17
+provider: null
+plugin: page_title_block
+settings:
+  id: page_title_block
+  label: 'Page title'
+  label_display: '0'
+  provider: core
+visibility:
+  request_path:
+    id: request_path
+    negate: true
+    pages: "/group/*\r\n/research/projects/*\r\n/research/project/*\r\n/research/publications/publication/*\r\n/people-locations/person/*\r\n"
+  'entity_bundle:node':
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: '@node.node_route_context:node'
+    bundles:
+      article: article
+      page: page

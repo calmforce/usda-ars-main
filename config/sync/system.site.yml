@@ -1,0 +1,15 @@
+_core:
+  default_config_hash: VDJxTZtQR21qB4lvOq8zszJZLvLKrSPQpdn2E3T71Ww
+langcode: en
+uuid: 011c7e37-d87c-4443-b90e-37ff9554a9f5
+name: 'Agricultural Research Service'
+mail: webmaster@ars.usda.gov
+slogan: 'U.S. DEPARTMENT OF AGRICULTURE'
+page:
+  403: ''
+  404: ''
+  front: /group/1075
+admin_compact_mode: false
+weight_select_max: 100
+default_langcode: en
+mail_notification: null

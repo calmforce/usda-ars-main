@@ -1,0 +1,29 @@
+uuid: b2149545-6d56-43d6-97d7-025f37d97556
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.headquarters
+    - user.role.authenticated
+id: headquarters-outsider
+label: Outsider
+weight: -101
+admin: false
+scope: outsider
+global_role: authenticated
+group_type: headquarters
+permissions:
+  - 'view group'
+  - 'view group_media:audio entity'
+  - 'view group_media:document entity'
+  - 'view group_media:image entity'
+  - 'view group_media:remote_video entity'
+  - 'view group_media:software entity'
+  - 'view group_media:software relationship'
+  - 'view group_media:video entity'
+  - 'view group_node:article entity'
+  - 'view group_node:news_article entity'
+  - 'view group_node:page entity'
+  - 'view group_node:person entity'
+  - 'view group_node:software entity'
+  - 'view group_node:software relationship'

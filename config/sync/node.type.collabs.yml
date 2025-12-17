@@ -1,0 +1,18 @@
+uuid: e8f9ac34-310b-4cc5-9231-2d80f80f0e42
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus:
+      - main
+    parent: 'main:'
+name: 'Collaborations page'
+type: collabs
+description: 'Location Collaborations page'
+help: null
+new_revision: false
+preview_mode: 1
+display_submitted: false

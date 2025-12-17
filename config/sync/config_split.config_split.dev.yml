@@ -1,0 +1,21 @@
+uuid: 6e4c5f4d-9db2-42c2-aa08-1a650a0485dd
+langcode: en
+status: true
+dependencies: {  }
+id: dev
+label: Development
+description: ''
+weight: 0
+stackable: false
+no_patching: false
+storage: folder
+folder: ../config/dev
+module:
+  dblog: 0
+theme: {  }
+complete_list:
+  - search_api.server.aris_public_data
+  - search_api.server.usda_ars_solr
+partial_list:
+  - search_api.server.aris_public_data
+  - search_api.server.usda_ars_solr

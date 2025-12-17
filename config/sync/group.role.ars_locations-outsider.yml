@@ -1,0 +1,15 @@
+uuid: b23e36cc-6697-4af7-972e-32d1ce20be0b
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.ars_locations
+    - user.role.authenticated
+id: ars_locations-outsider
+label: Outsider
+weight: -101
+admin: false
+scope: outsider
+global_role: authenticated
+group_type: ars_locations
+permissions: {  }

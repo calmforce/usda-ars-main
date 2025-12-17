@@ -1,0 +1,19 @@
+uuid: 63b2aec3-9ab5-4f51-8bfd-575199cc9a76
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_mission_statement
+    - group.type.rsch_center
+id: group.rsch_center.field_mission_statement
+field_name: field_mission_statement
+entity_type: group
+bundle: rsch_center
+label: 'Mission Statement'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long
