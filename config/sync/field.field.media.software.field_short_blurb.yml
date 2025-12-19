@@ -1,0 +1,24 @@
+uuid: 329bbc9e-16b1-4906-a2df-0af5c7daed91
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_short_blurb
+    - filter.format.full_html
+    - media.type.software
+  module:
+    - text
+id: media.software.field_short_blurb
+field_name: field_short_blurb
+entity_type: media
+bundle: software
+label: 'Short Blurb'
+description: 'Short description (1024 characters or less) used for software listings.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - full_html
+field_type: text

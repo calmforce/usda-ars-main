@@ -1,0 +1,14 @@
+uuid: cd395b3c-dce7-4f71-9402-7fd8e6b3f57e
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.nat_progrm
+id: nat_progrm-admin
+label: 'Group Admin'
+weight: 100
+admin: true
+scope: individual
+global_role: null
+group_type: nat_progrm
+permissions: {  }

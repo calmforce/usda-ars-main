@@ -1,0 +1,20 @@
+uuid: 947a2022-f9be-4201-bcd1-cb710ab65fd9
+langcode: en
+status: true
+dependencies:
+  module:
+    - subgroup
+third_party_settings:
+  subgroup:
+    depth: 1
+    left: 2
+    right: 9
+    tree: headquarters
+id: hq_office
+label: 'HQ Office'
+description: 'ARS HQ Office, e.g. AFM, OC, OSQR, Office of Legislative Affairs'
+new_revision: false
+creator_membership: true
+creator_wizard: false
+creator_roles:
+  - hq_office-admin

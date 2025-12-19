@@ -1,0 +1,32 @@
+{% set classes = [
+  'node',
+  'node--type-' ~ node.bundle|clean_class,
+  node.isPromoted() ? 'node--promoted',
+  node.isSticky() ? 'node--sticky',
+  not node.isPublished() ? 'node--unpublished',
+  view_mode ? 'node--view-mode-' ~ view_mode|clean_class,
+  'usa-card',
+  'usa-card--header-first',
+  'margin-bottom-2',
+  'custom-image-card'  
+] %}
+
+<div class="grid-col display-flex flex-column flex-align-center">
+  <div class="custom-image-card-wrapper">
+    <a href="{{ node.field_link.uri }}" target="_blank">
+      {% if node.field_featured_image.entity %}
+        {% set media = node.field_featured_image.entity %}
+        {% if media.field_media_image.entity %}
+          {% set image = media.field_media_image.entity %}
+          <img src="{{ file_url(image.uri.value) }}" alt="{{ media.field_media_image.alt }}" class="usa-card__img custom-image">
+        {% endif %}
+      {% endif %}
+    </a>
+
+    {% if node.body.value %}
+      <div class="custom-card-body">
+        {{ node.body.value|raw }}
+      </div>
+    {% endif %}
+  </div>
+</div>

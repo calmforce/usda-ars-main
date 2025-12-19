@@ -1,0 +1,23 @@
+uuid: 14edac81-249a-4b6d-88ad-813da88a44e8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.subgroup_right
+    - group.type.area
+id: group.area.subgroup_right
+field_name: subgroup_right
+entity_type: group
+bundle: area
+label: Right
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

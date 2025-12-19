@@ -1,0 +1,18 @@
+uuid: 745f254b-7856-4b08-8b21-f14fc1dba53d
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.area
+    - media.type.image
+  module:
+    - groupmedia
+    - media
+id: area-group_media-image
+group_type: area
+content_plugin: 'group_media:image'
+plugin_config:
+  group_cardinality: 0
+  entity_cardinality: 1
+  use_creation_wizard: false
+  tracking_enabled: 1

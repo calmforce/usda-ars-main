@@ -1,0 +1,11 @@
+uuid: 4eb08d49-cc86-44a2-968d-2f9f8b511ce2
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.stakeholder
+id: block_content.stakeholder
+target_entity_type_id: block_content
+target_bundle: stakeholder
+default_langcode: site_default
+language_alterable: false

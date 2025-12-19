@@ -1,0 +1,10 @@
+uuid: 35ee7900-6041-4e88-9166-28fa35a3ba5c
+langcode: en
+status: false
+dependencies: {  }
+_core:
+  default_config_hash: bZ631a5K5vO8DBWPX7JYTIBN77XgQ6PrLUW9OUXOGZs
+id: card_large
+label: 'Card Large'
+base_class: 'card-lg:grid-col'
+weight: 9

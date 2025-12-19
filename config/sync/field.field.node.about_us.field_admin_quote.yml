@@ -1,0 +1,29 @@
+uuid: af8bde05-870a-44ac-93b3-d802c471a70e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_admin_quote
+    - filter.format.full_html
+    - filter.format.restricted_html
+    - node.type.about_us
+  module:
+    - text
+id: node.about_us.field_admin_quote
+field_name: field_admin_quote
+entity_type: node
+bundle: about_us
+label: 'Admin Quote'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: '<p><cite>Our research focuses on helping our farmers and suppliers adapt to ever changing climate conditions</cite><span class="author"> &nbsp;Dr. Simon Liu</span></p><p class="author-title"><span class="author-title">ARS Acting Administrator</span></p><p>&nbsp;</p>'
+    format: full_html
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - restricted_html
+    - full_html
+field_type: text_long

@@ -1,0 +1,23 @@
+uuid: 5dc99c37-74c8-4bb5-afe4-5032e4cf82ec
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.subgroup_depth
+    - group.type.nat_prog_grp
+id: group.nat_prog_grp.subgroup_depth
+field_name: subgroup_depth
+entity_type: group
+bundle: nat_prog_grp
+label: Depth
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

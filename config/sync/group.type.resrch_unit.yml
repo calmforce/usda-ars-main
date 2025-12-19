@@ -1,0 +1,20 @@
+uuid: 7c86db78-9bfc-4e11-98ee-16ab4d96b843
+langcode: en
+status: true
+dependencies:
+  module:
+    - subgroup
+third_party_settings:
+  subgroup:
+    depth: 4
+    left: 5
+    right: 6
+    tree: ars_locations
+id: resrch_unit
+label: 'Research Unit'
+description: 'Research Unit/Laboratory that belongs to a Research Center '
+new_revision: false
+creator_membership: true
+creator_wizard: false
+creator_roles:
+  - resrch_unit-admin

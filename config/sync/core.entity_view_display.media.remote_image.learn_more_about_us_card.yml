@@ -1,0 +1,40 @@
+uuid: 30be2f5f-71d2-4556-beff-b7b77e211016
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.media.learn_more_about_us_card
+    - field.field.media.remote_image.field_media_oembed_image
+    - media.type.remote_image
+  module:
+    - layout_builder
+    - media
+third_party_settings:
+  layout_builder:
+    enabled: false
+    allow_custom: false
+_core:
+  default_config_hash: VsdDq-n-PMWxf_B0Nkn89X7aeQl1_KhFcz0X1iDf3Tc
+id: media.remote_image.learn_more_about_us_card
+targetEntityType: media
+bundle: remote_image
+mode: learn_more_about_us_card
+content:
+  field_media_oembed_image:
+    type: oembed
+    label: visually_hidden
+    settings:
+      max_width: 0
+      max_height: 0
+      loading:
+        attribute: eager
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  created: true
+  langcode: true
+  name: true
+  search_api_excerpt: true
+  thumbnail: true
+  uid: true

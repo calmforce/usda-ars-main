@@ -1,0 +1,28 @@
+uuid: c63e7957-f5d5-409b-ba63-ad31ac427f8f
+langcode: en
+status: false
+dependencies:
+  config:
+    - search_api.index.aris_public_data
+    - views.view.aris_public_pages
+  module:
+    - views
+id: aris_public_pages
+label: 'ARIS Public Data Pages'
+index_id: aris_public_data
+suggester_settings:
+  live_results:
+    fields: {  }
+    highlight:
+      enabled: false
+      field: ''
+    suggest_keys: false
+    view_modes: {  }
+suggester_weights: {  }
+suggester_limits: {  }
+search_settings:
+  'views:aris_public_pages':
+    displays:
+      default: true
+      selected: {  }
+options: {  }

@@ -1,0 +1,18 @@
+uuid: f30124f8-82fb-46b1-832b-f0e11cc4f0aa
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.area
+    - media.type.video
+  module:
+    - groupmedia
+    - media
+id: area-group_media-video
+group_type: area
+content_plugin: 'group_media:video'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false
+  tracking_enabled: 1

@@ -1,0 +1,11 @@
+uuid: 4ce85a8f-9ad8-4b58-ab13-056d4a0b08f3
+langcode: en
+status: true
+dependencies:
+  module:
+    - group
+id: group.map
+label: Map
+description: ''
+targetEntityType: group
+cache: true

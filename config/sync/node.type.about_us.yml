@@ -1,0 +1,17 @@
+uuid: b02ef46b-f42c-4162-a413-79d50c21b5d6
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus: {  }
+    parent: ''
+name: 'About Us'
+type: about_us
+description: 'Location About Us page'
+help: null
+new_revision: false
+preview_mode: 1
+display_submitted: false

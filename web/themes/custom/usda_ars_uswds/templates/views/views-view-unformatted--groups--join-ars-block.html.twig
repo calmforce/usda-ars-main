@@ -1,0 +1,65 @@
+{#
+/**
+ * @file
+ * Default theme implementation to display a view of unformatted rows.
+ *
+ * Available variables:
+ * - title: The title of this group of rows. May be empty.
+ * - rows: A list of the view's row items.
+ *   - attributes: The row's HTML attributes.
+ *   - content: The row's content.
+ * - view: The view object.
+ * - default_row_class: A flag indicating whether default classes should be
+ *   used on rows.
+ *
+ * @see template_preprocess_views_view_unformatted()
+ *
+ * @ingroup themeable
+ */
+#}
+{% if title %}
+  <h3>{{ title }}</h3>
+{% endif %}
+{% for row in rows %}
+  {%
+    set row_classes = [
+      default_row_class ? 'views-row usa-hero home-banner ars-banner-block',
+    ]
+  %}
+
+  {% set check_img = row.content['#row']._entity.field_join_ars_image.entity.field_media_image.entity.uri.value %}
+      
+      {% if check_img %}
+      
+      {% set image_style1 = 'banner_image_height_350' %} 
+      {% set image_path = check_img | image_style(image_style1) %}
+
+      {% set link_uri = row.content['#row']._entity.field_join_ars_link.entity.field_join_ars_link.value.0.uri %}
+      {% set link_title = row.content['#row']._entity.field_join_ars_link.entity.field_join_ars_link.value.0.title %}      
+      {% set internal_path = link_uri|replace({'internal:': ''}) %}
+
+  <div>
+    <div {{ row.attributes.addClass(row_classes) }} style="background-image:url('{{ file_url(image_path)}}'); height:350px;">
+      
+      
+      <div class="usa-hero__container">
+        <div class="grid-container">
+                  <div class="grid-row">
+                    <div class="desktop:grid-col-5 tablet:grid-col-5"></div>
+                    <div class="desktop:grid-col-3 tablet:grid-col-3 mobile-lg:grid-col">
+                        <div class="usa-hero__callout">
+                           <h4>Promoting careers at ARS</h4>
+                           <a class="usa-button" href="{{ internal_path }}">{{ link_title }}</a>
+
+                        </div>
+                     </div>
+                    <div class="desktop:grid-col-4 tablet:grid-col-4"></div>
+                  </div>
+        </div>
+      </div>
+
+
+    </div>
+  </div>
+  {% endif %}
+{% endfor %}

@@ -1,0 +1,25 @@
+uuid: 0f9f8b68-5367-47ed-ae1f-3d7b04a06d84
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+    - usda_aris_public_data
+  theme:
+    - usda_ars_uswds
+id: usda_ars_uswds_project_pubs_page_link
+theme: usda_ars_uswds
+region: sidebar_first
+weight: -5
+provider: null
+plugin: usda_aris_project_pubs_link_block
+settings:
+  id: usda_aris_project_pubs_link_block
+  label: 'Project Publications'
+  label_display: visible
+  provider: usda_aris_public_data
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '/research/project/*'

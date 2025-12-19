@@ -1,0 +1,34 @@
+uuid: 2a6d60bc-f156-4047-bdff-713a780959ef
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_address
+    - group.type.rsch_center
+  module:
+    - address
+id: group.rsch_center.field_address
+field_name: field_address
+entity_type: group
+bundle: rsch_center
+label: Address
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  available_countries:
+    US: US
+  langcode_override: ''
+  field_overrides:
+    givenName:
+      override: hidden
+    additionalName:
+      override: hidden
+    familyName:
+      override: hidden
+    sortingCode:
+      override: hidden
+  fields: {  }
+field_type: address

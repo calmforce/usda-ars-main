@@ -1,0 +1,18 @@
+uuid: 18e8eb8d-4db6-4ba6-8eff-195d0fd2b5ec
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus:
+      - main
+    parent: 'main:'
+name: 'Software page'
+type: software
+description: 'The Location Software Downloads will be listed on such a page'
+help: null
+new_revision: false
+preview_mode: 1
+display_submitted: false

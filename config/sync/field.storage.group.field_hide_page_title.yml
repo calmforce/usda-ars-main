@@ -1,0 +1,18 @@
+uuid: e4d37bf6-5295-47d3-9520-e011676aa979
+langcode: en
+status: true
+dependencies:
+  module:
+    - group
+id: group.field_hide_page_title
+field_name: field_hide_page_title
+entity_type: group
+type: boolean
+settings: {  }
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,26 @@
+uuid: b5af273d-091e-46c2-b0d1-32eb5fa23007
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - usda_ars_uswds
+_core:
+  default_config_hash: QegsOBiGqYHIApDsgm_Yaba6zzNoQUsP-q_dz1KhhH4
+id: usda_ars_uswds_breadcrumbs
+theme: usda_ars_uswds
+region: breadcrumb
+weight: -10
+provider: null
+plugin: system_breadcrumb_block
+settings:
+  id: system_breadcrumb_block
+  label: Breadcrumbs
+  label_display: '0'
+  provider: system
+visibility:
+  request_path:
+    id: request_path
+    negate: true
+    pages: '/group/*'

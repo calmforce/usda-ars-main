@@ -1,0 +1,68 @@
+# Migration configuration for ARS usda_ars media content.
+id: usda_ars_migrate_software
+label: 15 - ARS Software Media Entities
+migration_group: usda_ars_migrate
+audit: true
+migration_tags:
+  - Umbraco
+  - ARS Media
+  - USDA ARS
+
+source:
+  plugin: usda_ars_software_items
+  constants:
+    langcode: 'en'
+    html_format: 'full_html'
+    media_type: 'software'
+destination:
+  plugin: entity:media
+process:
+  mid:  nodeId
+  bundle: 'constants/media_type'
+  name: nodeName
+  langcode: 'constants/langcode'
+  default_langcode:
+    plugin: default_value
+    default_value: 1
+  status:
+    plugin: default_value
+    default_value: 1
+  created: created
+  changed: changed
+  uid:
+    plugin: default_value
+    default_value: 1
+  field_information/format: 'constants/html_format'
+  field_information/value:
+    -
+      plugin: skip_on_empty
+      method: process
+      source: body
+    -
+      plugin: usda_ars_html_body_tokens
+  field_short_blurb/format: 'constants/html_format'
+  field_short_blurb/value:
+    plugin: skip_on_empty
+    method: process
+    source: short_blurb
+  field_recipients:
+    plugin: skip_on_empty
+    method: process
+    source: Recipients
+  field_media_file:
+    -
+      plugin: usda_ars_software_files_ids
+      source:
+        - nodeId
+        - fileUuids
+    -
+      plugin: migration_lookup
+      migration: usda_ars_migrate_software_files
+      no_stub: true
+migration_dependencies:
+  required:
+    - usda_ars_migrate_software_files
+dependencies:
+  enforced:
+    module:
+      - usda_ars_migrate

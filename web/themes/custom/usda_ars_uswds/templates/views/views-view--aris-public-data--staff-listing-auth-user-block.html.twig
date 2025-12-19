@@ -1,0 +1,66 @@
+<div class="staff-research-container">
+    {# Check if there's a header value #}
+    {% if header is defined and header %}
+        <div class="view-header">
+            {{ header }}
+        </div>
+    {% endif %}
+
+    {% for row in view.result %}
+        {% set item = row._item %}
+        {% set first_name = item.getField('people_first_name').getValues()[0] ?? null %}
+        {% set last_name = item.getField('people_last_name').getValues()[0] ?? null %}
+        {% set phone_area_code = item.getField('people_phone_area_code').getValues()[0] ?? null %}
+        {% set phone = item.getField('people_phone').getValues()[0] ?? null %}
+        {% set email = item.getField('people_email').getValues()[0] ?? null %}
+        {% set title = item.getField('people_title').getValues()[0] ?? null %}
+        
+        {% set people_person_id = item.getField('people_person_id').getValues()[0] ?? null %}
+    
+        <div class="staff-research-row">
+            {# Only render the title if both first_name and last_name are available #}
+            {% if first_name or last_name %}
+                <div class="field-title">
+                    <a href="{{ base_url }}/people-locations/person/{{ people_person_id is defined and people_person_id ? people_person_id : '' }}">
+                    {{ first_name is defined and first_name ? first_name ~ ', ' : '' }}
+                    {{ last_name is defined and last_name ? last_name : '' }}
+                   
+                    </a>  
+
+                </div>
+            {% endif %}
+
+            {# Only render the email section if email is available #}
+            {% if email %}
+                <div class="field-email">
+                    <a href="mailto:{{ email }}" class="field-icon-email" title="{{ email }}">
+                        {% include directory ~ '/img/staffing/svg/email.svg' %}
+                    </a>
+                </div>
+            {% endif %}
+
+            {# Only render the phone section if phone_area_code or phone is available #}
+            {% if phone_area_code or phone %}
+                <div class="field-mobile">
+                    <a class="field-icon-mobile" href="tel:{{ phone_area_code is defined and phone_area_code ? phone_area_code : '' }}{{ phone is defined and phone ? phone : '' }}" title="{{ phone_area_code is defined and phone_area_code ? phone_area_code : '' }}{{ phone is defined and phone ? phone : '' }}">
+                        {% include directory ~ '/img/staffing/svg/phone.svg' %}
+                    </a>
+                </div>
+            {% endif %}
+
+            {# Only render the Teams link if email is available #}
+            {% if email %}
+                <div class="field-teams-link">
+                    <a href="https://teams.microsoft.com/l/chat/0/0?users={{ email }}" class="field-icon-teams" title="https://teams.microsoft.com/l/chat/0/0?users={{ email }}">
+                        {% include directory ~ '/img/staffing/svg/teams_v2.svg' %}
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+
+        {# Only render the title if available #}
+        {% if title %}
+            <div class="staff-research-row staff-research-adjust-spacing">{{ title }}</div>
+        {% endif %}
+    {% endfor %}
+</div>

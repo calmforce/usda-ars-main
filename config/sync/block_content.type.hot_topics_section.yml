@@ -1,0 +1,8 @@
+uuid: 6b6d208f-f048-49c6-8576-b8d5b9a927d9
+langcode: en
+status: true
+dependencies: {  }
+id: hot_topics_section
+label: 'Hot Topics Section'
+revision: false
+description: 'Icons with short titles below, link to pages on AgLab'

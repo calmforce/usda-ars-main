@@ -1,0 +1,10 @@
+uuid: cd0940b1-0ad9-45ae-9026-47dd48273a87
+langcode: en
+status: true
+dependencies: {  }
+id: usda_aris_data_search_index
+label: 'ARIS Data to Search Index'
+description: 'Migrating ARS Dynamic data from aris_public_web DB'
+source_type: 'ARIS Public Web DB'
+module: null
+shared_configuration: null

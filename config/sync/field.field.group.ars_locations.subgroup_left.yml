@@ -1,0 +1,23 @@
+uuid: f71cb316-99ab-4d5e-857b-3113b80f4e1a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.subgroup_left
+    - group.type.ars_locations
+id: group.ars_locations.subgroup_left
+field_name: subgroup_left
+entity_type: group
+bundle: ars_locations
+label: Left
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

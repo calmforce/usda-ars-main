@@ -1,0 +1,21 @@
+uuid: 03f3f429-bcc7-4556-a7fa-afc433528a12
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.layout_selection
+    - node.type.projects
+id: node.projects.layout_selection
+field_name: layout_selection
+entity_type: node
+bundle: projects
+label: Layout
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: layout_library
+  handler_settings: {  }
+field_type: entity_reference

@@ -1,0 +1,18 @@
+uuid: 3e274074-f5cf-4c95-8b4d-681572487f87
+langcode: en
+status: true
+dependencies:
+  module:
+    - comment
+    - media
+    - system
+_core:
+  default_config_hash: 6WavjUYXIegP9AAg2zXGx54MWIVoomC3SZhNiqe-Dyk
+id: anonymous
+label: 'Anonymous user'
+weight: 0
+is_admin: false
+permissions:
+  - 'access comments'
+  - 'access content'
+  - 'view media'

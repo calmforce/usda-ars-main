@@ -1,0 +1,19 @@
+uuid: d31a8763-1efe-4eaf-b8b5-aaf281e670b4
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_research_leader
+    - group.type.rsch_center
+id: group.rsch_center.field_research_leader
+field_name: field_research_leader
+entity_type: group
+bundle: rsch_center
+label: 'Research Leader/Director'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

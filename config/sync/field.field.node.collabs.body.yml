@@ -1,0 +1,24 @@
+uuid: da58f023-f99e-4760-9e84-c24227c5ecad
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.collabs
+  module:
+    - text
+id: node.collabs.body
+field_name: body
+entity_type: node
+bundle: collabs
+label: Body
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

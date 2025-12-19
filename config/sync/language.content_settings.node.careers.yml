@@ -1,0 +1,11 @@
+uuid: 0ce3ed86-7dce-4a1c-b9d9-8b287d191d5d
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.careers
+id: node.careers
+target_entity_type_id: node
+target_bundle: careers
+default_langcode: site_default
+language_alterable: false

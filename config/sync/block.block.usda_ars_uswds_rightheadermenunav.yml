@@ -1,0 +1,25 @@
+uuid: c83fc386-a713-4c4b-b658-95314c4673aa
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.right-header-menu-nav
+  module:
+    - system
+  theme:
+    - usda_ars_uswds
+id: usda_ars_uswds_rightheadermenunav
+theme: usda_ars_uswds
+region: primary_menu_right
+weight: 0
+provider: null
+plugin: 'system_menu_block:right-header-menu-nav'
+settings:
+  id: 'system_menu_block:right-header-menu-nav'
+  label: 'Right Header Menu Nav'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 0
+  expand_all_items: false
+visibility: {  }

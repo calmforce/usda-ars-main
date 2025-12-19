@@ -1,0 +1,19 @@
+uuid: ce787edd-8742-4218-9e40-0c35339e10cd
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_umbraco_node_url
+    - group.type.nat_progrm
+id: group.nat_progrm.field_umbraco_node_url
+field_name: field_umbraco_node_url
+entity_type: group
+bundle: nat_progrm
+label: 'Umbraco Node URL'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

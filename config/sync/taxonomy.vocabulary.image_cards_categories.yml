@@ -1,0 +1,9 @@
+uuid: db40d1a2-3d13-41ed-a7f5-c0e12b4f7ee0
+langcode: en
+status: true
+dependencies: {  }
+name: 'Image Cards Categories'
+vid: image_cards_categories
+description: 'The Image Cards Categories to group the slides on Locations landing pages'
+weight: 0
+new_revision: false

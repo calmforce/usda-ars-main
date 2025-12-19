@@ -1,0 +1,17 @@
+uuid: d93d28f4-8638-4c1a-8fff-9a84e2d102c5
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.area
+    - node.type.pubs
+  module:
+    - gnode
+    - node
+id: area-group_node-pubs
+group_type: area
+content_plugin: 'group_node:pubs'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false

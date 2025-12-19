@@ -1,0 +1,23 @@
+uuid: 5b7fbfc5-6fde-4e3a-aa34-18914ebda957
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.subgroup_depth
+    - group.type.ars_locations
+id: group.ars_locations.subgroup_depth
+field_name: subgroup_depth
+entity_type: group
+bundle: ars_locations
+label: Depth
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

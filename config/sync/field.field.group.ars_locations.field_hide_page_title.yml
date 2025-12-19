@@ -1,0 +1,21 @@
+uuid: 7bcb036e-45a3-400f-9775-ffe4c7dc03c1
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_hide_page_title
+    - group.type.ars_locations
+id: group.ars_locations.field_hide_page_title
+field_name: field_hide_page_title
+entity_type: group
+bundle: ars_locations
+label: 'Hide Page Title'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'Yes'
+  off_label: 'No'
+field_type: boolean

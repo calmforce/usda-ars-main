@@ -1,0 +1,16 @@
+uuid: d3d4459e-f38b-4d93-b71a-e05ee33199b6
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.area
+  module:
+    - groupmedia
+    - media
+id: area-group_media_type
+group_type: area
+content_plugin: group_media_type
+plugin_config:
+  group_cardinality: 0
+  entity_cardinality: 0
+  use_creation_wizard: false

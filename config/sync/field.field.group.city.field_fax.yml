@@ -1,0 +1,21 @@
+uuid: a76f72d7-f24a-4966-b73b-1f063540f010
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_fax
+    - group.type.city
+  module:
+    - telephone
+id: group.city.field_fax
+field_name: field_fax
+entity_type: group
+bundle: city
+label: Fax
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: telephone

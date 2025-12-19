@@ -1,0 +1,20 @@
+uuid: 81275fa8-ee25-4463-b10c-ed8eb80d5699
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+    - text
+id: media.field_short_blurb
+field_name: field_short_blurb
+entity_type: media
+type: text
+settings:
+  max_length: 2048
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

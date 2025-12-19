@@ -1,0 +1,28 @@
+uuid: 89f56bdb-c3a4-4e90-9846-bdf0c86f6182
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_national_program_team
+    - filter.format.basic_html
+    - filter.format.full_html
+    - filter.format.restricted_html
+    - group.type.nat_progrm
+  module:
+    - text
+id: group.nat_progrm.field_national_program_team
+field_name: field_national_program_team
+entity_type: group
+bundle: nat_progrm
+label: 'National Program Team'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - basic_html
+    - restricted_html
+    - full_html
+field_type: text_long

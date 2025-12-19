@@ -1,0 +1,20 @@
+uuid: 68c5acf1-1ef0-4915-a8cb-2bcb61f81135
+langcode: en
+status: true
+dependencies:
+  module:
+    - subgroup
+third_party_settings:
+  subgroup:
+    depth: 2
+    left: 3
+    right: 6
+    tree: headquarters
+id: nat_prog_grp
+label: 'National Program Area'
+description: 'A number of National Programs grouped together by the subject of research'
+new_revision: true
+creator_membership: true
+creator_wizard: false
+creator_roles:
+  - nat_prog_grp-admin

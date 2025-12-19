@@ -1,0 +1,19 @@
+uuid: d25fab68-c1eb-42af-8176-f65c3b0344b5
+langcode: en
+status: true
+dependencies:
+  module:
+    - group
+    - metatag
+id: group.field_meta_tags
+field_name: field_meta_tags
+entity_type: group
+type: metatag
+settings: {  }
+module: metatag
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

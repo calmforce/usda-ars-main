@@ -1,0 +1,18 @@
+uuid: 5a2540c1-065c-488f-aa17-09790b41104f
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.area
+    - media.type.audio
+  module:
+    - groupmedia
+    - media
+id: area-group_media-audio
+group_type: area
+content_plugin: 'group_media:audio'
+plugin_config:
+  group_cardinality: 0
+  entity_cardinality: 1
+  use_creation_wizard: false
+  tracking_enabled: 1

@@ -1,0 +1,10 @@
+uuid: 7b6944f3-be4c-425c-9255-89df7ef524ae
+langcode: en
+status: false
+dependencies: {  }
+_core:
+  default_config_hash: VPE7q_cXwxLe6FWnKtb6bXjmKiPhXnOuiz-oNZlyccA
+id: card
+label: Card
+base_class: 'card:grid-col'
+weight: 10

@@ -1,0 +1,41 @@
+# This migration demonstrates importing from SOAP/WSDL.
+id: ars_user_files
+label: ARSUserFiles - file names and folders.
+migration_group: ars_user_files
+
+source:
+  plugin: ars_user_files
+
+process:
+  fid: fid
+  nodeId: nodeId
+  filename: filename
+  ext: ext
+  uri: uri
+
+destination:
+  plugin: table
+  # Key for the database connection to use for inserting records.
+  database_key: default
+  # DB table for storage.
+  table_name: ars_user_files
+  # Maximum number of rows to insert in one query.
+  batch_size: 3
+  # Fields used by migrate to identify table rows uniquely. At least one
+  # field is required.
+  id_fields:
+    fid:
+      type: string
+  # Mapping of column names to values set in migrate process, as column:value.
+  fields:
+    fid: fid
+    nodeId: nodeId
+    filename: filename
+    ext: ext
+    uri: uri
+
+dependencies:
+  enforced:
+    module:
+      - ars_user_files
+

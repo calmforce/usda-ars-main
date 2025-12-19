@@ -1,0 +1,11 @@
+uuid: 4c7d5f35-2470-47da-ada5-eb58e6763c5a
+langcode: en
+status: true
+dependencies:
+  module:
+    - group
+id: group.mission_statement
+label: 'Mission Statement'
+description: ''
+targetEntityType: group
+cache: true

@@ -1,0 +1,21 @@
+uuid: 42ec3c95-0d2c-4452-8ca3-20c1e9e04360
+langcode: en
+status: true
+dependencies:
+  module:
+    - group
+id: group.field_leader_title
+field_name: field_leader_title
+entity_type: group
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

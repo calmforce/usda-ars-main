@@ -1,0 +1,23 @@
+uuid: 38dcc09f-cb46-49dd-bf4e-c52a5e8ff4d8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.subgroup_tree
+    - group.type.area
+id: group.area.subgroup_tree
+field_name: subgroup_tree
+entity_type: group
+bundle: area
+label: Tree
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

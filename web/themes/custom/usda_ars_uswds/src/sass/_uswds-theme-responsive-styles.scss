@@ -1,0 +1,92 @@
+   @media screen and (min-width: 768px) and (max-width: 1024px) {
+       .usa-header .form-type-search.js-form-type-search {
+           position: relative;
+           float: left;
+           width: 80%;
+       }
+
+       .usa-header .ars-responsive-menu {
+           display: block;
+       }
+
+       .usa-header .desktop-view {
+           display: none;
+       }
+
+       .usa-nav.is-visible .usa-nav__secondary-links li {
+           float: left;
+       }
+
+       .usa-nav.is-visible .usa-nav__secondary-item:nth-child(2) {
+           border-left: 0px solid #063076;
+       }
+
+       .usa-nav.is-visible .usa-nav__secondary {
+           margin-top: 0px;
+       }
+
+       .usa-header .usa-nav__secondary .usa-nav__secondary-links li a {
+           color: #fff;
+
+       }
+   }
+
+   @media screen and (min-width: 360px) and (max-width: 667px) {
+
+       .usa-nav.is-visible .usa-accordion .usa-nav__primary-item {
+           border-top: 0px;
+       }
+
+       .usa-header .ars-responsive-menu {
+           display: block;
+       }
+
+       .usa-header .desktop-view {
+           display: none;
+       }
+
+       .usa-nav.is-visible .usa-nav__secondary-links li {
+           float: left;
+       }
+
+       .usa-nav.is-visible .usa-nav__secondary-item:nth-child(2) {
+           border-left: 0px solid #063076;
+       }
+
+       .usa-nav.is-visible .usa-nav__secondary {
+           margin-top: 0px;
+       }
+
+       ul.menu--footer-secondary {
+           float: left;
+           display: block;
+           width: 100%;
+       }
+
+       .footer-search .usa-input {
+           width: 74%;
+       }
+
+       .usa-header .social-links .usa-footer__social-links {
+           justify-content: left;
+       }
+
+       .usa-header .form-type-search.js-form-type-search {
+           position: relative;
+           float: right;
+           width: 100%;
+       }
+
+       .usa-header .form-search.usa-input {
+           width: 100%;
+       }
+
+       .usa-nav__primary a:not(.usa-button):not(.usa-current) {
+           color: #ffffff;
+       }
+
+       .usa-header .usa-nav__secondary .usa-nav__secondary-links li a {
+           color: #fff;
+           padding: 10px 17px;
+       }
+   }

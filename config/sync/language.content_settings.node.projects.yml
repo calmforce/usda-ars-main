@@ -1,0 +1,11 @@
+uuid: c113b4a6-9905-45e7-be17-1ac2b38b6925
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.projects
+id: node.projects
+target_entity_type_id: node
+target_bundle: projects
+default_langcode: site_default
+language_alterable: false

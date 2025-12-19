@@ -1,0 +1,41 @@
+# Migration configuration for USDA ARS group aliases.
+id: usda_ars_migrate_aliases
+label: 18 - USDA ARS Group/Node Aliases
+migration_group: usda_ars_migrate
+audit: true
+migration_tags:
+  - Umbraco
+  - USDA ARS
+source:
+  plugin: usda_migrate_aliases
+  constants:
+    langcode: 'en'
+    source_prefix: '/group/'
+    slash: '/'
+destination:
+  plugin: entity:path_alias
+process:
+  id:
+    -
+      plugin: usda_lookup_entity_id
+      source: nodeId
+      no_stub: true
+    -
+      plugin: skip_on_empty
+      method: row
+      message: "Skipped the node: no map for nodeId"
+  revision_id: "@id"
+  entity_path_prefix:
+    plugin: usda_ars_entity_path_prefix
+    source: nodeType
+  path:
+    plugin: concat
+    source:
+      - "@entity_path_prefix"
+      - "@id"
+  langcode: 'constants/langcode'
+  alias: nodeAlias
+dependencies:
+  enforced:
+    module:
+      - usda_ars_migrate

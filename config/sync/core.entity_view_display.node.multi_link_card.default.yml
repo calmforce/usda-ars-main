@@ -1,0 +1,45 @@
+uuid: c017f397-b424-4c16-b2f3-f231bc59cd8a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.multi_link_card.field_featured_image
+    - field.field.node.multi_link_card.field_links
+    - node.type.multi_link_card
+  module:
+    - link
+    - user
+id: node.multi_link_card.default
+targetEntityType: node
+bundle: multi_link_card
+mode: default
+content:
+  field_featured_image:
+    type: entity_reference_entity_view
+    label: above
+    settings:
+      view_mode: default
+      link: true
+    third_party_settings: {  }
+    weight: 105
+    region: content
+  field_links:
+    type: link
+    label: above
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 106
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  langcode: true
+  search_api_excerpt: true

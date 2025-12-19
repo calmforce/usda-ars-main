@@ -1,0 +1,15 @@
+uuid: b89c8ed7-9ab7-428d-a93a-38a6fa2d84f0
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.ars_locations
+    - user.role.administrator
+id: ars_locations-admin_in
+label: Administrator
+weight: 102
+admin: true
+scope: insider
+global_role: administrator
+group_type: ars_locations
+permissions: {  }

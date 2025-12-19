@@ -1,0 +1,18 @@
+uuid: 074620ba-f27a-4280-b3a5-12cd4d363d8e
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.hq_office
+    - media.type.document
+  module:
+    - groupmedia
+    - media
+id: hq_office-group_media-document
+group_type: hq_office
+content_plugin: 'group_media:document'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false
+  tracking_enabled: 1

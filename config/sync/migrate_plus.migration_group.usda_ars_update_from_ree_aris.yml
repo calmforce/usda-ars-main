@@ -1,0 +1,10 @@
+uuid: 266a43ba-eed6-4d85-b888-0b5a20cc7561
+langcode: en
+status: true
+dependencies: {  }
+id: usda_ars_update_from_ree_aris
+label: 'ARS Dynamic Data Update From ARIS'
+description: 'Updating ARS Dynamic data from aris_public_web DB'
+source_type: 'ARIS Public Web DB'
+module: null
+shared_configuration: null

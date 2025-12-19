@@ -1,0 +1,24 @@
+uuid: 821b2cc6-b2ad-4788-9385-d97fe5792fd9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.careers
+  module:
+    - text
+id: node.careers.body
+field_name: body
+entity_type: node
+bundle: careers
+label: 'Location Specific Careers Content'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

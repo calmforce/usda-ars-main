@@ -1,0 +1,9 @@
+uuid: 27796a8d-2a52-438b-9b06-10686db67062
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: LviRa35h8oB523fzT9EiTs_jrMJJYFQ02T43QvvgOZk
+id: blb_col_1
+label: 'USWDS 1 Col'
+number_of_columns: '1'

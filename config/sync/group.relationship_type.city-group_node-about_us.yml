@@ -1,0 +1,17 @@
+uuid: 5fa9ebff-d4c1-4675-82c6-4b802d9b6325
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.city
+    - node.type.about_us
+  module:
+    - gnode
+    - node
+id: city-group_node-about_us
+group_type: city
+content_plugin: 'group_node:about_us'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false

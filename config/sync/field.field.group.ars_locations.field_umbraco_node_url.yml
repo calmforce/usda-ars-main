@@ -1,0 +1,19 @@
+uuid: 26c01ac5-d77e-439a-9145-ab3c3a9fca17
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_umbraco_node_url
+    - group.type.ars_locations
+id: group.ars_locations.field_umbraco_node_url
+field_name: field_umbraco_node_url
+entity_type: group
+bundle: ars_locations
+label: 'Umbraco Node URL'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,18 @@
+uuid: 55e31741-c910-4a5f-a6c4-afc81c22e5c8
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.nat_prog_grp
+    - media.type.audio
+  module:
+    - groupmedia
+    - media
+id: nat_prog_grp-group_media-audio
+group_type: nat_prog_grp
+content_plugin: 'group_media:audio'
+plugin_config:
+  group_cardinality: 0
+  entity_cardinality: 1
+  use_creation_wizard: false
+  tracking_enabled: 1

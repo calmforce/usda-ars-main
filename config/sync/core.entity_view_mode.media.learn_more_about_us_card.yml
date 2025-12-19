@@ -1,0 +1,11 @@
+uuid: b9efb6a9-bc10-458e-a042-19435031d63b
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+id: media.learn_more_about_us_card
+label: 'Learn More About Us Card'
+description: ''
+targetEntityType: media
+cache: true

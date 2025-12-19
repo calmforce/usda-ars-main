@@ -1,0 +1,15 @@
+uuid: e9b98ad5-8b6d-4b3f-9672-aa4c9ce80bb3
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.area
+  module:
+    - user
+id: area-group_membership
+group_type: area
+content_plugin: group_membership
+plugin_config:
+  group_cardinality: 0
+  entity_cardinality: 1
+  use_creation_wizard: false

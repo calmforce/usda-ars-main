@@ -1,0 +1,19 @@
+uuid: b568cb9c-dd39-4634-a05c-dc98607082cd
+langcode: en
+status: true
+dependencies:
+  module:
+    - group
+    - text
+id: group.field_content
+field_name: field_content
+entity_type: group
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

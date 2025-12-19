@@ -1,0 +1,14 @@
+uuid: ed930200-831d-4829-ad8c-a0c6011d01bb
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.headquarters
+id: headquarters-admin
+label: 'Group Admin'
+weight: 100
+admin: true
+scope: individual
+global_role: null
+group_type: headquarters
+permissions: {  }

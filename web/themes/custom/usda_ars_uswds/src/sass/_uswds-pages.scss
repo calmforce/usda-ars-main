@@ -1,0 +1,61 @@
+.block-usda-ars-location-staff-list-block {
+  h2 {
+    text-align: center;
+    border-bottom: 5px solid #075211;
+    padding-bottom: 10px;
+  }
+
+  h3.location-staff-list-leader-line {
+    background-color: #6F4E37;
+    color: #FFD700;
+    padding: 10px;
+    border-radius: 0px;
+    text-align: center;
+  }
+
+  header {
+    font-size: 16px;
+    font-weight: normal;
+    margin-top: 10px;
+  }
+
+  .item-list {
+    ul {
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    li {
+      display: flex;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    li p {
+      flex: 1;
+      min-width: 35%;
+      padding: 5px;
+      margin: 0;
+    }
+
+    .views-field-people-phone,
+    .views-field-people-email,
+    .views-field-nothing {
+      flex: none;
+      padding: 5px;
+    }
+
+    .views-field-people-title,
+    .views-field-nothing-1 {
+      flex-basis: 100%;
+      padding: 5px;
+    }
+  }
+}
+
+.node-type-page {
+  h1 {
+    border-bottom: 4px solid #0b4b3f;
+  }
+}

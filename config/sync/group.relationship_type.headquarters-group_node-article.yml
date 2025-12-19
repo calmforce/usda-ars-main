@@ -1,0 +1,17 @@
+uuid: b502283a-fb1d-4e60-9e7d-523a7b8c4289
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.headquarters
+    - node.type.article
+  module:
+    - gnode
+    - node
+id: headquarters-group_node-article
+group_type: headquarters
+content_plugin: 'group_node:article'
+plugin_config:
+  group_cardinality: 0
+  entity_cardinality: 1
+  use_creation_wizard: false

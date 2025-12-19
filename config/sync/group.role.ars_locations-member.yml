@@ -1,0 +1,15 @@
+uuid: 89c03b79-b254-416a-ab3d-ea764d7c6088
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.ars_locations
+    - user.role.authenticated
+id: ars_locations-member
+label: Member
+weight: -100
+admin: false
+scope: insider
+global_role: authenticated
+group_type: ars_locations
+permissions: {  }

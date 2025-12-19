@@ -1,0 +1,29 @@
+uuid: e9063ee7-835f-4e13-946b-559658a9914a
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.project_states_status
+  module:
+    - facets
+    - system
+  theme:
+    - usda_ars_uswds
+id: usda_ars_uswds_project_states_status
+theme: usda_ars_uswds
+region: sidebar_first
+weight: -15
+provider: null
+plugin: 'facet_block:project_states_status'
+settings:
+  id: 'facet_block:project_states_status'
+  label: 'Project Status'
+  label_display: '0'
+  provider: facets
+  context_mapping: {  }
+  block_id: usda_ars_uswds_project_states_status
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '/research/research-programs-by-state/*'

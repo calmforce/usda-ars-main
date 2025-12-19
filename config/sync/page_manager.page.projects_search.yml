@@ -1,0 +1,12 @@
+uuid: 5a7527a1-8f47-46e5-9018-5b45efce9999
+langcode: en
+status: true
+dependencies: {  }
+id: projects_search
+label: 'Projects Search'
+description: ''
+use_admin_theme: false
+path: '/research/projects/{arg_0}'
+access_logic: and
+access_conditions: {  }
+parameters: {  }

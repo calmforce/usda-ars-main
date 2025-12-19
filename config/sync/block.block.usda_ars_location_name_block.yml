@@ -1,0 +1,20 @@
+uuid: 2d2ad41e-70cb-408f-919b-955cb2f57747
+langcode: en
+status: true
+dependencies:
+  module:
+    - usda_ars_groups
+  theme:
+    - usda_ars_uswds
+id: usda_ars_location_name_block
+theme: usda_ars_uswds
+region: header
+weight: -11
+provider: null
+plugin: usda_ars_location_name_block
+settings:
+  id: usda_ars_location_name_block
+  label: 'USDA ARS Location Name Block'
+  label_display: '0'
+  provider: usda_ars_groups
+visibility: {  }

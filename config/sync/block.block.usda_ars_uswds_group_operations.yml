@@ -1,0 +1,35 @@
+uuid: fc7485a0-8ddd-4c37-8488-8ac0c6adc891
+langcode: en
+status: false
+dependencies:
+  module:
+    - group
+    - system
+    - user
+  theme:
+    - usda_ars_uswds
+id: usda_ars_uswds_group_operations
+theme: usda_ars_uswds
+region: content
+weight: -18
+provider: null
+plugin: group_operations
+settings:
+  id: group_operations
+  label: 'Group operations'
+  label_display: visible
+  provider: group
+  context_mapping:
+    group: '@group.group_route_context:group'
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '/group/*'
+  user_role:
+    id: user_role
+    negate: false
+    context_mapping:
+      user: '@user.current_user_context:current_user'
+    roles:
+      administrator: administrator

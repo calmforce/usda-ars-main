@@ -1,0 +1,23 @@
+uuid: d1f2191e-02d9-4d00-a081-e2f3eac8d7df
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.subgroup_right
+    - group.type.rsch_center
+id: group.rsch_center.subgroup_right
+field_name: subgroup_right
+entity_type: group
+bundle: rsch_center
+label: Right
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

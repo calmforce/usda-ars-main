@@ -1,0 +1,29 @@
+uuid: 696cf9c3-9316-4c04-842b-c14583db155f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_reference_to_group_content
+    - media.type.software
+    - node.type.software
+id: media.software.field_reference_to_group_content
+field_name: field_reference_to_group_content
+entity_type: media
+bundle: software
+label: 'Reference to Group Content Item'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      software: software
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

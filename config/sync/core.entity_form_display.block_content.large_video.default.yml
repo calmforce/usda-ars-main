@@ -1,0 +1,50 @@
+uuid: 5d2e064d-9b2b-4a44-80cb-bcccc0e8f5cf
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.large_video
+    - field.field.block_content.large_video.field_background_color
+    - field.field.block_content.large_video.field_video
+  module:
+    - color_field
+    - field_layout
+    - layout_discovery
+third_party_settings:
+  field_layout:
+    id: layout_onecol
+    settings:
+      label: ''
+id: block_content.large_video.default
+targetEntityType: block_content
+bundle: large_video
+mode: default
+content:
+  field_background_color:
+    type: color_field_widget_default
+    weight: 2
+    region: content
+    settings:
+      placeholder_color: ''
+      placeholder_opacity: ''
+    third_party_settings: {  }
+  field_video:
+    type: entity_reference_autocomplete
+    weight: 1
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  info:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  langcode: true

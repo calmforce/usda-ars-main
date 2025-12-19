@@ -1,0 +1,19 @@
+uuid: 9e7b67d0-5c97-49d5-886c-a9cea3bdc7c7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_modecode
+    - group.type.hq_office
+id: group.hq_office.field_modecode
+field_name: field_modecode
+entity_type: group
+bundle: hq_office
+label: MODECODE
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

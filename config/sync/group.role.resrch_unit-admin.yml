@@ -1,0 +1,14 @@
+uuid: 64f3fa95-5f3f-4126-a9d3-658bd4caafb8
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.resrch_unit
+id: resrch_unit-admin
+label: 'Group Admin'
+weight: 100
+admin: true
+scope: individual
+global_role: null
+group_type: resrch_unit
+permissions: {  }

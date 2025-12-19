@@ -1,0 +1,23 @@
+uuid: 193ad16b-a64d-4a84-8522-2678e2fe67ab
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.subgroup_depth
+    - group.type.resrch_unit
+id: group.resrch_unit.subgroup_depth
+field_name: subgroup_depth
+entity_type: group
+bundle: resrch_unit
+label: Depth
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

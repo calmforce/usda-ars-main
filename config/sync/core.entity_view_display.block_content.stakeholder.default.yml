@@ -1,0 +1,24 @@
+uuid: 0cb98a00-acc4-46e9-b623-57c1810cb21b
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.stakeholder
+    - field.field.block_content.stakeholder.field_image_cards
+id: block_content.stakeholder.default
+targetEntityType: block_content
+bundle: stakeholder
+mode: default
+content:
+  field_image_cards:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: true
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  langcode: true
+  search_api_excerpt: true

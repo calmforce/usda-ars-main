@@ -1,0 +1,19 @@
+uuid: 68a89ce8-37dc-4245-900d-fc5d3c13957d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_mission_statement
+    - group.type.area
+id: group.area.field_mission_statement
+field_name: field_mission_statement
+entity_type: group
+bundle: area
+label: 'Mission Statement'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

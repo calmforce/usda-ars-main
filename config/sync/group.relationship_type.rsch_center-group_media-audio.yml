@@ -1,0 +1,18 @@
+uuid: a384cc3b-23db-4808-8933-f36c9bdc4cbd
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.rsch_center
+    - media.type.audio
+  module:
+    - groupmedia
+    - media
+id: rsch_center-group_media-audio
+group_type: rsch_center
+content_plugin: 'group_media:audio'
+plugin_config:
+  group_cardinality: 0
+  entity_cardinality: 1
+  use_creation_wizard: false
+  tracking_enabled: 1

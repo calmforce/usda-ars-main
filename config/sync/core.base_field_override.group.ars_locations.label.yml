@@ -1,0 +1,18 @@
+uuid: 49b00dad-03c2-41dc-88c3-ad0d0504f263
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.ars_locations
+id: group.ars_locations.label
+field_name: label
+entity_type: group
+bundle: ars_locations
+label: Title
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

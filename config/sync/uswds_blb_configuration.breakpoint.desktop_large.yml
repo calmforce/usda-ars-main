@@ -1,0 +1,10 @@
+uuid: 56b48ff1-a525-4f02-8ac9-85508033ee40
+langcode: en
+status: false
+dependencies: {  }
+_core:
+  default_config_hash: SOucGZqoPhZknPRJIp_lQWyBoM3ZR8RXYPArSdsffoA
+id: desktop_large
+label: 'Desktop Large'
+base_class: 'desktop-lg:grid-col'
+weight: 3

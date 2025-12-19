@@ -1,0 +1,21 @@
+uuid: 113c8bbf-c16e-4c82-929c-001a0631c1bd
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.layout_selection
+    - group.type.rsch_center
+id: group.rsch_center.layout_selection
+field_name: layout_selection
+entity_type: group
+bundle: rsch_center
+label: Layout
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: layout_library
+  handler_settings: {  }
+field_type: entity_reference

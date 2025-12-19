@@ -1,0 +1,64 @@
+uuid: 1c39e0f1-43ad-43a6-9899-29bd0ef0487f
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.news_section_block
+    - field.field.block_content.news_section_block.body
+    - field.field.block_content.news_section_block.field_image_cards
+    - field.field.block_content.news_section_block.field_videos_image_cards
+    - field.field.block_content.news_section_block.field_whats_new_image_cards
+  module:
+    - field_layout
+    - layout_discovery
+third_party_settings:
+  field_layout:
+    id: layout_onecol
+    settings:
+      label: ''
+id: block_content.news_section_block.default
+targetEntityType: block_content
+bundle: news_section_block
+mode: default
+content:
+  field_image_cards:
+    type: entity_reference_autocomplete
+    weight: 1
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_videos_image_cards:
+    type: entity_reference_autocomplete
+    weight: 2
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_whats_new_image_cards:
+    type: entity_reference_autocomplete
+    weight: 3
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  info:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  body: true
+  langcode: true

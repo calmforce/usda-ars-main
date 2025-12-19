@@ -1,0 +1,29 @@
+uuid: 32f633f0-ca25-4827-a193-611c180907b8
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.ars_doc_type
+  module:
+    - facets
+    - system
+  theme:
+    - usda_ars_uswds
+id: usda_ars_uswds_ars_content_type
+theme: usda_ars_uswds
+region: sidebar_first
+weight: 0
+provider: null
+plugin: 'facet_block:ars_doc_type'
+settings:
+  id: 'facet_block:ars_doc_type'
+  label: 'ARS Content Type'
+  label_display: visible
+  provider: facets
+  context_mapping: {  }
+  block_id: usda_ars_uswds_ars_content_type
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /search

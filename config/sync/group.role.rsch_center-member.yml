@@ -1,0 +1,61 @@
+uuid: 5ec56c1e-f4b5-46eb-8c50-876b3eaaa4c7
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.rsch_center
+    - user.role.authenticated
+id: rsch_center-member
+label: Member
+weight: -100
+admin: false
+scope: insider
+global_role: authenticated
+group_type: rsch_center
+permissions:
+  - 'view group'
+  - 'view group_media:audio entity'
+  - 'view group_media:audio relationship'
+  - 'view group_media:document entity'
+  - 'view group_media:document relationship'
+  - 'view group_media:image entity'
+  - 'view group_media:image relationship'
+  - 'view group_media:remote_video entity'
+  - 'view group_media:remote_video relationship'
+  - 'view group_media:software entity'
+  - 'view group_media:software relationship'
+  - 'view group_media:video entity'
+  - 'view group_media:video relationship'
+  - 'view group_media_type relationship'
+  - 'view group_membership relationship'
+  - 'view group_node:about_us entity'
+  - 'view group_node:about_us relationship'
+  - 'view group_node:article entity'
+  - 'view group_node:article relationship'
+  - 'view group_node:careers entity'
+  - 'view group_node:careers relationship'
+  - 'view group_node:collabs entity'
+  - 'view group_node:collabs relationship'
+  - 'view group_node:image_card entity'
+  - 'view group_node:image_card relationship'
+  - 'view group_node:news entity'
+  - 'view group_node:news relationship'
+  - 'view group_node:news_article entity'
+  - 'view group_node:news_article relationship'
+  - 'view group_node:p_page entity'
+  - 'view group_node:p_page relationship'
+  - 'view group_node:page entity'
+  - 'view group_node:page relationship'
+  - 'view group_node:person entity'
+  - 'view group_node:person relationship'
+  - 'view group_node:projects entity'
+  - 'view group_node:projects relationship'
+  - 'view group_node:pubs entity'
+  - 'view group_node:pubs relationship'
+  - 'view group_node:software entity'
+  - 'view group_node:software relationship'
+  - 'view group_node:staff entity'
+  - 'view group_node:staff relationship'
+  - 'view group_term:image_cards_categories entity'
+  - 'view group_term:image_cards_categories relationship'
+  - 'view subgroup:resrch_unit relationship'

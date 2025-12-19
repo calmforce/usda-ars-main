@@ -1,0 +1,8 @@
+uuid: 5e29ebfa-b4fc-4172-aa54-8217ca7d6076
+langcode: en
+status: true
+dependencies: {  }
+id: image_cards
+label: 'Image Cards'
+revision: false
+description: 'Generic Image Cards Block, each with an Image, Title and Link'

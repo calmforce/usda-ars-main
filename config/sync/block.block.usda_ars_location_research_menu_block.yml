@@ -1,0 +1,25 @@
+uuid: 62722217-f8ef-4c46-898d-ada8ab337d0a
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+    - usda_ars_groups
+  theme:
+    - usda_ars_uswds
+id: usda_ars_location_research_menu_block
+theme: usda_ars_uswds
+region: primary_menu
+weight: -16
+provider: null
+plugin: usda_ars_location_research_menu_block
+settings:
+  id: usda_ars_location_research_menu_block
+  label: 'USDA ARS Location Research Menu Block'
+  label_display: '0'
+  provider: usda_ars_groups
+visibility:
+  request_path:
+    id: request_path
+    negate: true
+    pages: '<front>'

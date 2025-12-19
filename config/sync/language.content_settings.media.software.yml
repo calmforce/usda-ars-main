@@ -1,0 +1,11 @@
+uuid: 90d89410-c2ad-410a-b5ef-c2ffc783eef4
+langcode: en
+status: true
+dependencies:
+  config:
+    - media.type.software
+id: media.software
+target_entity_type_id: media
+target_bundle: software
+default_langcode: site_default
+language_alterable: false

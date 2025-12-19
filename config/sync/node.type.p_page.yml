@@ -1,0 +1,18 @@
+uuid: 55c68c31-548d-44c4-b27d-adf52815283d
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus:
+      - main
+    parent: 'main:'
+name: 'Personal Page'
+type: p_page
+description: 'Person Profile child page, with a reference to its Person Profile node'
+help: null
+new_revision: false
+preview_mode: 1
+display_submitted: false

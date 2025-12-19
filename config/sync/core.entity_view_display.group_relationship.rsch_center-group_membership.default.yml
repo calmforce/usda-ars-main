@@ -1,0 +1,25 @@
+uuid: c06973c5-e924-42f0-a5cc-fb0f9f8fbc7a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.group_relationship.rsch_center-group_membership.group_roles
+    - group.relationship_type.rsch_center-group_membership
+id: group_relationship.rsch_center-group_membership.default
+targetEntityType: group_relationship
+bundle: rsch_center-group_membership
+mode: default
+content:
+  group_roles:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: -4
+    region: content
+hidden:
+  entity_id: true
+  langcode: true
+  search_api_excerpt: true
+  uid: true

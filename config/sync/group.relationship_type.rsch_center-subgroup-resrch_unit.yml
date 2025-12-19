@@ -1,0 +1,16 @@
+uuid: 308a1ddd-db51-42b1-a65e-3c8638585126
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.resrch_unit
+    - group.type.rsch_center
+  module:
+    - subgroup
+id: rsch_center-subgroup-resrch_unit
+group_type: rsch_center
+content_plugin: 'subgroup:resrch_unit'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false

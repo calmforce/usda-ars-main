@@ -1,0 +1,45 @@
+
+@media only screen and (max-width: 768px) {
+
+    .hero-callout {
+        .usa-hero__callout {
+            height: 151px;
+            float: right;
+            margin: 55px 0 20px 20px;
+            background: #fff;
+            text-align: center;
+            width: 320px;
+
+            h1 {
+                font-size: 1.2rem;
+                margin: 0px 5px 0px 5px;
+            }
+
+            .home-banner {
+                float: left;
+                width: 100%;
+                min-height: 250px;
+                height: 250px;
+            }
+
+            .usa-button {
+                margin-top: 5px;
+            }
+
+        }
+    }
+}
+
+@media only screen and (max-width: 480px) {
+    .hero-callout {
+        .usa-hero__callout {
+            float: none;
+            /* margin: 110px 65px 20px 20px; */
+            width: 350px;
+            margin: 103px auto 0;
+        }
+    }
+}
+
+ 
+

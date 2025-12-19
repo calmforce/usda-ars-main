@@ -1,0 +1,12 @@
+uuid: cf19a933-dab1-45e4-ba41-c5be975d6e2c
+langcode: en
+status: true
+dependencies: {  }
+id: project_reports_by_program
+label: 'Project Reports By Program'
+description: ''
+use_admin_theme: false
+path: '/research/project-reports-by-program/{arg_0}'
+access_logic: and
+access_conditions: {  }
+parameters: {  }

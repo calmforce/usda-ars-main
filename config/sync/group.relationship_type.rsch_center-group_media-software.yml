@@ -1,0 +1,18 @@
+uuid: 028c1765-f70a-4ba9-b7bc-a2d47473ad68
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.rsch_center
+    - media.type.software
+  module:
+    - groupmedia
+    - media
+id: rsch_center-group_media-software
+group_type: rsch_center
+content_plugin: 'group_media:software'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false
+  tracking_enabled: 1

@@ -1,0 +1,11 @@
+uuid: 256aac83-c08f-4e35-87e4-66b4232ac22c
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.hot_topics_section
+id: block_content.hot_topics_section
+target_entity_type_id: block_content
+target_bundle: hot_topics_section
+default_langcode: site_default
+language_alterable: false

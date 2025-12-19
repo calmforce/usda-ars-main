@@ -1,0 +1,20 @@
+uuid: d42ce76b-6f44-498d-942e-05bb4c2cdf18
+langcode: en
+status: true
+dependencies:
+  module:
+    - geofield
+    - group
+id: group.field_geo_location
+field_name: field_geo_location
+entity_type: group
+type: geofield
+settings:
+  backend: geofield_backend_default
+module: geofield
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,11 @@
+uuid: 98400fb3-0905-4052-bf25-32bebd8b092b
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.image_cards
+id: block_content.image_cards
+target_entity_type_id: block_content
+target_bundle: image_cards
+default_langcode: site_default
+language_alterable: false

@@ -1,0 +1,39 @@
+<?php
+
+/**
+ * @file
+ * Provides Drupal customizations common to all USDA ARS sites.
+ */
+
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\usda_ars_common\EntityUpdate;
+
+/**
+ * Implements hook_form_FORM_ID_alter().
+ */
+function usda_ars_common_form_editor_media_dialog_alter(&$form, FormStateInterface $form_state) {
+  // Remove Caption checkbox and Alternate text input box from the form,
+  // since we use Media form for these fields.
+  unset($form['caption']);
+  unset($form['alt']);
+}
+
+/**
+ * Act on a node type of entity before it is created or updated.
+ *
+ * We can get the original entity object from $entity->original when it is an
+ * update of the entity.
+ *
+ * @param \Drupal\Core\Entity\EntityInterface $entity
+ *   The entity object.
+ *
+ * @ingroup entity_crud
+ * @see hook_ENTITY_TYPE_presave()
+ */
+function usda_ars_common_node_presave(\Drupal\Core\Entity\EntityInterface $entity) {
+  if ($entity->bundle() == 'news_article') {
+    \Drupal::service('class_resolver')
+      ->getInstanceFromDefinition(EntityUpdate::class)
+      ->newsArticlePresave($entity);
+  }
+}

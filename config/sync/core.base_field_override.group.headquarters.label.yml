@@ -1,0 +1,18 @@
+uuid: 1324cb96-41fb-4708-954a-f90f11e8ddd8
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.headquarters
+id: group.headquarters.label
+field_name: label
+entity_type: group
+bundle: headquarters
+label: Name
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

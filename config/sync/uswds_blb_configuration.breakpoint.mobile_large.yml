@@ -1,0 +1,10 @@
+uuid: 1f7c4a82-8a13-40e6-ac54-cf7259018408
+langcode: en
+status: false
+dependencies: {  }
+_core:
+  default_config_hash: L-COx1LVGWCuRcWWIkxFi-07uwXGaQS3t-BJU7Q3HuM
+id: mobile_large
+label: 'Mobile Large'
+base_class: 'mobile-lg:grid-col'
+weight: 7

@@ -1,0 +1,52 @@
+uuid: 89a839ba-3b9e-4f4b-af05-b86f1ccdb87c
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.about_us.body
+    - field.field.node.about_us.field_admin_quote
+    - field.field.node.about_us.field_image
+    - field.field.node.about_us.field_learn_more
+    - field.field.node.about_us.layout_builder__layout
+    - image.style.medium
+    - node.type.about_us
+  module:
+    - image
+    - text
+    - user
+id: node.about_us.teaser
+targetEntityType: node
+bundle: about_us
+mode: teaser
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 600
+    third_party_settings: {  }
+    weight: 101
+    region: content
+  field_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: content
+      image_style: medium
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 102
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_admin_quote: true
+  field_learn_more: true
+  langcode: true
+  layout_builder__layout: true
+  search_api_excerpt: true

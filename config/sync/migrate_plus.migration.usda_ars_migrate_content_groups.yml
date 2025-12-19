@@ -1,0 +1,82 @@
+uuid: aac94621-47d2-43a8-b425-494a9913e116
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - usda_ars_migrate
+id: usda_ars_migrate_content_groups
+class: null
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags:
+  - Umbraco
+  - 'ARS Locations'
+  - 'USDA ARS'
+migration_group: usda_ars_migrate
+label: '19 - USDA ARS Person Sites / Content Groups'
+source:
+  plugin: usda_ars_grouped_content_pages
+  constants:
+    langcode: en
+    subgroup_string: subgroup
+process:
+  gid:
+    -
+      plugin: usda_lookup_group_id
+      source: groupID
+      no_stub: true
+    -
+      plugin: skip_on_empty
+      method: row
+      message: 'Skipped the group: no map for gid'
+  group_type:
+    plugin: usda_ars_drupal_group_type
+    source: '@gid'
+  entity_id:
+    -
+      plugin: usda_lookup_content_node_id
+      no_stub: true
+      source: nodeId
+    -
+      plugin: skip_on_empty
+      method: row
+      message: 'Skipped the group: no map for nodeId'
+  langcode: constants/langcode
+  label: nodeName
+  group_content_entity_type:
+    plugin: usda_ars_group_content_entity_type
+    source: node_type
+  content_entity_bundle:
+    plugin: usda_ars_content_entity_bundle
+    source:
+      - '@entity_id'
+      - '@group_content_entity_type'
+  plugin_id:
+    plugin: concat
+    source:
+      - '@group_content_entity_type'
+      - '@content_entity_bundle'
+    delimiter: ':'
+  type:
+    -
+      plugin: concat
+      source:
+        - '@group_type'
+        - '@group_content_entity_type'
+        - '@content_entity_bundle'
+      delimiter: '-'
+    -
+      plugin: usda_relationship_type_lookup
+  status:
+    plugin: default_value
+    default_value: 1
+  created: created
+  changed: changed
+  uid:
+    plugin: default_value
+    default_value: 1
+destination:
+  plugin: 'entity:group_relationship'
+migration_dependencies: null
+include: null

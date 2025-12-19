@@ -1,0 +1,21 @@
+uuid: f50bc5b3-4768-489a-866e-f19dd3da10bf
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_hide_page_title
+    - group.type.rsch_center
+id: group.rsch_center.field_hide_page_title
+field_name: field_hide_page_title
+entity_type: group
+bundle: rsch_center
+label: 'Hide Page Title'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'Yes'
+  off_label: 'No'
+field_type: boolean

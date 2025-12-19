@@ -1,0 +1,21 @@
+uuid: 72c4391a-6c72-4b7e-ab4c-f0c8608139a6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.layout_builder__layout
+    - group.type.rsch_center
+  module:
+    - layout_builder
+id: group.rsch_center.layout_builder__layout
+field_name: layout_builder__layout
+entity_type: group
+bundle: rsch_center
+label: Layout
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: layout_section

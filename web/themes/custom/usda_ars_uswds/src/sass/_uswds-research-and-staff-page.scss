@@ -1,0 +1,51 @@
+.staff-research-container {
+  margin-bottom: 5px;
+  font-size: 1.2rem;
+  display: flex;
+  flex-direction: column;
+}
+.view-header {
+  padding-bottom: 20px;
+}
+
+.staff-research-adjust-spacing {
+ padding-bottom: 10px;
+}
+
+.staff-research-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.staff-research-row .field-title {
+  margin-right: 15px;
+  text-decoration: underline;
+  color :blue;
+}
+
+.staff-research-row .field-icon-email {
+  cursor: pointer;
+  min-width: 20px;
+  min-height: 20px;
+  display: inline-block;
+  margin-right: 10px;
+}
+.staff-research-row .field-icon-mobile {
+  cursor: pointer;
+  min-width: 20px;
+  min-height: 20px;
+  display: inline-block;
+  margin-right: 10px;
+}
+.staff-research-row .field-icon-teams {
+  cursor: pointer;
+  min-width: 20px;
+  min-height: 20px;
+  display: inline-block;
+  margin-right: 10px;
+}
+
+.staff-research-row .field-icon:hover::after {
+  display: block;
+}

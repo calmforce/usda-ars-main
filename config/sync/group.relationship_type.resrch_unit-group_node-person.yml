@@ -1,0 +1,17 @@
+uuid: cf008cd2-5437-4f26-9511-2dce78c5a1ae
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.resrch_unit
+    - node.type.person
+  module:
+    - gnode
+    - node
+id: resrch_unit-group_node-person
+group_type: resrch_unit
+content_plugin: 'group_node:person'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false

@@ -1,0 +1,17 @@
+uuid: 818929cd-5840-448c-8dcd-099eb25eb0e1
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.resrch_unit
+    - node.type.image_card
+  module:
+    - gnode
+    - node
+id: resrch_unit-f1560566196b044fc4f6
+group_type: resrch_unit
+content_plugin: 'group_node:image_card'
+plugin_config:
+  group_cardinality: 0
+  entity_cardinality: 1
+  use_creation_wizard: false

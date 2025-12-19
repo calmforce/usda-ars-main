@@ -1,0 +1,18 @@
+uuid: 38370d99-89fa-4165-8958-e0092ed82114
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.resrch_unit
+    - media.type.software
+  module:
+    - groupmedia
+    - media
+id: resrch_unit-group_media-software
+group_type: resrch_unit
+content_plugin: 'group_media:software'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false
+  tracking_enabled: 1

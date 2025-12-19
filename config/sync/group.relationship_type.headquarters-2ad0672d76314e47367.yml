@@ -1,0 +1,17 @@
+uuid: babc542f-4147-44b7-b869-d351c4bf0c54
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.stakeholder
+    - group.type.headquarters
+  module:
+    - block_content
+    - groupblock
+id: headquarters-2ad0672d76314e47367
+group_type: headquarters
+content_plugin: 'group_block:stakeholder'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false

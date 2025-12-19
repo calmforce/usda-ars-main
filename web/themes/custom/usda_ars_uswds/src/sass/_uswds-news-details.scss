@@ -1,0 +1,42 @@
+.block-field-blocknodenews-articlebody {
+  text-align: left;
+
+  h2 {
+    text-align: left;
+  }
+
+  .field--name-body {
+    p:first-of-type {
+      position: relative;
+      float: right;
+      display: inline-grid;
+      justify-content: start;
+      align-content: center;
+
+      span {
+        margin: 10px;
+        padding: 22px;
+        background: #DBD8D8;
+        font-weight: bold;
+      }
+    }
+  }
+}
+
+.custom-container {
+  background-color: #ffbe2e;
+  padding: 30px;
+  margin-top: 20px;
+
+  h2 {
+    text-align: center;
+    color: #1b1b1b;
+    margin: 0;
+    font-size: 1.5rem;
+  }
+
+  p {
+    text-align: left;
+    margin: 0;
+  }
+}

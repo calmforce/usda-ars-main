@@ -1,0 +1,21 @@
+uuid: ef911792-7000-4167-a469-90449b7d2e7e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_fax
+    - group.type.hq_office
+  module:
+    - telephone
+id: group.hq_office.field_fax
+field_name: field_fax
+entity_type: group
+bundle: hq_office
+label: Fax
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: telephone

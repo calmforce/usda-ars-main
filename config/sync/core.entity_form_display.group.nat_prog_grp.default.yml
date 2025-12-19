@@ -1,0 +1,182 @@
+uuid: 9ba667eb-f96d-4ca4-8880-95faedc5496e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.group.nat_prog_grp.field_address
+    - field.field.group.nat_prog_grp.field_breadcrumb_label
+    - field.field.group.nat_prog_grp.field_email
+    - field.field.group.nat_prog_grp.field_fax
+    - field.field.group.nat_prog_grp.field_hero_image
+    - field.field.group.nat_prog_grp.field_hide_page_title
+    - field.field.group.nat_prog_grp.field_leader_image
+    - field.field.group.nat_prog_grp.field_leader_title
+    - field.field.group.nat_prog_grp.field_learn_more
+    - field.field.group.nat_prog_grp.field_meta_tags
+    - field.field.group.nat_prog_grp.field_mission_statement
+    - field.field.group.nat_prog_grp.field_modecode
+    - field.field.group.nat_prog_grp.field_phone
+    - field.field.group.nat_prog_grp.field_research_leader
+    - field.field.group.nat_prog_grp.field_umbraco_node_url
+    - field.field.group.nat_prog_grp.field_umbraco_path
+    - field.field.group.nat_prog_grp.layout_builder__layout
+    - field.field.group.nat_prog_grp.subgroup_depth
+    - field.field.group.nat_prog_grp.subgroup_left
+    - field.field.group.nat_prog_grp.subgroup_right
+    - field.field.group.nat_prog_grp.subgroup_tree
+    - group.type.nat_prog_grp
+  module:
+    - address
+    - field_layout
+    - inline_entity_form
+    - layout_discovery
+    - media_library
+    - metatag
+    - path
+    - telephone
+third_party_settings:
+  field_layout:
+    id: layout_onecol
+    settings:
+      label: ''
+id: group.nat_prog_grp.default
+targetEntityType: group
+bundle: nat_prog_grp
+mode: default
+content:
+  field_address:
+    type: address_default
+    weight: 7
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_email:
+    type: email_default
+    weight: 10
+    region: content
+    settings:
+      placeholder: ''
+      size: 60
+    third_party_settings: {  }
+  field_fax:
+    type: telephone_default
+    weight: 9
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_hero_image:
+    type: media_library_widget
+    weight: 1
+    region: content
+    settings:
+      media_types: {  }
+    third_party_settings: {  }
+  field_leader_image:
+    type: inline_entity_form_complex
+    weight: 5
+    region: content
+    settings:
+      form_mode: default
+      override_labels: false
+      label_singular: ''
+      label_plural: ''
+      allow_new: true
+      allow_existing: false
+      match_operator: CONTAINS
+      allow_duplicate: false
+      collapsible: false
+      collapsed: false
+      revision: false
+      removed_reference: optional
+    third_party_settings: {  }
+  field_leader_title:
+    type: string_textfield
+    weight: 4
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_learn_more:
+    type: entity_reference_autocomplete
+    weight: 11
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_meta_tags:
+    type: metatag_firehose
+    weight: 14
+    region: content
+    settings:
+      sidebar: true
+      use_details: true
+    third_party_settings: {  }
+  field_mission_statement:
+    type: string_textarea
+    weight: 6
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_modecode:
+    type: string_textfield
+    weight: 2
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_phone:
+    type: telephone_default
+    weight: 8
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_research_leader:
+    type: string_textfield
+    weight: 3
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  label:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 12
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 13
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+hidden:
+  field_breadcrumb_label: true
+  field_hide_page_title: true
+  field_umbraco_node_url: true
+  field_umbraco_path: true
+  langcode: true
+  layout_builder__layout: true
+  subgroup_depth: true
+  subgroup_left: true
+  subgroup_right: true
+  subgroup_tree: true
+  uid: true

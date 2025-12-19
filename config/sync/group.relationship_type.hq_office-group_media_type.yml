@@ -1,0 +1,15 @@
+uuid: 8ccc51ef-2f13-44cc-ab05-4113ca508122
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.hq_office
+  module:
+    - groupmedia
+    - media
+id: hq_office-group_media_type
+group_type: hq_office
+content_plugin: group_media_type
+plugin_config:
+  group_cardinality: 0
+  entity_cardinality: 1

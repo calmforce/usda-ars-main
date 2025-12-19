@@ -1,0 +1,21 @@
+uuid: 926c5d76-224b-4617-9509-efc4965c95e5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.layout_builder__layout
+    - group.type.resrch_unit
+  module:
+    - layout_builder
+id: group.resrch_unit.layout_builder__layout
+field_name: layout_builder__layout
+entity_type: group
+bundle: resrch_unit
+label: Layout
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: layout_section

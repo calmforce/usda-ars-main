@@ -1,0 +1,15 @@
+uuid: 7fe0be4e-5bb0-4d67-a57f-a2578e33ebb4
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.nat_progrm
+  module:
+    - user
+id: nat_progrm-group_membership
+group_type: nat_progrm
+content_plugin: group_membership
+plugin_config:
+  group_cardinality: 0
+  entity_cardinality: 1
+  use_creation_wizard: false

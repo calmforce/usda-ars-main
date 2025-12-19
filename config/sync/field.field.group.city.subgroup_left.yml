@@ -1,0 +1,23 @@
+uuid: fa0ec2c9-41f2-4d39-8402-48f3bb1d2f2a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.subgroup_left
+    - group.type.city
+id: group.city.subgroup_left
+field_name: subgroup_left
+entity_type: group
+bundle: city
+label: Left
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

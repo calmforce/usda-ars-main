@@ -1,0 +1,46 @@
+{#
+/**
+ * @file
+ * Default theme implementation to display a view of unformatted rows.
+ *
+ * Available variables:
+ * - title: The title of this group of rows. May be empty.
+ * - rows: A list of the view's row items.
+ *   - attributes: The row's HTML attributes.
+ *   - content: The row's content.
+ * - view: The view object.
+ * - default_row_class: A flag indicating whether default classes should be
+ *   used on rows.
+ *
+ * @see template_preprocess_views_view_unformatted()
+ *
+ * @ingroup themeable
+ */
+#}
+{#
+/**
+ * Template to display a view as an unformatted list of rows
+ * with a conditional check on an embedded field.
+ */
+#}
+
+{% if title %}
+  <h3>{{ title }}</h3>
+{% endif %}
+
+{% for row in rows %}
+  {# Check if the embedded view field "views_field_view_view" has rows #}
+  {% set embedded_view1 = row.content['#row'] %}
+  {% set embedded_view = row.content['#row'].views_field_view_view %}
+  {% set embedded_data = embedded_view['#view'].result %}
+   
+  {% if embedded_view and embedded_view['#view'].result|length != 0  %}
+    <div{{ row.attributes.addClass(view.dom_id ~ '-row', 'views-row') }}>
+      {{ row.content }}
+
+      {# Display specific fields within the row if needed #}
+      
+    </div>
+  {% endif %}
+{% endfor %}
+

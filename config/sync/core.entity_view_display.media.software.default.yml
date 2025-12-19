@@ -1,0 +1,44 @@
+uuid: f5ce0b29-17a4-4a32-bf3a-b2d01790fead
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.media.software.field_information
+    - field.field.media.software.field_media_file
+    - field.field.media.software.field_recipients
+    - field.field.media.software.field_reference_to_group_content
+    - field.field.media.software.field_short_blurb
+    - media.type.software
+  module:
+    - file
+    - text
+id: media.software.default
+targetEntityType: media
+bundle: software
+mode: default
+content:
+  field_information:
+    type: text_default
+    label: visually_hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_media_file:
+    type: file_table
+    label: above
+    settings:
+      use_description_as_link_text: true
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  created: true
+  field_recipients: true
+  field_reference_to_group_content: true
+  field_short_blurb: true
+  langcode: true
+  name: true
+  search_api_excerpt: true
+  thumbnail: true
+  uid: true

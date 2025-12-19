@@ -1,0 +1,12 @@
+uuid: 79369ce1-f7bd-4bf3-8eda-c6ff122fe3b2
+langcode: en
+status: true
+dependencies: {  }
+id: people_search
+label: 'People Search'
+description: ''
+use_admin_theme: false
+path: /people-locations/find-a-person
+access_logic: and
+access_conditions: {  }
+parameters: {  }

@@ -1,0 +1,19 @@
+uuid: f2f7ebf4-8f89-4cea-b38c-b96f31fb48b8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_breadcrumb_label
+    - group.type.nat_progrm
+id: group.nat_progrm.field_breadcrumb_label
+field_name: field_breadcrumb_label
+entity_type: group
+bundle: nat_progrm
+label: 'Breadcrumb Label'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

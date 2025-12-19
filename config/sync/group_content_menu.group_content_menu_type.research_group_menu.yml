@@ -1,0 +1,6 @@
+uuid: 37deb0ac-0517-452f-8c60-64d3268ec17d
+langcode: en
+status: true
+dependencies: {  }
+id: research_group_menu
+label: 'Research Group Menu'

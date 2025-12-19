@@ -1,0 +1,29 @@
+uuid: dd11fb6a-db63-4378-a95b-277d5c337208
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_category
+    - node.type.image_card
+    - taxonomy.vocabulary.image_cards_categories
+id: node.image_card.field_category
+field_name: field_category
+entity_type: node
+bundle: image_card
+label: Category
+description: "Image Card Category, such as 'Research', 'Agency', 'About Us'"
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      image_cards_categories: image_cards_categories
+    sort:
+      field: name
+      direction: asc
+    auto_create: true
+    auto_create_bundle: ''
+field_type: entity_reference

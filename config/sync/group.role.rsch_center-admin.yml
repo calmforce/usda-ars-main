@@ -1,0 +1,14 @@
+uuid: bdb089d9-1a60-4fe0-8d6e-2437499c4a6e
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.rsch_center
+id: rsch_center-admin
+label: 'Group Admin'
+weight: 100
+admin: true
+scope: individual
+global_role: null
+group_type: rsch_center
+permissions: {  }

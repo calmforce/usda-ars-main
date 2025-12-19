@@ -1,0 +1,23 @@
+uuid: 5cefd187-07ac-4f9a-aa7c-78928a4db14b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.subgroup_right
+    - group.type.nat_progrm
+id: group.nat_progrm.subgroup_right
+field_name: subgroup_right
+entity_type: group
+bundle: nat_progrm
+label: Right
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

@@ -1,0 +1,15 @@
+uuid: b11377a1-f59c-4456-9b68-bc8eb10fa51e
+langcode: en
+status: true
+dependencies: {  }
+name: hero_image_height_450
+label: 'Hero Image H 450'
+effects:
+  47302f23-0e9b-4ed2-bb2b-ce596dd4e6a5:
+    uuid: 47302f23-0e9b-4ed2-bb2b-ce596dd4e6a5
+    id: image_scale
+    weight: 1
+    data:
+      width: null
+      height: 450
+      upscale: true

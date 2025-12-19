@@ -1,0 +1,19 @@
+uuid: d6ef7149-e18d-4c09-9253-a846d3d53ce3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_breadcrumb_label
+    - group.type.hq_office
+id: group.hq_office.field_breadcrumb_label
+field_name: field_breadcrumb_label
+entity_type: group
+bundle: hq_office
+label: 'Breadcrumb Label'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

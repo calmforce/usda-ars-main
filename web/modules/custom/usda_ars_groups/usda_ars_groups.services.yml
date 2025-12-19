@@ -1,0 +1,3 @@
+services:
+  usda_ars_groups.locations_hierarchy_provider:
+    class: Drupal\usda_ars_groups\ArsLocationHierarchyProvider

@@ -1,0 +1,21 @@
+uuid: 9a1cc563-7c00-4df9-a825-74cd6f87caa6
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+id: media.field_media_twitter
+field_name: field_media_twitter
+entity_type: media
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

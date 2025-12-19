@@ -1,0 +1,29 @@
+uuid: 8a917540-5233-45dd-ae50-6ba5c80b3cae
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.project_type
+  module:
+    - facets
+    - system
+  theme:
+    - usda_ars_uswds
+id: usda_ars_uswds_projecttype
+theme: usda_ars_uswds
+region: sidebar_first
+weight: -13
+provider: null
+plugin: 'facet_block:project_type'
+settings:
+  id: 'facet_block:project_type'
+  label: 'Project Type'
+  label_display: visible
+  provider: facets
+  context_mapping: {  }
+  block_id: usda_ars_uswds_projecttype
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '/research/projects/*'

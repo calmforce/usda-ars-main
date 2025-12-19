@@ -1,0 +1,19 @@
+uuid: 5ba3e764-862f-4672-9f98-d0127bee4b31
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.resrch_unit
+    - group_content_menu.group_content_menu_type.research_group_menu
+  module:
+    - group_content_menu
+id: resrch_unit-76edfe13414ffea4703b
+group_type: resrch_unit
+content_plugin: 'group_content_menu:research_group_menu'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false
+  auto_create_group_menu: false
+  auto_create_home_link: false
+  auto_create_home_link_title: Home

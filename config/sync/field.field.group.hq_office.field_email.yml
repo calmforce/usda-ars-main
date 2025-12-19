@@ -1,0 +1,19 @@
+uuid: 58a9eb15-b2a0-46d9-a456-37bb4c593fa8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_email
+    - group.type.hq_office
+id: group.hq_office.field_email
+field_name: field_email
+entity_type: group
+bundle: hq_office
+label: Email
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: email

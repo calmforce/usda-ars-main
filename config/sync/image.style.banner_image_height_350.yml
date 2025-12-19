@@ -1,0 +1,15 @@
+uuid: 0e905ced-7dc6-499f-9fe3-5a328f46b5dd
+langcode: en
+status: true
+dependencies: {  }
+name: banner_image_height_350
+label: 'Banner Image Height 350'
+effects:
+  27bcc2f2-4968-4571-8b79-350652eab320:
+    uuid: 27bcc2f2-4968-4571-8b79-350652eab320
+    id: image_scale
+    weight: 1
+    data:
+      width: null
+      height: 350
+      upscale: false

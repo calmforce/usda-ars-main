@@ -1,0 +1,25 @@
+uuid: e863f437-0aca-46e6-8cc6-6b11d5dbb52a
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+    - usda_aris_public_data
+  theme:
+    - usda_ars_uswds
+id: usda_ars_uswds_usdaarsprojectteammemberslist
+theme: usda_ars_uswds
+region: sidebar_first
+weight: -7
+provider: null
+plugin: usda_aris_team_members_list_block
+settings:
+  id: usda_aris_team_members_list_block
+  label: 'Project Team'
+  label_display: visible
+  provider: usda_aris_public_data
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '/research/project/*'

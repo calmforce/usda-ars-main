@@ -1,0 +1,8 @@
+uuid: ec42422a-e47a-4ef4-91b3-74c78a6a08df
+langcode: en
+status: true
+dependencies: {  }
+id: news_section_block
+label: 'News Section Block'
+revision: false
+description: "References to three categories of Image Cards: News, Videos and What's New"

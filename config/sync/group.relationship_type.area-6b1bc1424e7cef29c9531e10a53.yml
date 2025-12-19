@@ -1,0 +1,17 @@
+uuid: 3398893a-0e87-44c3-9c10-4fbe498a2863
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.area
+    - taxonomy.vocabulary.image_cards_categories
+  module:
+    - group_term
+    - taxonomy
+id: area-6b1bc1424e7cef29c9531e10a53
+group_type: area
+content_plugin: 'group_term:image_cards_categories'
+plugin_config:
+  group_cardinality: 0
+  entity_cardinality: 1
+  use_creation_wizard: false

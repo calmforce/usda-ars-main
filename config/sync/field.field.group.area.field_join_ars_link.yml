@@ -1,0 +1,23 @@
+uuid: b472399b-fdc9-4b0d-a045-cc7a43ccb3c0
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_join_ars_link
+    - group.type.area
+  module:
+    - link
+id: group.area.field_join_ars_link
+field_name: field_join_ars_link
+entity_type: group
+bundle: area
+label: 'Join ARS Link'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 1
+  link_type: 17
+field_type: link

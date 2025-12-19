@@ -1,0 +1,10 @@
+uuid: 2821ae31-ed3e-4990-921b-e68ea8020292
+langcode: en
+status: false
+dependencies: {  }
+_core:
+  default_config_hash: TnhHMm-0fCgkmIFYUSR3KNQ4_9sq1Fy0snFEy-WgsM8
+id: widescreen
+label: Widescreen
+base_class: 'widescreen:grid-col'
+weight: 2

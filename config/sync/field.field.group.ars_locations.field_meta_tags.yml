@@ -1,0 +1,21 @@
+uuid: 61fac549-b8d0-48fa-9479-ed90ecc6b7bb
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_meta_tags
+    - group.type.ars_locations
+  module:
+    - metatag
+id: group.ars_locations.field_meta_tags
+field_name: field_meta_tags
+entity_type: group
+bundle: ars_locations
+label: 'Meta tags'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: metatag

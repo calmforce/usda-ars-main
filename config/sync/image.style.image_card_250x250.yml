@@ -1,0 +1,15 @@
+uuid: 6e80f206-d1e3-4466-968b-bab065e92992
+langcode: en
+status: true
+dependencies: {  }
+name: image_card_250x250
+label: image-card-250x250
+effects:
+  9c7861e9-b8d7-47ff-936b-7c7a4af7dd89:
+    uuid: 9c7861e9-b8d7-47ff-936b-7c7a4af7dd89
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 250
+      height: 250
+      anchor: center-center

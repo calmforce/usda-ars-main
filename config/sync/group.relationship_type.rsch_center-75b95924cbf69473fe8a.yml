@@ -1,0 +1,18 @@
+uuid: b72dce6a-8bef-4608-96b7-a52565604d98
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.rsch_center
+    - media.type.remote_video
+  module:
+    - groupmedia
+    - media
+id: rsch_center-75b95924cbf69473fe8a
+group_type: rsch_center
+content_plugin: 'group_media:remote_video'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false
+  tracking_enabled: 1

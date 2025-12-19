@@ -1,0 +1,34 @@
+uuid: 52db7b68-eb0c-47b2-9ed5-99760565902b
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.news_tabs_display
+    - field.field.node.multi_link_card.field_featured_image
+    - field.field.node.multi_link_card.field_links
+    - node.type.multi_link_card
+  module:
+    - user
+id: node.multi_link_card.news_tabs_display
+targetEntityType: node
+bundle: multi_link_card
+mode: news_tabs_display
+content:
+  field_featured_image:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: true
+    third_party_settings: {  }
+    weight: 105
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_links: true
+  langcode: true
+  search_api_excerpt: true

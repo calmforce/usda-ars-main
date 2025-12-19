@@ -1,0 +1,84 @@
+uuid: b84d4435-6361-4b71-8f48-70fbcedb4b1d
+langcode: en
+status: true
+dependencies: {  }
+id: homepage_news_videos_whatsnew
+label: 'Homepage News Videos WhatsNew'
+renderer: quick_tabs
+hide_empty_tabs: false
+default_tab: 9999
+options:
+  quick_tabs:
+    ajax: false
+    class: 'quicktabs-wrapper custom-quicktabs-style'
+    style: ''
+configuration_data:
+  -
+    title: News
+    weight: 0
+    type: block_content
+    content:
+      view_content:
+        options:
+          vid: aris_solr_data
+          display: default
+          args: ''
+      node_content:
+        options:
+          nid: ''
+          view_mode: full
+          hide_title: true
+      block_content:
+        options:
+          bid: 'block_content:bdf2d1a9-3a9e-4aef-b399-76f915c285b6'
+          block_title: ''
+          display_title: false
+      qtabs_content:
+        options:
+          machine_name: ''
+  -
+    title: Videos
+    weight: 0
+    type: block_content
+    content:
+      view_content:
+        options:
+          vid: aris_solr_data
+          display: default
+          args: ''
+      node_content:
+        options:
+          nid: ''
+          view_mode: full
+          hide_title: true
+      block_content:
+        options:
+          bid: 'block_content:af507d4a-a7e7-44ab-8966-0cf8667d6327'
+          block_title: ''
+          display_title: false
+      qtabs_content:
+        options:
+          machine_name: ''
+  -
+    title: "What's New"
+    weight: 0
+    type: block_content
+    content:
+      view_content:
+        options:
+          vid: aris_solr_data
+          display: default
+          args: ''
+      node_content:
+        options:
+          nid: ''
+          view_mode: full
+          hide_title: true
+      block_content:
+        options:
+          bid: 'block_content:8f09c07b-5f19-45ba-8940-1388a59da13b'
+          block_title: ''
+          display_title: false
+      qtabs_content:
+        options:
+          machine_name: ''

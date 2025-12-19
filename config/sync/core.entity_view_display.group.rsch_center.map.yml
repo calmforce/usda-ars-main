@@ -1,0 +1,174 @@
+uuid: b58b4573-a226-4f3d-b168-a4f04b22d60e
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.group.map
+    - field.field.group.rsch_center.field_address
+    - field.field.group.rsch_center.field_breadcrumb_label
+    - field.field.group.rsch_center.field_email
+    - field.field.group.rsch_center.field_fax
+    - field.field.group.rsch_center.field_geo_location
+    - field.field.group.rsch_center.field_hero_callout
+    - field.field.group.rsch_center.field_hero_image
+    - field.field.group.rsch_center.field_hero_link
+    - field.field.group.rsch_center.field_hide_page_title
+    - field.field.group.rsch_center.field_join_ars_image
+    - field.field.group.rsch_center.field_join_ars_link
+    - field.field.group.rsch_center.field_leader_title
+    - field.field.group.rsch_center.field_meta_tags
+    - field.field.group.rsch_center.field_mission_statement
+    - field.field.group.rsch_center.field_modecode
+    - field.field.group.rsch_center.field_phone
+    - field.field.group.rsch_center.field_research_leader
+    - field.field.group.rsch_center.field_slideshow_image_cards
+    - field.field.group.rsch_center.field_umbraco_node_url
+    - field.field.group.rsch_center.field_umbraco_path
+    - field.field.group.rsch_center.layout_builder__layout
+    - field.field.group.rsch_center.layout_selection
+    - field.field.group.rsch_center.subgroup_depth
+    - field.field.group.rsch_center.subgroup_left
+    - field.field.group.rsch_center.subgroup_right
+    - field.field.group.rsch_center.subgroup_tree
+    - group.type.rsch_center
+  module:
+    - layout_builder
+    - layout_library
+    - leaflet
+third_party_settings:
+  layout_builder:
+    enabled: false
+    allow_custom: false
+  layout_library:
+    enable: true
+id: group.rsch_center.map
+targetEntityType: group
+bundle: rsch_center
+mode: map
+content:
+  field_geo_location:
+    type: leaflet_formatter_default
+    label: visually_hidden
+    settings:
+      multiple_map: false
+      leaflet_map: google-roadmap
+      height: 300
+      height_unit: px
+      hide_empty_map: true
+      disable_wheel: false
+      gesture_handling: false
+      fitbounds_options: '{"padding":[0,0]}'
+      reset_map:
+        control: false
+        options: '{"position":"topleft","title":"Reset View"}'
+      map_scale:
+        control: false
+        options: '{"position":"bottomright","maxWidth":100,"metric":true,"imperial":false,"updateWhenIdle":false}'
+      locate:
+        control: false
+        options: '{"position":"topright","setView":"untilPanOrZoom","returnToPrevBounds":true,"keepCurrentZoomLevel":true,"strings":{"title":"Locate my position"}}'
+        automatic: false
+      leaflet_tooltip:
+        value: ''
+        options: '{"permanent":false,"direction":"center"}'
+      popup: false
+      popup_content: ''
+      leaflet_popup:
+        control: '0'
+        content: ''
+        options: '{"maxWidth":"300","minWidth":"50","autoPan":true}'
+      map_position:
+        force: false
+        center:
+          lat: 0.0
+          lon: 0.0
+        zoomControlPosition: bottomright
+        zoom: 12
+        minZoom: 1
+        maxZoom: 18
+        zoomFiner: 0
+      icon:
+        iconType: marker
+        iconUrl: ''
+        shadowUrl: ''
+        className: ''
+        iconSize:
+          x: ''
+          'y': ''
+        iconAnchor:
+          x: ''
+          'y': ''
+        shadowSize:
+          x: ''
+          'y': ''
+        shadowAnchor:
+          x: ''
+          'y': ''
+        popupAnchor:
+          x: ''
+          'y': ''
+        html: '<div></div>'
+        html_class: leaflet-map-divicon
+        circle_marker_options: '{"radius":100,"color":"red","fillColor":"#f03","fillOpacity":0.5}'
+      leaflet_markercluster:
+        control: false
+        options: '{"spiderfyOnMaxZoom":true,"showCoverageOnHover":true,"removeOutsideVisibleBounds":false}'
+        include_path: false
+      fullscreen:
+        control: true
+        options: '{"position":"topleft","pseudoFullscreen":false}'
+      path: '{"color":"#3388ff","opacity":"1.0","stroke":true,"weight":3,"fill":"depends","fillColor":"*","fillOpacity":"0.2","radius":"6"}'
+      feature_properties:
+        values: ''
+      geocoder:
+        control: false
+        settings:
+          autocomplete:
+            placeholder: 'Search Address'
+            title: 'Search an Address on the Map'
+          position: topright
+          input_size: 20
+          providers: {  }
+          min_terms: 4
+          delay: 800
+          zoom: 16
+          popup: false
+          options: ''
+      map_lazy_load:
+        lazy_load: true
+      weight: null
+    third_party_settings: {  }
+    weight: 5
+    region: content
+hidden:
+  changed: true
+  created: true
+  field_address: true
+  field_breadcrumb_label: true
+  field_email: true
+  field_fax: true
+  field_hero_callout: true
+  field_hero_image: true
+  field_hero_link: true
+  field_hide_page_title: true
+  field_join_ars_image: true
+  field_join_ars_link: true
+  field_leader_title: true
+  field_meta_tags: true
+  field_mission_statement: true
+  field_modecode: true
+  field_phone: true
+  field_research_leader: true
+  field_slideshow_image_cards: true
+  field_umbraco_node_url: true
+  field_umbraco_path: true
+  label: true
+  langcode: true
+  layout_builder__layout: true
+  layout_selection: true
+  search_api_excerpt: true
+  subgroup_depth: true
+  subgroup_left: true
+  subgroup_right: true
+  subgroup_tree: true
+  uid: true

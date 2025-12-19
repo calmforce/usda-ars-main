@@ -1,0 +1,64 @@
+uuid: ce9cfc85-9c68-425d-a1f9-6b583ab20704
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.news_section_block
+    - field.field.block_content.news_section_block.body
+    - field.field.block_content.news_section_block.field_image_cards
+    - field.field.block_content.news_section_block.field_videos_image_cards
+    - field.field.block_content.news_section_block.field_whats_new_image_cards
+  module:
+    - blazy
+    - text
+id: block_content.news_section_block.default
+targetEntityType: block_content
+bundle: news_section_block
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_image_cards:
+    type: blazy_entity
+    label: hidden
+    settings:
+      view_mode: news_tabs_display
+      grid: 3x1
+      grid_medium: 2x2
+      grid_small: 1x3
+      style: column
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_videos_image_cards:
+    type: blazy_entity
+    label: hidden
+    settings:
+      view_mode: news_tabs_display
+      grid: 3x1
+      grid_medium: 2x2
+      grid_small: 1x3
+      style: column
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_whats_new_image_cards:
+    type: blazy_entity
+    label: hidden
+    settings:
+      view_mode: news_tabs_display
+      grid: 3x1
+      grid_medium: 2x2
+      grid_small: 1x3
+      style: column
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden:
+  langcode: true
+  search_api_excerpt: true

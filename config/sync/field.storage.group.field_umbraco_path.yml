@@ -1,0 +1,21 @@
+uuid: f7594df3-b5c7-4f5d-9cd2-b836dbf4140e
+langcode: en
+status: true
+dependencies:
+  module:
+    - group
+id: group.field_umbraco_path
+field_name: field_umbraco_path
+entity_type: group
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

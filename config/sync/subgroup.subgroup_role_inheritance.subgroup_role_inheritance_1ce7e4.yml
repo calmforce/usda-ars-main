@@ -1,0 +1,11 @@
+uuid: 87f224f8-02fd-44d7-b43e-ee67d7bb5d04
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.role.hq_office-admin
+    - group.role.nat_prog_grp-admin
+id: subgroup_role_inheritance_1ce7e4
+source: hq_office-admin
+target: nat_prog_grp-admin
+tree: headquarters

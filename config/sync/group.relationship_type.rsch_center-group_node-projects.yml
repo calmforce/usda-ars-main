@@ -1,0 +1,17 @@
+uuid: 41f5d847-8dcd-4811-bd88-13a29254f512
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.rsch_center
+    - node.type.projects
+  module:
+    - gnode
+    - node
+id: rsch_center-group_node-projects
+group_type: rsch_center
+content_plugin: 'group_node:projects'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false

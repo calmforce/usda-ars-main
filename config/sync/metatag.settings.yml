@@ -1,0 +1,33 @@
+_core:
+  default_config_hash: tKLBW2GXZVLFXqS9QgLyfTuxCLc1u_quKPQLtCia-Bw
+entity_type_groups:
+  group:
+    area:
+      basic: basic
+    ars_locations:
+      basic: basic
+    city:
+      basic: basic
+    headquarters:
+      basic: basic
+    hq_ofc_div:
+      basic: basic
+    hq_office:
+      basic: basic
+    nat_progrm:
+      basic: basic
+    nat_prog_grp:
+      basic: basic
+    resrch_unit:
+      basic: basic
+    rsch_center:
+      basic: basic
+separator: ','
+tag_trim_method: beforeValue
+use_maxlength: true
+tag_trim_maxlength:
+  metatag_maxlength_title: null
+  metatag_maxlength_description: null
+  metatag_maxlength_abstract: null
+tag_scroll_max_height: ''
+tag_trim_end: '|.,-:;/+&([{"'''

@@ -1,0 +1,14 @@
+uuid: ec61c3b6-36b2-41b0-b1c2-026a0f4d8ca2
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.writer
+  module:
+    - user
+id: user_add_role_action.writer
+label: 'Add the Writer role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: writer

@@ -1,0 +1,19 @@
+uuid: 6fda631a-41a2-4333-b901-3ba7781190d2
+langcode: en
+status: true
+dependencies:
+  module:
+    - group
+    - link
+id: group.field_join_ars_link
+field_name: field_join_ars_link
+entity_type: group
+type: link
+settings: {  }
+module: link
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,38 @@
+uuid: a5063b6e-4bd5-41f8-a9f7-5d373f815c01
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.image_card.body
+    - field.field.node.image_card.field_category
+    - field.field.node.image_card.field_featured_image
+    - field.field.node.image_card.field_link
+    - node.type.image_card
+  module:
+    - text
+    - user
+id: node.image_card.teaser
+targetEntityType: node
+bundle: image_card
+mode: teaser
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 600
+    third_party_settings: {  }
+    weight: 101
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_category: true
+  field_featured_image: true
+  field_link: true
+  langcode: true
+  search_api_excerpt: true

@@ -1,0 +1,15 @@
+uuid: a297ae1c-c0bc-46ab-9951-26bc6d0866be
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.nat_prog_grp
+    - user.role.administrator
+id: nat_prog_grp-admin_out
+label: Administrator
+weight: 101
+admin: true
+scope: outsider
+global_role: administrator
+group_type: nat_prog_grp
+permissions: {  }

@@ -1,0 +1,19 @@
+uuid: f7f6e1b7-4ba1-4bef-9bd4-bf4dcfbb6c96
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_box_color
+    - taxonomy.vocabulary.soi
+id: taxonomy_term.soi.field_box_color
+field_name: field_box_color
+entity_type: taxonomy_term
+bundle: soi
+label: 'Box Color'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

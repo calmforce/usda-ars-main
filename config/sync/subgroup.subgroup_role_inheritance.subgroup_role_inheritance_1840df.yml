@@ -1,0 +1,11 @@
+uuid: e7d65d5f-bc28-447a-88bd-d98e0fa325ae
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.role.headquarters-grp_content_editor
+    - group.role.hq_office-group_content_editor
+id: subgroup_role_inheritance_1840df
+source: headquarters-grp_content_editor
+target: hq_office-group_content_editor
+tree: headquarters

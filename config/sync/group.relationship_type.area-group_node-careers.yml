@@ -1,0 +1,17 @@
+uuid: e7052780-7155-4055-bab1-555e1741c465
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.area
+    - node.type.careers
+  module:
+    - gnode
+    - node
+id: area-group_node-careers
+group_type: area
+content_plugin: 'group_node:careers'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false

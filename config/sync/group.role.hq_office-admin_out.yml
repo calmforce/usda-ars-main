@@ -1,0 +1,15 @@
+uuid: 85970958-d4c6-4c71-beb3-df69384f8bef
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.hq_office
+    - user.role.administrator
+id: hq_office-admin_out
+label: 'Site Admin'
+weight: 101
+admin: true
+scope: outsider
+global_role: administrator
+group_type: hq_office
+permissions: {  }

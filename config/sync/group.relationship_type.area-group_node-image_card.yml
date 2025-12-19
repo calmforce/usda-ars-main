@@ -1,0 +1,17 @@
+uuid: 301207a5-4fc9-4cbc-b93e-a77db660170b
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.area
+    - node.type.image_card
+  module:
+    - gnode
+    - node
+id: area-group_node-image_card
+group_type: area
+content_plugin: 'group_node:image_card'
+plugin_config:
+  group_cardinality: 0
+  entity_cardinality: 1
+  use_creation_wizard: false

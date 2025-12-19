@@ -1,0 +1,16 @@
+uuid: 18ef9f82-3257-411a-90d2-0163c2fb68de
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.hq_office
+    - group.type.nat_prog_grp
+  module:
+    - subgroup
+id: hq_office-subgroup-nat_prog_grp
+group_type: hq_office
+content_plugin: 'subgroup:nat_prog_grp'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false

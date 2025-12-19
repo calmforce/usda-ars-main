@@ -1,0 +1,23 @@
+uuid: 5d03fd35-4a9c-4cbb-b8f7-e27836cc9cd6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.subgroup_right
+    - group.type.headquarters
+id: group.headquarters.subgroup_right
+field_name: subgroup_right
+entity_type: group
+bundle: headquarters
+label: Right
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

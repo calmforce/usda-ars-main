@@ -1,0 +1,20 @@
+uuid: 66fb1f95-929b-4cad-b66c-f9886a159416
+langcode: en
+status: true
+dependencies:
+  module:
+    - group
+    - node
+id: node.field_places
+field_name: field_places
+entity_type: node
+type: entity_reference
+settings:
+  target_type: group
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

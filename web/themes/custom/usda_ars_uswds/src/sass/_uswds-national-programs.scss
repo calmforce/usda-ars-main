@@ -1,0 +1,273 @@
+.block-field-blockgroupnat-prog-grplabel {
+  text-align: center;
+  border-bottom: 5px solid green;
+  padding-bottom: 5px;
+  margin-bottom: 20px;
+  font-size: 2em;
+}
+
+.block-field-blockgroupnat-prog-grpfield-mission-statement {
+  background-color: transparent;
+  color: black;
+  text-align: left;
+  font-size: 1.2rem;
+  padding: 20px;
+}
+
+._none.block-usda-ars-groups.block-usda-ars-np-area-info-block {
+  text-align: left;
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+._none.block-layout-builder.block-field-blockgroupnat-prog-grpfield-leader-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+._none.block-layout-builder.block-field-blockgroupnat-prog-grpfield-leader-image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 50%;
+}
+
+.block-views-blockgroups-learn-more-about-our-nps-block h2 {
+  text-align: center;
+  border-bottom: 5px solid green;
+  padding-bottom: 5px;
+  margin-bottom: 20px;
+}
+
+h3.location-staff-list-leader-line .accordion-toggle {
+  cursor: pointer;
+  padding-left: 10px;
+  color: #000;
+  margin-right: 10px;
+  text-align: right;
+  font-weight: normal;
+  font-size: 0.9em;
+
+}
+
+h3.location-staff-list-leader-line .accordion-toggle .plus-minus-icon {
+  margin-right: 5px;
+  font-size: 2em;
+  text-align: right;
+  right: 10px;
+  bottom: 20px;
+  color: #000;
+}
+
+
+.location-staff-block-container-row .views-element-container {
+  display: none;
+}
+
+.block-usda-ars-location-staff-list-block h3.location-staff-list-leader-line {
+  background-color: #f0f0f0;
+  color: #000;
+  padding: 10px;
+  border-radius: 0px;
+  text-align: left;
+}
+
+.block-views-blockgroups-learn-more-about-our-nps-block .research-block .views-field-field-link a {
+  text-decoration: underline;
+  color: #1822c7;
+  padding: 10px 15px;
+  border-radius: 6px;
+  float: left;
+  text-transform: capitalize;
+  font-weight: 400;
+  font-size: 1.2rem;
+  background-color: white
+}
+
+h3.location-staff-list-leader-line {
+  margin-top: 10px;
+  padding-top: 15px;
+  padding-left: 20px;
+}
+
+h3.location-staff-list-leader-line {
+  span.accordion-toggle {
+    span.plus-minus-icon {
+      font-size: 2.5rem;
+    }
+  }
+}
+
+.accordion-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  cursor: pointer;
+  padding-left: 10px;
+  color: #00f;
+  font-weight: 400;
+  font-size: .9em;
+  width: 100%;
+  flex-direction: row-reverse;
+  align-content: flex-end;
+  margin-top: -25px;
+  padding-right: 10px;
+}
+
+.plus-minus-icon {
+  font-size: 2em;
+  color: gold;
+  margin-left: 10px;
+
+}
+
+
+
+.block-field-blockgroupnat-progrmfield-mission-statement,
+.block-views-blockgroups-learn-more-about-our-nat-prog-block,
+.block-usda-ars-np-project-info-block {
+  h2 {
+    text-align: center;
+    border-bottom: 5px solid darkgreen;
+  }
+
+  p {
+    font-size: 1.2em;
+  }
+}
+
+.block-field-blockgroupnat-progrmfield-research-focus {
+  display: flex;
+  align-items: stretch;
+  background-color: #e8e8e8;
+
+  h2 {
+    width: 40%;
+    background-color: #454545;
+    color: #face00;
+    padding: 20px;
+    text-align: right;
+    box-sizing: border-box;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  p {
+    padding: 20px;
+    text-align: left;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    line-height: 1.6;
+    white-space: pre-line;
+    background-color: #e8e8e8;
+
+    &::before {
+      content: '- ';
+    }
+  }
+}
+
+.block-field-blockgroupnat-progrmfield-national-program-team {
+  margin-top: 20px;
+  margin-bottom: 20px;
+  border-top: 2px solid darkgreen;
+  border-bottom: 2px solid darkgreen;
+  box-sizing: border-box;
+}
+
+.block-views-blockgroups-learn-more-about-our-nat-prog-block {
+  .research-block .views-field-title {
+    padding: 0 0;
+    border-bottom: 0px solid #d3d3d3;
+  }
+}
+.np-projects-by-state {
+  background-image: url(/themes/custom/usda_ars_uswds/img/nationalprograms/LocationsIcon.svg);
+  background-repeat: no-repeat;
+  height: 155px;
+  background-position: center;
+  text-align: center;
+  a{
+    position: relative;    
+    top: 155px;
+    font-size: 22px;
+    color: #000;
+    text-decoration: none;
+    width: 200px;
+    display: inline-block;
+  }
+}
+.np-projects-in-this-program {
+  background-image: url(/themes/custom/usda_ars_uswds/img/nationalprograms/ProjectsIcon.svg);
+  background-repeat: no-repeat;
+  height: 155px;
+  background-position: center;
+  text-align: center;
+  a{
+    position: relative;    
+    top: 155px;
+    font-size: 22px;
+    color: #000;
+    text-decoration: none;
+    width: 200px;
+    display: inline-block;
+  }
+}
+.np-pubs-in-this-program {
+  background-image: url(/themes/custom/usda_ars_uswds/img/nationalprograms/PublicationsIcon.svg);
+  background-repeat: no-repeat;
+  height: 155px;
+  background-position: center;
+  text-align: center;
+  a{
+    position: relative;    
+    top: 155px;
+    font-size: 22px;
+    color: #000;
+    text-decoration: none;
+    width: 200px;
+    display: inline-block;
+  }
+}
+.np-reports-in-this-program {
+  background-image: url(/themes/custom/usda_ars_uswds/img/nationalprograms/ReportsIcon.svg);
+  background-repeat: no-repeat;
+  height: 155px;
+  background-position: center;
+  text-align: center;
+  a{
+    position: relative;    
+    top: 155px;
+    font-size: 22px;
+    color: #000;
+    text-decoration: none;
+    width: 200px;
+    display: inline-block;
+  }
+}
+
+.block-views-blockaris-public-data-np-projects-reports [class^="js-view-dom-id-"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.block-views-blockaris-public-data-np-projects-reports [class^="js-view-dom-id-"] .views-row {
+  margin: 0;
+}
+
+.block-views-blockaris-public-data-np-projects-reports [class^="js-view-dom-id-"] .views-row .field-content a {
+  display: inline-block;
+  color: #0071bc;
+  text-decoration: underline;
+  font-size: 1.3rem;
+  text-align: center;
+}
+
+.block-views-blockaris-public-data-np-projects-reports [class^="js-view-dom-id-"] .views-row .field-content a:hover {
+   color: #0071bc;
+}

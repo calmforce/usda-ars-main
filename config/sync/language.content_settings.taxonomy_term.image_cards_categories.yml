@@ -1,0 +1,11 @@
+uuid: b855afc6-1b93-4691-a368-0c111d5e465a
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.image_cards_categories
+id: taxonomy_term.image_cards_categories
+target_entity_type_id: taxonomy_term
+target_bundle: image_cards_categories
+default_langcode: site_default
+language_alterable: false

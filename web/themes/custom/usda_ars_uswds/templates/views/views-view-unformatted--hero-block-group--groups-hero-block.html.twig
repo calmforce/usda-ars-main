@@ -1,0 +1,81 @@
+{#
+/**
+ * @file
+ * Default theme implementation to display a view of unformatted rows.
+ *
+ * Available variables:
+ * - title: The title of this group of rows. May be empty.
+ * - rows: A list of the view's row items.
+ *   - attributes: The row's HTML attributes.
+ *   - content: The row's content.
+ * - view: The view object.
+ * - default_row_class: A flag indicating whether default classes should be
+ *   used on rows.
+ *
+ * @see template_preprocess_views_view_unformatted()
+ *
+ * @ingroup themeable
+ */
+#}
+{% if title %}
+  <h3>{{ title }}</h3>
+{% endif %}
+
+{# Define a set of default image paths for various group types #}
+{% set default_images_by_group_type = {
+  'hq_office': file_url('./themes/custom/usda_ars_uswds/img/default_hero/default_home_hero.jpg'),
+  'headquarters': file_url('./themes/custom/usda_ars_uswds/img/default_hero/default_home_hero.jpg'),
+  'ars_locations': file_url('./themes/custom/usda_ars_uswds/img/default_hero/default_home_hero.jpg'),
+  'city': file_url('./themes/custom/usda_ars_uswds/img/default_hero/default_home_hero.jpg'),
+  'area': file_url('./themes/custom/usda_ars_uswds/img/default_hero/default_home_hero.jpg'),
+  'nat_progrm': file_url('./themes/custom/usda_ars_uswds/img/default_hero/default_home_hero.jpg'),
+  'nat_prog_grp': file_url('./themes/custom/usda_ars_uswds/img/default_hero/default_home_hero.jpg'),
+  'rsch_center': file_url('./themes/custom/usda_ars_uswds/img/default_hero/default_home_hero.jpg'),
+  'resrch_unit': file_url('./themes/custom/usda_ars_uswds/img/default_hero/default_home_hero.jpg'),
+  'default': file_url('./themes/custom/usda_ars_uswds/img/default_hero/default_home_hero.jpg')
+} %}
+
+{# Loop through the rows #}
+{% for row in rows %}
+  {%
+    set row_classes = [
+      default_row_class ? 'views-row usa-hero home-banner hero-callout',
+    ]
+  %}
+
+  {# Check if the row has a group type #}
+  {% set entity = row.content['#row']._entity %}
+  {% set current_group_type = entity.getEntityType().id == 'group' ? entity.bundle() : 'default' %}
+  
+
+  {# Check if there is a hero image set for the row, otherwise use default for the group type #}
+  {% set check_img = row.content['#row']._entity.field_hero_image.entity.field_media_image.entity.uri.value ?? '' %}
+  {% if check_img %}
+    {% set image_style1 = 'hero_image_height_450' %}
+    {% set image_path = check_img | image_style(image_style1) %}
+  {% else %}
+    {% set image_path = default_images_by_group_type[current_group_type] %}
+  {% endif %}
+
+  {# Set link details for the hero button #}
+  {% set link_uri = row.content['#row']._entity.field_hero_link.entity.field_hero_link.value.0.uri %}
+  {% set link_title = row.content['#row']._entity.field_hero_link.entity.field_hero_link.value.0.title %}
+  {% set internal_path = link_uri|replace({'internal:': ''}) %}
+
+  {% set check_hero_callout_value = row.content['#row']._entity.field_hero_callout.value %}
+
+  <div>
+    <div {{ row.attributes.addClass(row_classes) }} style="background-image:url('{{ file_url(image_path) }}')">
+      {% if check_hero_callout_value %}
+      <div class="usa-hero__container">
+        <div class="grid-container">
+          <div class="usa-hero__callout">
+            <h1 class="usa-hero__heading">{{ row.content['#row']._entity.field_hero_callout.value }}</h1>
+            <a class="usa-button" href="{{ internal_path }}">{{ link_title }}</a>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+{% endfor %}

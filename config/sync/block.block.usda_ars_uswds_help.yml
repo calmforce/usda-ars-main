@@ -1,0 +1,22 @@
+uuid: aee3a46d-bf3b-40dd-a120-7fe3af9eace8
+langcode: en
+status: true
+dependencies:
+  module:
+    - help
+  theme:
+    - usda_ars_uswds
+_core:
+  default_config_hash: GsEzVMgTr4L5Y9_Y-BVPkVCR51butt-jow7DoTLY83E
+id: usda_ars_uswds_help
+theme: usda_ars_uswds
+region: help
+weight: -30
+provider: null
+plugin: help_block
+settings:
+  id: help_block
+  label: Help
+  label_display: '0'
+  provider: help
+visibility: {  }

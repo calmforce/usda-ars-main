@@ -1,0 +1,18 @@
+uuid: 587f3ff5-bf80-4bb6-a7b5-ca74d6db1a71
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.headquarters
+    - media.type.software
+  module:
+    - groupmedia
+    - media
+id: headquarters-251757905d8d7facef4
+group_type: headquarters
+content_plugin: 'group_media:software'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false
+  tracking_enabled: 1

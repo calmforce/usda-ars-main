@@ -1,0 +1,42 @@
+uuid: 06843311-45f0-4fea-bb41-d208a3d274c9
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.image_cards
+    - field.field.block_content.image_cards.body
+    - field.field.block_content.image_cards.field_image_cards
+  module:
+    - field_layout
+    - layout_discovery
+third_party_settings:
+  field_layout:
+    id: layout_onecol
+    settings:
+      label: ''
+id: block_content.image_cards.default
+targetEntityType: block_content
+bundle: image_cards
+mode: default
+content:
+  field_image_cards:
+    type: entity_reference_autocomplete
+    weight: 1
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  info:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  body: true
+  langcode: true

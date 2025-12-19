@@ -1,0 +1,44 @@
+uuid: d31ddf71-de34-4559-90b6-02d83a5ca59e
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_form_mode.media.media_library
+    - field.field.media.remote_image.field_media_oembed_image
+    - media.type.remote_image
+  module:
+    - field_layout
+    - layout_discovery
+third_party_settings:
+  field_layout:
+    id: layout_onecol
+    settings:
+      label: ''
+_core:
+  default_config_hash: ULotvLCK5g_V3c38h-xqHPBvn3iF2W7wzDu6yM8UHsA
+id: media.remote_image.media_library
+targetEntityType: media
+bundle: remote_image
+mode: media_library
+content:
+  langcode:
+    type: language_select
+    weight: 2
+    region: content
+    settings:
+      include_locked: true
+    third_party_settings: {  }
+  name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  field_media_oembed_image: true
+  path: true
+  status: true
+  uid: true

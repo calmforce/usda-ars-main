@@ -1,0 +1,17 @@
+uuid: 55623553-bf6b-4197-bbd8-93d6c3ac871e
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.nat_prog_grp
+    - node.type.article
+  module:
+    - gnode
+    - node
+id: nat_prog_grp-group_node-article
+group_type: nat_prog_grp
+content_plugin: 'group_node:article'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false

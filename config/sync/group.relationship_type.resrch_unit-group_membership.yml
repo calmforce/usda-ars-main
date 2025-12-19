@@ -1,0 +1,15 @@
+uuid: 16f501cd-0350-45b6-993e-49d8d6ca521e
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.resrch_unit
+  module:
+    - user
+id: resrch_unit-group_membership
+group_type: resrch_unit
+content_plugin: group_membership
+plugin_config:
+  group_cardinality: 0
+  entity_cardinality: 1
+  use_creation_wizard: false

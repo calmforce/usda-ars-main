@@ -1,0 +1,243 @@
+.block-views-blockparent-group-mission-statement-block,
+.block-usda-ars-location-careers-block,
+.block-usda-ars-location-collaborations-block {
+  border-bottom: 4px solid #005a42;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+
+  h2 {
+    text-align: center;
+    border-bottom: 6px solid #005a42;
+    padding: 10px;
+  }
+}
+
+.location-info-block-container {
+
+  .location-address {
+    padding-left: 50px;
+  }
+}
+
+.block-inline-blockbasic {
+  margin-top: 20px;
+  border-bottom: 4px solid #005a42;
+  padding: 10px 20px;
+  position: relative;
+}
+
+.block-field-blocknodeabout-usfield-admin-quote {
+  background: #295242;
+  padding: 20px 30px 70px 30px;
+
+  cite {
+    color: #fff;
+    font-size: 29px;
+    width: 100%;
+    line-height: 35px;
+    position: relative;
+    padding: 0px 20px;
+    border: 0px;
+    box-shadow: none;
+    display: block;
+    padding: 0 30px;
+  }
+
+  cite:before {
+
+    content: '"';
+    position: absolute;
+    left: 10px;
+    font-size: 44px;
+    color: #d5b54d;
+    top: -10px;
+  }
+
+  cite:after {
+
+    content: '"';
+    position: absolute;
+    right: 0px;
+    font-size: 44px;
+    color: #d5b54d;
+    bottom: -9px;
+    position: relative;
+  }
+
+  span.author-title {
+    position: absolute;
+    right: 0;
+    bottom: 19px;
+    width: auto;
+    height: auto;
+    line-height: 25px;
+    padding: 0 20px;
+    color: #d5b54d;
+    font-size: 23px;
+
+  }
+
+  p {
+    margin: 0px;
+  }
+
+  span.author {
+    position: absolute;
+    right: 0;
+    bottom: 50px;
+    width: auto;
+    height: auto;
+    line-height: 25px;
+    padding: 0px 20px;
+    color: #d5b54d;
+    font-size: 30px;
+  }
+}
+
+/*research-block*/
+
+.block-views-blocklearn-more-about-us-learn-more-about-us-block {
+  h2 {
+    text-align: center;
+    border-bottom: 6px solid #005a42;
+    padding: 10px;
+    font-size: 35px;
+  }
+}
+
+.research-block {
+  padding: 0;
+
+  .field--name-field-media-image {
+    .field__item {
+      text-align: left;
+    }
+
+  }
+
+  .views-field-title {
+    padding: 10px 0;
+    border-bottom: 4px solid #d3d3d3;
+
+    .field-content {
+      font-weight: 700;
+      font-size: 19px;
+    }
+
+  }
+
+  .views-field-body {
+    .field-content {
+      p {
+        display: -webkit-box;
+        -webkit-line-clamp: 4;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+  }
+
+  .views-field-field-link {
+    float: left;
+    width: 100%;
+
+    a {
+      text-decoration: none;
+      background: #005a42;
+      color: #fff;
+      padding: 10px 15px;
+      border-radius: 6px;
+      float: left;
+      text-transform: capitalize;
+    }
+  }
+}
+
+/*research city*/
+
+.block-usda-ars-group-children-block {
+  .research-green {
+    background: #ffbe2e;
+    margin-bottom: 25px;
+    position: relative;
+
+    h2 {
+      text-align: center;
+      border-bottom: 25px solid #fff;
+      position: relative;
+      padding: 20px 10px;
+      font-size: 35px;
+      background: #fff;
+    }
+
+    h2:before {
+      height: 6px;
+      background: #005a42;
+      width: 100%;
+      content: '';
+      position: absolute;
+      bottom: 0px;
+      left: 0px;
+    }
+
+    .child-group-link {
+      background: #295242;
+      margin-left: 50px;
+
+      margin-right: 10px;
+      /* float: left; */
+      /* width: 100%; */
+      display: flex;
+
+      a {
+        color: #fff;
+        padding: 10px 10px;
+        float: left;
+        width: 100%;
+        font-size: 22px;
+      }
+    }
+  }
+
+}
+
+@media screen and (max-width:844px) {
+  .research-block {
+    .grid-row.grid-gap>* {
+      margin-bottom: 20px;
+    }
+
+  }
+
+  .research-block {
+    .field--name-field-media-image {
+      .field__item {
+        text-align: center;
+      }
+    }
+  }
+}
+
+@media screen and (max-width:667px) {
+
+  .location-address {
+    margin-bottom: 20px;
+  }
+
+  .block-field-blocknodeabout-usfield-admin-quote {
+    cite {
+      width: 100%;
+      margin-bottom: 20px;
+      padding: 0px;
+    }
+  }
+
+  .research-block {
+    .field--name-field-media-image {
+      .field__item {
+        text-align: center;
+      }
+    }
+  }
+}

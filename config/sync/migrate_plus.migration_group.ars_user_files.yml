@@ -1,0 +1,15 @@
+uuid: d710aaac-8e42-47bc-b711-b63ff68ac93b
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - ars_user_files
+_core:
+  default_config_hash: NHTJYwAhfUF-LI2mg-2tjp21a_qwuKNzissfIK6zMdU
+id: ars_user_files
+label: 'ARS User Files List'
+description: 'Builds a list of files referenced in Umbraco HTML content and located in ARSUserFiles directory.'
+source_type: 'Umbraco MS SQL DB'
+module: null
+shared_configuration: null

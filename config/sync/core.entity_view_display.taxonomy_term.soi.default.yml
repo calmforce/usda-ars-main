@@ -1,0 +1,41 @@
+uuid: 6cf62312-f59e-4ae2-bdcc-affa7022d4a7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.soi.field_box_color
+    - field.field.taxonomy_term.soi.field_text_color
+    - taxonomy.vocabulary.soi
+  module:
+    - text
+id: taxonomy_term.soi.default
+targetEntityType: taxonomy_term
+bundle: soi
+mode: default
+content:
+  description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_box_color:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_text_color:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden:
+  langcode: true
+  search_api_excerpt: true

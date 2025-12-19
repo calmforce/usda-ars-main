@@ -1,0 +1,11 @@
+uuid: 18d8c674-f92d-4c6c-b241-c2161e665416
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+id: media.leader_portrait
+label: 'Leader Portrait'
+description: ''
+targetEntityType: media
+cache: true

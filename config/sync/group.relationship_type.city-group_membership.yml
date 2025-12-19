@@ -1,0 +1,15 @@
+uuid: 7a82ebc8-a9ed-4d27-b92e-21312df8fe94
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.city
+  module:
+    - user
+id: city-group_membership
+group_type: city
+content_plugin: group_membership
+plugin_config:
+  group_cardinality: 0
+  entity_cardinality: 1
+  use_creation_wizard: false

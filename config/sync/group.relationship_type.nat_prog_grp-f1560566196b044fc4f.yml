@@ -1,0 +1,17 @@
+uuid: e21ae351-a127-447e-8394-b3b5e9c6b9f0
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.nat_prog_grp
+    - node.type.image_card
+  module:
+    - gnode
+    - node
+id: nat_prog_grp-f1560566196b044fc4f
+group_type: nat_prog_grp
+content_plugin: 'group_node:image_card'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false

@@ -1,0 +1,25 @@
+uuid: 30ab862b-c723-47cc-a804-3544eb50f10b
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.hero_block_group
+  module:
+    - views
+  theme:
+    - usda_ars_uswds
+id: usda_ars_uswds_views_block__hero_block_group_groups_hero_block
+theme: usda_ars_uswds
+region: hero
+weight: 0
+provider: null
+plugin: 'views_block:hero_block_group-groups_hero_block'
+settings:
+  id: 'views_block:hero_block_group-groups_hero_block'
+  label: ''
+  label_display: '0'
+  provider: views
+  context_mapping: {  }
+  views_label: ''
+  items_per_page: none
+visibility: {  }

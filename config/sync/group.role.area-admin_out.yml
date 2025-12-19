@@ -1,0 +1,15 @@
+uuid: 7fdbbf7c-54b3-430d-8476-887ad3c28438
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.area
+    - user.role.administrator
+id: area-admin_out
+label: Administrator
+weight: 101
+admin: true
+scope: outsider
+global_role: administrator
+group_type: area
+permissions: {  }

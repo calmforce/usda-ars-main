@@ -1,0 +1,20 @@
+uuid: 51725804-edae-48d5-abe4-0c114e844894
+langcode: en
+status: true
+dependencies:
+  module:
+    - subgroup
+third_party_settings:
+  subgroup:
+    depth: 3
+    left: 4
+    right: 7
+    tree: ars_locations
+id: rsch_center
+label: 'Research Center/Unit'
+description: 'Research Center/Unit in a City, the Center may be composed of several Research Units'
+new_revision: false
+creator_membership: true
+creator_wizard: false
+creator_roles:
+  - rsch_center-admin

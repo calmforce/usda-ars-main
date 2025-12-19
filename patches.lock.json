@@ -1,0 +1,29 @@
+{
+    "_hash": "365b748a0ff26a4108868d83418328f379505a176a440196429cc4a97dc08e71",
+    "patches": {
+        "drupal/redirect": [
+            {
+                "package": "drupal/redirect",
+                "description": "Fixing error when deleting custom group menu",
+                "url": "https://www.drupal.org/files/issues/2022-10-07/redirect-catch-exception-3314032-2.patch",
+                "sha256": "477722651a4c5b5141f80ce40b975a185190280a428117c09c63c9275e49b8ca",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ],
+        "drupal/facets": [
+            {
+                "package": "drupal/facets",
+                "description": "Fixing session error while rendering facets with ajax search",
+                "url": "https://www.drupal.org/files/issues/2024-11-21/3466281-7.patch",
+                "sha256": "ec369a06ed76dcbe61626437e88e9892430d6a5213fbab49e8761d99cf7dde48",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ]
+    }
+}

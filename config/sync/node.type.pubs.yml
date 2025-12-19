@@ -1,0 +1,18 @@
+uuid: a52f2cc1-3a2c-45c2-a359-b84a6fd461b0
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus:
+      - main
+    parent: 'main:'
+name: 'Publications page'
+type: pubs
+description: 'Location Publications page'
+help: null
+new_revision: false
+preview_mode: 1
+display_submitted: false

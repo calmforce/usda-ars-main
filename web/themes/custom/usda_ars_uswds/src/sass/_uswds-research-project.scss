@@ -1,0 +1,170 @@
+/* research project page*/
+
+.views-field-prj-title {
+  span {
+    font-weight: bold;
+    font-size: 1.2em;
+  }
+
+  a {
+    color: #0071bc;
+    text-decoration: none;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: #0056b3;
+    }
+  }
+}
+
+.views-field-prj-soi-labels {
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  li {
+    display: inline-block;
+    margin: 5px;
+    padding: 10px 20px;
+    color: #161616;
+    border-radius: 5px;    
+    transition: background-color 0.3s ease;
+    background-color: transparent;      
+  }
+}
+
+
+.location-projects-collabs-link,
+.location-projects-search-link {
+  margin: 20px 0;
+  padding: 15px;
+  text-align: left;
+
+  hr {
+    border: 0;
+    height: 1px;
+    background: #ccc;
+  }
+
+  a {
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+      color: #0056b3;
+    }
+  }
+}
+
+
+.button {
+  padding: 10px 20px;
+  font-size: 0.875em;
+  font-weight: bold;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  color: #007bff;
+
+  &:hover {
+    color: #0056b3;
+  }
+}
+
+
+.bg-green {
+  background-color: green;
+}
+
+.text-white {
+  color: white;
+  padding: 5px;
+
+}
+
+.button--primary {
+  font-weight: bold;
+}
+
+.button--small {
+  padding: 5px;
+  line-height: 30px;
+}
+
+.block-usda-ars-location-projects-list-block {
+  h2 {
+    border-bottom: 6px solid #335c0d;
+    padding-bottom: 5px;
+
+  }
+}
+
+.location-projects-collabs-link {
+  border-top: 2px solid #335c0d;
+  border-bottom: 2px solid #335c0d;
+  padding-top: 15px;
+  padding-bottom: 15px;
+  width: 100%;
+}
+
+.block-views-blockaris-public-data-project-details-block {
+  .strong.views-label.views-label-prj-title {
+    font-size: 1.2rem;
+  }
+  .views-field-nothing {
+    .field-content {
+      font-size: 1.0rem;
+
+      h3 {
+        color: black;
+        font-weight: bold;
+
+        a {
+          color: #0071bc;
+        }
+      }
+    }
+  }
+}
+.block-views-blockaris-public-data-projects-search-block {
+  .item-list ul {
+    padding: 0px;
+  }
+}
+.views-field-prj-leader-name {
+  span.views-label-prj-leader-name {
+    margin-bottom: 0;
+    display: inline-block;
+  }
+
+  h6.field-content {
+    margin-top: 0;
+  }
+
+  .field-content {
+    height: 0px;
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+
+      li {
+        line-height: 2;
+      }
+    }
+  }
+}
+
+.views-field-prj-team-names {
+  .field-content {
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+
+      li {
+        line-height: 2;
+      }
+    }
+  }
+}

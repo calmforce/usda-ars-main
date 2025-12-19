@@ -1,0 +1,17 @@
+uuid: b634d2b7-2418-4d64-bf7d-18a74dafb43d
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.hq_office
+    - taxonomy.vocabulary.news_topics
+  module:
+    - group_term
+    - taxonomy
+id: hq_office-group_term-news_topics
+group_type: hq_office
+content_plugin: 'group_term:news_topics'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false

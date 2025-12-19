@@ -1,0 +1,18 @@
+uuid: b6ccd273-eb8a-4e41-878d-22ebec6c6931
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.resrch_unit
+    - media.type.video
+  module:
+    - groupmedia
+    - media
+id: resrch_unit-group_media-video
+group_type: resrch_unit
+content_plugin: 'group_media:video'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false
+  tracking_enabled: 1

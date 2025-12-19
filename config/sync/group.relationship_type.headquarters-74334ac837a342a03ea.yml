@@ -1,0 +1,17 @@
+uuid: b62e53c1-0264-4953-8dcd-b72ecf7a7607
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.large_video
+    - group.type.headquarters
+  module:
+    - block_content
+    - groupblock
+id: headquarters-74334ac837a342a03ea
+group_type: headquarters
+content_plugin: 'group_block:large_video'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false

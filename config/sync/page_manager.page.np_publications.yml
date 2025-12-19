@@ -1,0 +1,12 @@
+uuid: f4ca4a0c-ec87-4b36-8de7-b9215dac0f80
+langcode: en
+status: true
+dependencies: {  }
+id: np_publications
+label: 'NP Publications'
+description: 'Publications in a National Program'
+use_admin_theme: false
+path: '/research/publications/np-publications/{arg_0}'
+access_logic: and
+access_conditions: {  }
+parameters: {  }

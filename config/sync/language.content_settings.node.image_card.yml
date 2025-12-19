@@ -1,0 +1,11 @@
+uuid: c36f2c41-562c-4922-aea1-98eb0b277355
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.image_card
+id: node.image_card
+target_entity_type_id: node
+target_bundle: image_card
+default_langcode: site_default
+language_alterable: false

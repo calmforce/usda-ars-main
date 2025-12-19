@@ -1,0 +1,17 @@
+uuid: 8df3b248-f3ee-4c7f-b36c-9e07a0bd2e48
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.area
+    - node.type.news_article
+  module:
+    - gnode
+    - node
+id: area-group_node-news_article
+group_type: area
+content_plugin: 'group_node:news_article'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false

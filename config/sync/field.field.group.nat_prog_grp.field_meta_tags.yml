@@ -1,0 +1,21 @@
+uuid: 4220013f-3ef6-47fc-ab2f-8f1a2e4609f0
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_meta_tags
+    - group.type.nat_prog_grp
+  module:
+    - metatag
+id: group.nat_prog_grp.field_meta_tags
+field_name: field_meta_tags
+entity_type: group
+bundle: nat_prog_grp
+label: 'Meta tags'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: metatag

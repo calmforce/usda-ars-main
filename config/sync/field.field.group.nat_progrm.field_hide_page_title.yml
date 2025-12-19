@@ -1,0 +1,21 @@
+uuid: 7a29ee0a-2b9b-4fbc-afee-70ad8defa76b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_hide_page_title
+    - group.type.nat_progrm
+id: group.nat_progrm.field_hide_page_title
+field_name: field_hide_page_title
+entity_type: group
+bundle: nat_progrm
+label: 'Hide Page Title'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'Yes'
+  off_label: 'No'
+field_type: boolean

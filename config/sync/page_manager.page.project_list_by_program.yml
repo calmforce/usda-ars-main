@@ -1,0 +1,12 @@
+uuid: df8eda87-ed6f-40c5-a8d8-39506b867550
+langcode: en
+status: true
+dependencies: {  }
+id: project_list_by_program
+label: 'Project List By Program'
+description: 'Projects for NP with City, STate Facet '
+use_admin_theme: false
+path: '/research/project-list-by-program/{arg_0}'
+access_logic: and
+access_conditions: {  }
+parameters: {  }

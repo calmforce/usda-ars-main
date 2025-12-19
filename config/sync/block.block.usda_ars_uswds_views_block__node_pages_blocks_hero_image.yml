@@ -1,0 +1,25 @@
+uuid: b18ce9c8-f86a-49eb-ac20-62ecb1cc9328
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.node_pages_blocks
+  module:
+    - views
+  theme:
+    - usda_ars_uswds
+id: usda_ars_uswds_views_block__node_pages_blocks_hero_image
+theme: usda_ars_uswds
+region: hero
+weight: 0
+provider: null
+plugin: 'views_block:node_pages_blocks-hero_image'
+settings:
+  id: 'views_block:node_pages_blocks-hero_image'
+  label: ''
+  label_display: '0'
+  provider: views
+  context_mapping: {  }
+  views_label: ''
+  items_per_page: none
+visibility: {  }

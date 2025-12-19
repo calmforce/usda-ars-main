@@ -1,0 +1,670 @@
+uuid: e6f79b47-1d3c-4d99-af37-fe376b54afab
+langcode: en
+status: true
+dependencies:
+  module:
+    - search_api_solr
+    - usda_aris_public_data
+third_party_settings:
+  search_api_solr:
+    finalize: false
+    commit_before_finalize: false
+    commit_after_finalize: false
+    debug_finalize: false
+    highlighter:
+      maxAnalyzedChars: 51200
+      fragmenter: gap
+      usePhraseHighlighter: true
+      highlightMultiTerm: true
+      preserveMulti: false
+      regex:
+        slop: 0.5
+        pattern: blank
+        maxAnalyzedChars: 10000
+      highlight:
+        mergeContiguous: false
+        requireFieldMatch: false
+        snippets: 3
+        fragsize: 0
+    mlt:
+      mintf: 1
+      mindf: 1
+      maxdf: 0
+      maxdfpct: 0
+      minwl: 0
+      maxwl: 0
+      maxqt: 100
+      maxntp: 2000
+      boost: false
+      interestingTerms: none
+    term_modifiers:
+      slop: 3
+      fuzzy: 1
+      fuzzy_analyzer: true
+    advanced:
+      index_prefix: ''
+      collection: ''
+      timezone: ''
+    multilingual:
+      limit_to_content_language: false
+      include_language_independent: true
+      use_language_undefined_as_fallback_language: false
+      specific_languages:
+        en: '0'
+      use_universal_collation: false
+id: aris_solr_data
+name: 'ARIS Solr Data'
+description: ''
+read_only: false
+field_settings:
+  address_line1:
+    label: 'Group Address Line 1'
+    datasource_id: solr_document
+    property_path: tm_X3b_en_address_line1
+    type: text
+  administrative_area:
+    label: 'Group Administrative Area'
+    datasource_id: solr_document
+    property_path: ss_administrative_area
+    type: string
+  ar_accomplishments:
+    label: 'Annual Report Accomplishments'
+    datasource_id: solr_document
+    property_path: tm_X3b_en_ar_accomplishments
+    type: text
+  ar_nat_program:
+    label: 'Annual Report National Program'
+    datasource_id: solr_document
+    property_path: its_ar_nat_program
+    type: integer
+  ar_progress_report:
+    label: 'Annual Report Progress Report'
+    datasource_id: solr_document
+    property_path: tm_X3b_en_ar_progress_report
+    type: text
+    boost: 21.0
+  ar_project_id:
+    label: 'Annual Report Project ID'
+    datasource_id: solr_document
+    property_path: its_ar_project_id
+    type: integer
+  ar_report_id:
+    label: 'Annual Report ID'
+    datasource_id: solr_document
+    property_path: ss_ar_report_id
+    type: string
+  ar_report_year:
+    label: 'Annual Report Year'
+    datasource_id: solr_document
+    property_path: its_ar_report_year
+    type: integer
+  ar_review_pubs:
+    label: 'Annual Report Review Publications'
+    datasource_id: solr_document
+    property_path: itm_ar_review_pubs
+    type: integer
+  aris_project_source_plugin_id:
+    label: 'Project Data Source Plugin ID'
+    datasource_id: solr_document
+    property_path: ss_aris_project_source_plugin_id
+    type: string
+  aris_reports_source_plugin_id:
+    label: 'Annual Report Data Source Plugin ID'
+    datasource_id: solr_document
+    property_path: ss_aris_source_plugin_id
+    type: string
+  ars_doc_type:
+    label: 'ARS document/entity type'
+    datasource_id: solr_document
+    property_path: ss_ars_doc_type
+    type: string
+  body:
+    label: 'Content Body'
+    datasource_id: solr_document
+    property_path: tm_X3b_en_body
+    type: text
+  city:
+    label: 'Group City'
+    datasource_id: solr_document
+    property_path: tm_X3b_en_city
+    type: text
+  datasource:
+    label: 'Search API Datasource'
+    datasource_id: solr_document
+    property_path: ss_search_api_datasource
+    type: string
+  field_article_date:
+    label: 'Content Article Date'
+    datasource_id: solr_document
+    property_path: ds_field_article_date
+    type: date
+  field_bottom_html:
+    label: 'Content Bottom HTML'
+    datasource_id: solr_document
+    property_path: tm_X3b_en_field_bottom_html
+    type: text
+  field_email:
+    label: 'Group Email'
+    datasource_id: solr_document
+    property_path: ss_field_email
+    type: string
+  field_mission_statement:
+    label: 'Group Mission Statement'
+    datasource_id: solr_document
+    property_path: tm_X3b_en_field_mission_statement
+    type: text
+    boost: 13.0
+  field_modecode:
+    label: 'Group MODECODE'
+    datasource_id: solr_document
+    property_path: ss_field_modecode
+    type: string
+  field_person:
+    label: 'Content Person'
+    datasource_id: solr_document
+    property_path: itm_field_person
+    type: integer
+  field_research_leader:
+    label: 'Group Research Leader/Director'
+    datasource_id: solr_document
+    property_path: twm_X3b_en_field_research_leader
+    type: text
+  field_year:
+    label: 'Content Year'
+    datasource_id: solr_document
+    property_path: itm_field_year
+    type: integer
+  group_id:
+    label: 'Group ID'
+    datasource_id: solr_document
+    property_path: its_id
+    type: integer
+  id:
+    label: 'Search API ID'
+    datasource_id: solr_document
+    property_path: id
+    type: string
+  index_id:
+    label: 'Index id'
+    datasource_id: solr_document
+    property_path: index_id
+    type: string
+  label:
+    label: 'Group Title'
+    datasource_id: solr_document
+    property_path: tm_X3b_en_label
+    type: text
+    boost: 21.0
+  language:
+    label: 'Search API Language'
+    datasource_id: solr_document
+    property_path: ss_search_api_language
+    type: string
+  nid:
+    label: 'Content Node ID'
+    datasource_id: solr_document
+    property_path: its_nid
+    type: integer
+  node_type:
+    label: 'Content type'
+    datasource_id: solr_document
+    property_path: ss_node_type
+    type: string
+  people_address_bldg_abbr:
+    label: 'Person Building'
+    datasource_id: solr_document
+    property_path: ss_people_address_bldg_abbr
+    type: string
+  people_address_city:
+    label: 'Person City'
+    datasource_id: solr_document
+    property_path: ss_people_address_city
+    type: string
+  people_address_line1:
+    label: 'Person Address Line 1'
+    datasource_id: solr_document
+    property_path: ss_people_address_line1
+    type: string
+  people_address_line2:
+    label: 'Person Address Line 2'
+    datasource_id: solr_document
+    property_path: ss_people_address_line2
+    type: string
+  people_address_state:
+    label: 'Person State'
+    datasource_id: solr_document
+    property_path: ss_people_address_state
+    type: string
+  people_address_zip:
+    label: 'Person  Zip'
+    datasource_id: solr_document
+    property_path: ss_people_address_zip
+    type: string
+  people_aggregated_field:
+    label: 'Person Aggregated field'
+    datasource_id: solr_document
+    property_path: tm_X3b_en_people_aggregated_field
+    type: text
+    boost: 21.0
+  people_common_name:
+    label: 'Person Common Name'
+    datasource_id: solr_document
+    property_path: ss_people_common_name
+    type: string
+  people_date_last_mod:
+    label: 'Person Updated Date'
+    datasource_id: solr_document
+    property_path: ds_people_date_last_mod
+    type: date
+  people_email:
+    label: 'Person Email'
+    datasource_id: solr_document
+    property_path: ss_people_email
+    type: string
+  people_employee_id:
+    label: 'Person Employee ID'
+    datasource_id: solr_document
+    property_path: ss_people_employee_id
+    type: string
+  people_fax:
+    label: 'Person Fax'
+    datasource_id: solr_document
+    property_path: ss_people_fax
+    type: string
+  people_fax_area_code:
+    label: 'Person Fax Area Code'
+    datasource_id: solr_document
+    property_path: ss_people_fax_area_code
+    type: string
+  people_first_name:
+    label: 'Person First Name'
+    datasource_id: solr_document
+    property_path: ss_people_first_name
+    type: string
+  people_honor_name:
+    label: 'Person Honorific Name'
+    datasource_id: solr_document
+    property_path: ss_people_honor_name
+    type: string
+  people_last_name:
+    label: 'Person Last Name'
+    datasource_id: solr_document
+    property_path: ss_people_last_name
+    type: string
+  people_location_modecode:
+    label: 'Person Location MODECODE'
+    datasource_id: solr_document
+    property_path: tcedgestringm_X3b_en_people_location_modecode
+    type: 'solr_text_custom:edgestring'
+  people_middle_name:
+    label: 'Person Middle Name'
+    datasource_id: solr_document
+    property_path: ss_people_middle_name
+    type: string
+  people_modecode:
+    label: 'Person MODECODE'
+    datasource_id: solr_document
+    property_path: ss_people_modecode
+    type: string
+  people_name_suffix:
+    label: 'Person Name Suffix'
+    datasource_id: solr_document
+    property_path: ss_people_name_suffix
+    type: string
+  people_person_id:
+    label: 'Person ID'
+    datasource_id: solr_document
+    property_path: its_people_person_id
+    type: integer
+  people_phone:
+    label: 'Person Phone'
+    datasource_id: solr_document
+    property_path: ss_people_phone
+    type: string
+  people_phone_area_code:
+    label: 'Person Phone Area Code'
+    datasource_id: solr_document
+    property_path: ss_people_phone_area_code
+    type: string
+  people_phone_ext:
+    label: 'Person ext.'
+    datasource_id: solr_document
+    property_path: ss_people_phone_ext
+    type: string
+  people_room_num:
+    label: 'Person Room #'
+    datasource_id: solr_document
+    property_path: ss_people_room_num
+    type: string
+  people_title:
+    label: 'Person Title'
+    datasource_id: solr_document
+    property_path: tm_X3b_en_people_title
+    type: text
+    boost: 5.0
+  postal_code:
+    label: 'Group Postal Code'
+    datasource_id: solr_document
+    property_path: ss_postal_code
+    type: string
+  prj_approach:
+    label: 'Project Approach'
+    datasource_id: solr_document
+    property_path: tm_X3b_en_prj_approach
+    type: text
+  prj_city:
+    label: 'Project City'
+    datasource_id: solr_document
+    property_path: ss_prj_city
+    type: string
+  prj_city_state:
+    label: 'Project City, ST'
+    datasource_id: solr_document
+    property_path: ss_prj_city_state
+    type: string
+  prj_collaborator:
+    label: 'Project Collaborator'
+    datasource_id: solr_document
+    property_path: ss_prj_collaborator
+    type: string
+  prj_end_date:
+    label: 'Project End Date'
+    datasource_id: solr_document
+    property_path: ds_prj_end_date
+    type: date
+  prj_leader:
+    label: 'Project Principal Investigator'
+    datasource_id: solr_document
+    property_path: ss_prj_leader
+    type: string
+  prj_leader_name:
+    label: 'Project Principal Investigator Name'
+    datasource_id: solr_document
+    property_path: tm_X3b_en_prj_leader_name
+    type: text
+    boost: 8.0
+  prj_loc_modecode:
+    label: 'Project Location MODECODE'
+    datasource_id: solr_document
+    property_path: tcedgestringm_X3b_en_prj_loc_modecode
+    type: 'solr_text_custom:edgestring'
+  prj_loc_name:
+    label: 'Project Location Name'
+    datasource_id: solr_document
+    property_path: ss_prj_loc_name
+    type: string
+  prj_modecode:
+    label: 'Project MODECODE'
+    datasource_id: solr_document
+    property_path: ss_prj_modecode
+    type: string
+  prj_nat_programs:
+    label: 'Project National Programs'
+    datasource_id: solr_document
+    property_path: itm_prj_nat_programs
+    type: integer
+  prj_nat_programs_names:
+    label: 'Project National Programs Names'
+    datasource_id: solr_document
+    property_path: tm_X3b_en_prj_nat_programs_names
+    type: text
+  prj_number:
+    label: 'Project Number'
+    datasource_id: solr_document
+    property_path: ss_prj_number
+    type: string
+  prj_objective:
+    label: 'Project Objective'
+    datasource_id: solr_document
+    property_path: tm_X3b_en_prj_objective
+    type: text
+  prj_project_id:
+    label: 'Project ID'
+    datasource_id: solr_document
+    property_path: its_prj_project_id
+    type: integer
+  prj_soi_codes:
+    label: 'Project SOI Codes'
+    datasource_id: solr_document
+    property_path: itm_prj_soi_codes
+    type: integer
+  prj_soi_labels:
+    label: 'Project SOI Labels'
+    datasource_id: solr_document
+    property_path: sm_prj_soi_labels
+    type: string
+  prj_start_date:
+    label: 'Project Start Date'
+    datasource_id: solr_document
+    property_path: ds_prj_start_date
+    type: date
+  prj_state:
+    label: 'Project State Code'
+    datasource_id: solr_document
+    property_path: ss_prj_state
+    type: string
+  prj_state_name:
+    label: 'Project State Name'
+    datasource_id: solr_document
+    property_path: ss_prj_state_name
+    type: string
+  prj_status:
+    label: 'Project Status'
+    datasource_id: solr_document
+    property_path: ss_prj_status
+    type: string
+  prj_status_label:
+    label: 'Project Status Label'
+    datasource_id: solr_document
+    property_path: ss_prj_status_label
+    type: string
+  prj_team:
+    label: 'Project Team'
+    datasource_id: solr_document
+    property_path: itm_prj_team
+    type: integer
+  prj_team_links:
+    label: 'Project Team Links'
+    datasource_id: solr_document
+    property_path: sm_prj_team_links
+    type: string
+  prj_team_names:
+    label: 'Project Team Names'
+    datasource_id: solr_document
+    property_path: tm_X3b_en_prj_team_names
+    type: text
+    boost: 8.0
+  prj_title:
+    label: 'Project Title'
+    datasource_id: solr_document
+    property_path: tm_X3b_en_prj_title
+    type: text
+    boost: 21.0
+  prj_type:
+    label: 'Project Type'
+    datasource_id: solr_document
+    property_path: ss_prj_type
+    type: string
+  prj_type_label:
+    label: 'Project Type Label'
+    datasource_id: solr_document
+    property_path: ss_prj_type_label
+    type: string
+  pub_abstract:
+    label: 'Publication Abstract'
+    datasource_id: solr_document
+    property_path: tm_X3b_en_pub_abstract
+    type: text
+  pub_acceptance_date:
+    label: 'Publication Acceptance Date'
+    datasource_id: solr_document
+    property_path: ds_pub_acceptance_date
+    type: date
+  pub_approval_date:
+    label: 'Publication Approval Date'
+    datasource_id: solr_document
+    property_path: ds_pub_approval_date
+    type: date
+  pub_authors:
+    label: 'Publication Authors'
+    datasource_id: solr_document
+    property_path: sm_pub_authors
+    type: text
+  pub_authors_ids:
+    label: 'Publication Authors IDs'
+    datasource_id: solr_document
+    property_path: itm_pub_authors_ids
+    type: integer
+  pub_citation:
+    label: 'Publication Citation'
+    datasource_id: solr_document
+    property_path: tm_X3b_en_pub_citation
+    type: text
+    boost: 13.0
+  pub_composite_date:
+    label: 'Publication Composite Date'
+    datasource_id: solr_document
+    property_path: ds_pub_composite_date
+    type: date
+  pub_date_active:
+    label: 'Publication Date Active'
+    datasource_id: solr_document
+    property_path: ds_pub_date_active
+    type: date
+  pub_date_created:
+    label: 'Publication Created Date'
+    datasource_id: solr_document
+    property_path: ds_pub_date_created
+    type: date
+  pub_date_last_mod:
+    label: 'Publication Updated Date'
+    datasource_id: solr_document
+    property_path: ds_pub_date_last_mod
+    type: date
+  pub_doi:
+    label: 'Pub Digital Object Indicator'
+    datasource_id: solr_document
+    property_path: ss_pub_doi
+    type: string
+  pub_journal:
+    label: 'Publication Journal'
+    datasource_id: solr_document
+    property_path: ss_pub_journal
+    type: string
+  pub_journal_code:
+    label: 'Publication Journal Code'
+    datasource_id: solr_document
+    property_path: ss_pub_journal_code
+    type: string
+  pub_loc_modecode:
+    label: 'Publication Location MODECODE'
+    datasource_id: solr_document
+    property_path: tcedgestringm_X3b_en_pub_loc_modecode
+    type: 'solr_text_custom:edgestring'
+  pub_modecode:
+    label: 'Publication MODECODE'
+    datasource_id: solr_document
+    property_path: ss_pub_modecode
+    type: string
+  pub_nat_programs:
+    label: 'Publication National Programs'
+    datasource_id: solr_document
+    property_path: itm_pub_nat_programs
+    type: integer
+  pub_project_id:
+    label: 'Publication Project ID'
+    datasource_id: solr_document
+    property_path: its_pub_project_id
+    type: integer
+  pub_pub_id:
+    label: 'Publication ID'
+    datasource_id: solr_document
+    property_path: its_pub_pub_id
+    type: integer
+  pub_publication_date:
+    label: 'Publication Date'
+    datasource_id: solr_document
+    property_path: ds_pub_publication_date
+    type: date
+  pub_summary:
+    label: 'Publication Summary'
+    datasource_id: solr_document
+    property_path: tm_X3b_en_pub_summary
+    type: text
+    boost: 5.0
+  pub_title:
+    label: 'Publication Title'
+    datasource_id: solr_document
+    property_path: tm_X3b_en_pub_title
+    type: text
+    boost: 21.0
+  pub_type:
+    label: 'Publication Type'
+    datasource_id: solr_document
+    property_path: ss_pub_type
+    type: string
+  pub_url:
+    label: 'Publication Reprint URL'
+    datasource_id: solr_document
+    property_path: ss_pub_url
+    type: string
+  pub_year:
+    label: 'Publication Year'
+    datasource_id: solr_document
+    property_path: ss_pub_year
+    type: string
+  state:
+    label: 'Group State'
+    datasource_id: solr_document
+    property_path: tm_X3b_en_state
+    type: text
+  timestamp:
+    label: Timestamp
+    datasource_id: solr_document
+    property_path: timestamp
+    type: date
+  title:
+    label: 'Content Title'
+    datasource_id: solr_document
+    property_path: tm_X3b_en_title
+    type: text
+    boost: 21.0
+  type:
+    label: 'Group type'
+    datasource_id: solr_document
+    property_path: ss_type
+    type: string
+  uid:
+    label: 'Content User ID'
+    datasource_id: solr_document
+    property_path: its_uid
+    type: integer
+datasource_settings:
+  solr_document:
+    id_field: id
+    request_handler: ''
+    default_query: '*:*'
+    label_field: ''
+    language_field: ''
+    url_field: ''
+processor_settings:
+  add_url: {  }
+  aggregated_field: {  }
+  ars_doc_type: {  }
+  auto_aggregated_fulltext_field: {  }
+  composite_date_field: {  }
+  custom_value: {  }
+  entity_type: {  }
+  language_with_fallback: {  }
+  pub_year_string_field: {  }
+  rendered_item: {  }
+  solr_date_range: {  }
+tracker_settings:
+  default:
+    indexing_order: fifo
+options:
+  cron_limit: 50
+  delete_on_fail: true
+  index_directly: true
+  track_changes_in_references: true
+server: null

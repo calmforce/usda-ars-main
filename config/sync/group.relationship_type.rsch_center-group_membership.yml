@@ -1,0 +1,15 @@
+uuid: d80d3507-ce31-4c3a-9ef6-8b720c4dec0b
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.rsch_center
+  module:
+    - user
+id: rsch_center-group_membership
+group_type: rsch_center
+content_plugin: group_membership
+plugin_config:
+  group_cardinality: 0
+  entity_cardinality: 1
+  use_creation_wizard: false

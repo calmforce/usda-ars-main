@@ -1,0 +1,29 @@
+uuid: e76aa40c-b6c0-4566-b3d4-dbdd15bad263
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.stakeholder
+    - field.storage.block_content.field_image_cards
+    - node.type.multi_link_image_card
+id: block_content.stakeholder.field_image_cards
+field_name: field_image_cards
+entity_type: block_content
+bundle: stakeholder
+label: 'Image Cards (multi-link)'
+description: 'References to multi-link Image Cards'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      multi_link_image_card: multi_link_image_card
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

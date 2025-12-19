@@ -1,0 +1,72 @@
+.block-field-blocknodenewsbody {
+    h2 {
+        text-align: center;
+        border-bottom: 5px solid green;
+        padding-bottom: 10px;
+    }
+
+    .field--name-body {
+        .field__item {
+            p {
+                text-align: center;
+                margin-top: 20px;
+                /* Add margin to create space between h2 and p */
+            }
+        }
+    }
+}
+
+/* Parent class to enable flexbox for equal height columns */
+.views-view-responsive-grid__item-inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+
+    /* Title class to limit to two lines and handle overflow */
+    .views-field.views-field-title .field-content {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: normal;
+        max-height: 3em;
+        /* Two lines with a line-height of 1.5em */
+    }
+
+    /* Style for the body to flex and grow */
+    .views-field.views-field-body .field-content {
+        flex-grow: 1;
+    }
+
+    /* Style for the link button */
+    .views-field.views-field-nid .field-content {
+        display: inline-block;
+        background-color: blue;
+        color: white;
+        border-radius: 5px;
+        text-align: center;
+        text-decoration: none;
+        margin-top: 10px;
+        font-size: 16px;
+        width: 150px;
+        height: 40px;
+        line-height: 40px;
+        box-sizing: border-box;
+
+        a {
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+            width: 100%;
+            height: 100%;
+            line-height: 40px;
+            box-sizing: border-box;
+        }
+
+        &:hover {
+            background-color: darkblue;
+        }
+    }
+}

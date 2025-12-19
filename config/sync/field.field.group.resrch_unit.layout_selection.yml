@@ -1,0 +1,21 @@
+uuid: a155b58f-e3fa-43df-94e3-f87433098f0b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.layout_selection
+    - group.type.resrch_unit
+id: group.resrch_unit.layout_selection
+field_name: layout_selection
+entity_type: group
+bundle: resrch_unit
+label: Layout
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: layout_library
+  handler_settings: {  }
+field_type: entity_reference

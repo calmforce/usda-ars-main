@@ -1,0 +1,17 @@
+uuid: 3ca17289-ff35-4d77-8936-91360f3d7124
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.hq_office
+    - taxonomy.vocabulary.ars_news_years
+  module:
+    - group_term
+    - taxonomy
+id: hq_office-dc23c5477993c26598b9b5
+group_type: hq_office
+content_plugin: 'group_term:ars_news_years'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false

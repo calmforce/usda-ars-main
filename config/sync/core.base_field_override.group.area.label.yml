@@ -1,0 +1,18 @@
+uuid: 4c7c63ee-6a85-4da8-962e-01e5176d3bb7
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.area
+id: group.area.label
+field_name: label
+entity_type: group
+bundle: area
+label: Name
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

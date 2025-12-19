@@ -1,0 +1,17 @@
+uuid: 9de9a206-c030-4045-b6ac-00345c2b6f68
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.content_with_image
+    - group.type.headquarters
+  module:
+    - block_content
+    - groupblock
+id: headquarters-d5617120776e482c1fd
+group_type: headquarters
+content_plugin: 'group_block:content_with_image'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false

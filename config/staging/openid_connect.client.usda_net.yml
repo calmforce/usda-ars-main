@@ -1,0 +1,28 @@
+uuid: aaa5d23d-f0de-4d1e-83e7-be38006b34e1
+langcode: en
+status: true
+dependencies:
+  module:
+    - openid_connect_windows_aad
+id: usda_net
+label: USDA.net
+plugin: windows_aad
+settings:
+  client_id: 0fe31f6c-d485-48e1-b6c6-763f26be4682
+  client_secret: openid_connect_windows_aad_key
+  iss_allowed_domains: ''
+  authorization_endpoint_wa: 'https://login.microsoftonline.com/ed5b36e7-01ee-4ebc-867e-e03cfa0d4697/oauth2/authorize'
+  token_endpoint_wa: 'https://login.microsoftonline.com/ed5b36e7-01ee-4ebc-867e-e03cfa0d4697/oauth2/token'
+  end_session_endpoint: ''
+  userinfo_endpoint_wa: ''
+  map_ad_groups_to_roles: false
+  group_mapping:
+    method: 0
+    mappings: ''
+    strict: false
+  userinfo_graph_api_wa: 1
+  userinfo_graph_api_use_other_mails: false
+  userinfo_update_email: true
+  hide_email_address_warning: false
+  subject_key: sub
+  front_channel_logout_url: ''

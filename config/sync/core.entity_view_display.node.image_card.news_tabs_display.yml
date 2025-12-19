@@ -1,0 +1,70 @@
+uuid: 6f1a351a-9f79-458d-ae83-8c3c54b6fc7f
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.news_tabs_display
+    - field.field.node.image_card.body
+    - field.field.node.image_card.field_category
+    - field.field.node.image_card.field_featured_image
+    - field.field.node.image_card.field_link
+    - node.type.image_card
+  module:
+    - layout_builder
+    - link
+    - text
+    - user
+third_party_settings:
+  layout_builder:
+    enabled: false
+    allow_custom: false
+id: node.image_card.news_tabs_display
+targetEntityType: node
+bundle: image_card
+mode: news_tabs_display
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 600
+    third_party_settings: {  }
+    weight: 101
+    region: content
+  field_category:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 104
+    region: content
+  field_featured_image:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: true
+    third_party_settings: {  }
+    weight: 105
+    region: content
+  field_link:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 103
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  langcode: true
+  search_api_excerpt: true

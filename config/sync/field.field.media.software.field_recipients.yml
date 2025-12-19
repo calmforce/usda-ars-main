@@ -1,0 +1,19 @@
+uuid: ffce0178-3779-40be-a97d-48bfd0f40419
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_recipients
+    - media.type.software
+id: media.software.field_recipients
+field_name: field_recipients
+entity_type: media
+bundle: software
+label: Recipients
+description: 'A list of recipients who will receive email request for download.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: email

@@ -1,0 +1,63 @@
+uuid: 83f1dbcf-77f3-4f18-9988-09c08c0a210a
+langcode: en
+status: true
+dependencies:
+  config:
+    - search_api.index.aris_solr_data
+    - views.view.aris_solr_data
+  module:
+    - search_api
+id: sois_facet
+name: 'SOI Labels'
+weight: 0
+min_count: 1
+missing: false
+missing_label: others
+url_alias: sois
+facet_source_id: 'search_api:views_block__aris_solr_data__location_sois_block'
+field_identifier: prj_soi_labels
+query_operator: or
+hard_limit: 0
+exclude: false
+use_hierarchy: false
+keep_hierarchy_parents_active: false
+hierarchy:
+  type: taxonomy
+  config: {  }
+expand_hierarchy: false
+enable_parent_when_child_gets_disabled: true
+widget:
+  type: array
+  config:
+    show_numbers: false
+empty_behavior:
+  behavior: text
+  text_format: plain_text
+  text: 'SOIs Facet should be here'
+only_visible_when_facet_source_is_visible: false
+show_only_one_result: false
+show_title: false
+processor_configs:
+  count_widget_order:
+    processor_id: count_widget_order
+    weights:
+      sort: 30
+    settings:
+      sort: DESC
+  display_value_widget_order:
+    processor_id: display_value_widget_order
+    weights:
+      sort: 40
+    settings:
+      sort: ASC
+  hierarchy_processor:
+    processor_id: hierarchy_processor
+    weights:
+      build: 100
+    settings: {  }
+  url_processor_handler:
+    processor_id: url_processor_handler
+    weights:
+      pre_query: 50
+      build: 15
+    settings: {  }

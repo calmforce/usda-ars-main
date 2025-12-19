@@ -1,0 +1,24 @@
+uuid: 34437cd5-b684-4d39-9f82-b665e2d31eaf
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_hero_callout
+    - filter.format.restricted_html
+    - group.type.resrch_unit
+  module:
+    - text
+id: group.resrch_unit.field_hero_callout
+field_name: field_hero_callout
+entity_type: group
+bundle: resrch_unit
+label: 'Hero Callout'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - restricted_html
+field_type: text

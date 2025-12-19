@@ -1,0 +1,18 @@
+uuid: fe10023f-7f26-419e-a319-bcda15af4684
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.hq_office
+    - media.type.image
+  module:
+    - groupmedia
+    - media
+id: hq_office-group_media-image
+group_type: hq_office
+content_plugin: 'group_media:image'
+plugin_config:
+  group_cardinality: 0
+  entity_cardinality: 1
+  use_creation_wizard: false
+  tracking_enabled: 1

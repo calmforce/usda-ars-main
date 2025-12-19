@@ -1,0 +1,21 @@
+uuid: efbcdb45-003f-4f37-99e9-45726c5389fa
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.layout_builder__layout
+    - group.type.nat_prog_grp
+  module:
+    - layout_builder
+id: group.nat_prog_grp.layout_builder__layout
+field_name: layout_builder__layout
+entity_type: group
+bundle: nat_prog_grp
+label: Layout
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: layout_section

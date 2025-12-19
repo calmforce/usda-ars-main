@@ -1,0 +1,28 @@
+uuid: 29ca42b1-3c1d-4eb9-80a1-2b0e11ab73d1
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_content
+    - filter.format.basic_html
+    - filter.format.full_html
+    - filter.format.restricted_html
+    - group.type.hq_office
+  module:
+    - text
+id: group.hq_office.field_content
+field_name: field_content
+entity_type: group
+bundle: hq_office
+label: 'HTML Content'
+description: 'HQ Office/Division landing page content. Multiple HTML tags supported.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - basic_html
+    - restricted_html
+    - full_html
+field_type: text_long
