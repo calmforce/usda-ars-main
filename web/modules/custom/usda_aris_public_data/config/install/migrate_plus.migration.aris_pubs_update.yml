@@ -1,7 +1,7 @@
 id: aris_pubs_update
 label: 2 - USDA ARS Publications Update from REE/ARIS -> Search Index
 migration_group: usda_ars_update_from_ree_aris
-description: Importing Publications from ARIS Public Web DB directly to Solr
+description: Updating and Adding Publications from ARIS Public Web DB directly to Solr
 
 audit: true
 
