@@ -58,9 +58,10 @@ class ArisPeople extends UsdaArsSource {
         /* For consecutive imports, we shall check the time of last import
         to compare with DATE_LAST_MOD:
         use $query->isNotNull('p.DATE_LAST_MOD');
-        $migrate_last_imported_store = \Drupal::keyValue('migrate_last_imported');
-        $last_imported = $migrate_last_imported_store->get($migration->id(), FALSE);
         */
+        $migrate_last_imported_store = \Drupal::keyValue('migrate_last_imported');
+        $last_imported = $migrate_last_imported_store->get($this->migration->id(), FALSE);
+
 
         return $query;
     }
