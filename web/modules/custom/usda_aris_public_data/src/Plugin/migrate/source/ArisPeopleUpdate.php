@@ -18,6 +18,33 @@ use Drupal\migrate\Row;
 class ArisPeopleUpdate extends UsdaArsSource {
 
     /**
+     * Get the latest 'changed' timestamp from search_api_item for the configured
+     * index and datasource.
+     */
+    private function getLatestSearchApiChanged(): ?int {
+        $index_id = $this->configuration['constants']['index_id'] ?? 'aris_public_data';
+        $datasource = $this->configuration['constants']['datasource'] ?? 'aris:aris_people';
+
+        try {
+            $connection = \Drupal::database();
+            $query = $connection->select('search_api_item', 's');
+            $query->condition('s.index_id', $index_id);
+            $query->condition('s.datasource', $datasource);
+            $query->addExpression('MAX(changed)', 'max_changed');
+            $result = $query->execute()->fetchField();
+            if ($result !== FALSE && $result !== NULL) {
+                return (int) $result;
+            }
+        }
+        catch (\Exception $e) {
+            // Log and proceed without a cutoff if anything goes wrong.
+            \Drupal::logger('usda_aris_public_data')->error('Failed to fetch latest Search API changed timestamp: @msg', ['@msg' => $e->getMessage()]);
+        }
+
+        return NULL;
+    }
+
+    /**
      * {@inheritdoc}
      */
     public function query() {
@@ -55,12 +82,30 @@ class ArisPeopleUpdate extends UsdaArsSource {
         $or_condition->isNull('p.STATUS_CODE');
         $query->condition($or_condition);*/
 
-        // For consecutive imports, we shall check the time of last import
-        // to compare with DATE_LAST_MOD:
+        // For consecutive imports, only fetch records updated after the
+        // latest 'changed' in search_api_item for this datasource.
         $query->isNotNull('p.DATE_LAST_MOD');
-        $migrate_last_imported_store = \Drupal::keyValue('migrate_last_imported');
-        $last_imported = $migrate_last_imported_store->get($this->migration->id(), FALSE);
-        $query->condition('p.DATE_LAST_MOD', $last_imported, '>');
+        $query->orderBy('p.DATE_LAST_MOD', 'DESC');
+
+        // High-water mark from search_api_item.
+        $last_changed = $this->getLatestSearchApiChanged();
+        if (!empty($last_changed)) {
+            // Subtract 1 second to avoid missing boundary updates (ms vs s).
+            $cutoff = $last_changed - 1;
+            $formatted = date('Y-m-d H:i:s', $cutoff);
+            // Apply cutoff to MSSQL DATETIME column.
+            $query->condition('p.DATE_LAST_MOD', $formatted, '>');
+
+            // Log the cutoff used.
+            \Drupal::logger('usda_aris_public_data')->notice(
+              'People update high-water cutoff applied: search_api_item.max(changed)=@ts (@date), using DATE_LAST_MOD > @cutoff',
+              [
+                '@ts' => $last_changed,
+                '@date' => date('Y-m-d H:i:s', $last_changed),
+                '@cutoff' => $formatted,
+              ]
+            );
+        }
 
 
         return $query;
@@ -177,16 +222,20 @@ class ArisPeopleUpdate extends UsdaArsSource {
         // The row has not been imported yet.
         // We have to check because the function prepareRow() called for each row
         // in each migration batch POST request.
-        $migration_id = $this->migration->id();
+        $datasource = $this->configuration['constants']['datasource'] ?? 'aris:aris_people';
         $person_id = $row->getSourceProperty('people_person_id');
-        $people_item_id = 'aris:'. $migration_id . '/people_person_id/' . $person_id;
+        // Ensure item_id prefix aligns with datasource to update existing rows.
+        $people_item_id = $datasource . '/people_person_id/' . $person_id;
         $row->setSourceProperty('people_item_id', $people_item_id);
         // Updated timestamp:
-        $date_last_mod = strtotime($row->getSourceProperty('people_date_last_mod'));
+        $date_last_mod = $row->getSourceProperty('people_date_last_mod');
+        if (!empty($date_last_mod)) {
+          $date_last_mod = (int) strtotime($date_last_mod);
+        }
         if (empty($date_last_mod)) {
           $date_last_mod = time();
         }
-        $row->setSourceProperty('changed', $date_last_mod);
+        $row->setSourceProperty('changed', (int) $date_last_mod);
 
       }
         return parent::prepareRow($row);
