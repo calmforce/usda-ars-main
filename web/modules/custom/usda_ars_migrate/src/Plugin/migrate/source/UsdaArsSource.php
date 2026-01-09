@@ -84,6 +84,37 @@ abstract class UsdaArsSource extends SqlBase {
   }
 
   /**
+   * Get the latest 'changed' timestamp from search_api_item for the given key.
+   *
+   * @param string $index_id
+   *   The Search API index id (e.g., 'aris_public_data').
+   * @param string $datasource
+   *   The datasource id (e.g., 'aris:aris_people').
+   *
+   * @return int|null
+   *   The latest changed timestamp (unix seconds) or NULL if not found.
+   */
+  protected function getLatestSearchApiChanged(string $index_id, string $datasource): ?int {
+    try {
+      $connection = \Drupal::database();
+      $query = $connection->select('search_api_item', 's');
+      $query->condition('s.index_id', $index_id);
+      $query->condition('s.datasource', $datasource);
+      $query->addExpression('MAX(changed)', 'max_changed');
+      $result = $query->execute()->fetchField();
+      if ($result !== FALSE && $result !== NULL) {
+        return (int) $result;
+      }
+    }
+    catch (\Exception $e) {
+      // Log and proceed without a cutoff if anything goes wrong.
+      \Drupal::logger('usda_ars_migrate')->error('Failed to fetch latest Search API changed timestamp: @msg', ['@msg' => $e->getMessage()]);
+    }
+
+    return NULL;
+  }
+
+  /**
    * Adds SEO-specific properties plus 2 page params to the Row.
    *
    * @param array $properties

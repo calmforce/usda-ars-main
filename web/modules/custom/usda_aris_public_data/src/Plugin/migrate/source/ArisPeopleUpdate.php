@@ -18,33 +18,6 @@ use Drupal\migrate\Row;
 class ArisPeopleUpdate extends UsdaArsSource {
 
     /**
-     * Get the latest 'changed' timestamp from search_api_item for the configured
-     * index and datasource.
-     */
-    private function getLatestSearchApiChanged(): ?int {
-        $index_id = $this->configuration['constants']['index_id'] ?? 'aris_public_data';
-        $datasource = $this->configuration['constants']['datasource'] ?? 'aris:aris_people';
-
-        try {
-            $connection = \Drupal::database();
-            $query = $connection->select('search_api_item', 's');
-            $query->condition('s.index_id', $index_id);
-            $query->condition('s.datasource', $datasource);
-            $query->addExpression('MAX(changed)', 'max_changed');
-            $result = $query->execute()->fetchField();
-            if ($result !== FALSE && $result !== NULL) {
-                return (int) $result;
-            }
-        }
-        catch (\Exception $e) {
-            // Log and proceed without a cutoff if anything goes wrong.
-            \Drupal::logger('usda_aris_public_data')->error('Failed to fetch latest Search API changed timestamp: @msg', ['@msg' => $e->getMessage()]);
-        }
-
-        return NULL;
-    }
-
-    /**
      * {@inheritdoc}
      */
     public function query() {
@@ -88,7 +61,9 @@ class ArisPeopleUpdate extends UsdaArsSource {
         $query->orderBy('p.DATE_LAST_MOD', 'DESC');
 
         // High-water mark from search_api_item.
-        $last_changed = $this->getLatestSearchApiChanged();
+        $index_id = $this->configuration['constants']['index_id'] ?? 'aris_public_data';
+        $datasource = $this->configuration['constants']['datasource'] ?? 'aris:aris_people';
+        $last_changed = $this->getLatestSearchApiChanged($index_id, $datasource);
         if (!empty($last_changed)) {
             // Subtract 1 second to avoid missing boundary updates (ms vs s).
             $cutoff = $last_changed - 1;
