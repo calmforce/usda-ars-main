@@ -50,11 +50,6 @@ class ArisPeopleUpdate extends UsdaArsSource {
         $query->addField('p', 'DeskZip4', 'people_address_zip');
         $query->addField('p', 'DATE_LAST_MOD', 'people_date_last_mod');
 
-/*        $or_condition = new Condition('OR');
-        $or_condition->condition('p.STATUS_CODE', 'A');
-        $or_condition->isNull('p.STATUS_CODE');
-        $query->condition($or_condition);*/
-
         // For consecutive imports, only fetch records updated after the
         // latest 'changed' in search_api_item for this datasource.
         $query->isNotNull('p.DATE_LAST_MOD');
@@ -68,7 +63,7 @@ class ArisPeopleUpdate extends UsdaArsSource {
             // Subtract 1 second to avoid missing boundary updates (ms vs s).
             $cutoff = $last_changed - 1;
             $formatted = date('Y-m-d H:i:s', $cutoff);
-            // Apply cutoff to MSSQL DATETIME column.
+            // Apply cutoff to the MSSQL DATETIME column.
             $query->condition('p.DATE_LAST_MOD', $formatted, '>');
 
             // Log the cutoff used.
