@@ -65,3 +65,5 @@
 /drupal
 /.editorconfig
 /.gitattributes
+/nbproject/private/
+nbproject
