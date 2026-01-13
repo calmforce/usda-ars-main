@@ -27,6 +27,8 @@ class ArisProjectsUpdate extends UsdaArsSource {
       $query->leftJoin('AETS_Agreements', 'a', "a.ACCN_NO = prj.ACCN_NO");
       $query->leftJoin('REF_ETS_RECIPIENT', 'r', "r.RECIPIENT_CODE = a.RECIPIENT_CODE");
       $query->addField('prj', 'ACCN_NO', 'prj_project_id');
+      // Include DATE_LAST_MOD from main for high-water cutoff and changed value.
+      $query->addField('m', 'DATE_LAST_MOD', 'prj_date_last_mod');
       $query->addField('prj', 'START_DATE', 'prj_start_date');
       $query->addField('prj', 'TERM_DATE', 'prj_end_date');
       $query->addField('prj', 'PRJ_TITLE', 'prj_title');
@@ -44,14 +46,30 @@ class ArisProjectsUpdate extends UsdaArsSource {
       $query->addExpression("RIGHT('00'+CAST(prj.[modecode_1] AS VARCHAR(2)),2) + '-' + RIGHT('00'+CAST(prj.[modecode_2] AS VARCHAR(2)),2) + '-' + RIGHT('00'+CAST(prj.[modecode_3] AS VARCHAR(2)),2) + '-' + RIGHT('00'+CAST(prj.[modecode_4] AS VARCHAR(2)),2)", 'prj_modecode');
       $query->addExpression("RIGHT('00'+CAST(loc.[modecode_1] AS VARCHAR(2)),2) + RIGHT('00'+CAST(loc.[modecode_2] AS VARCHAR(2)),2) + RIGHT('00'+CAST(loc.[modecode_3] AS VARCHAR(2)),2) + RIGHT('00'+CAST(loc.[modecode_4] AS VARCHAR(2)),2)", 'prj_loc_modecode');
 
-      // For consecutive imports, we shall check the time of last import
-      // to compare with DATE_LAST_MOD:
+      // For consecutive imports, only fetch records updated after the
+      // latest 'changed' in search_api_item for this datasource.
       $query->isNotNull('m.DATE_LAST_MOD');
-      $migrate_last_imported_store = \Drupal::keyValue('migrate_last_imported');
-      $last_imported = $migrate_last_imported_store->get($this->migration->id(), FALSE);
-      $query->condition('main.DATE_LAST_MOD', $last_imported, '>');
+      $query->orderBy('m.DATE_LAST_MOD', 'ASC');
 
-      $query->orderBy('prj.ACCN_NO', 'DESC');
+      // High-water mark from search_api_item for this datasource.
+      $index_id = $this->configuration['constants']['index_id'] ?? 'aris_public_data';
+      $datasource = $this->configuration['constants']['datasource'] ?? 'aris:aris_projects';
+      $last_changed = $this->getLatestSearchApiChanged($index_id, $datasource);
+      if (!empty($last_changed)) {
+        $cutoff = $last_changed - 1;
+        $formatted = date('Y-m-d H:i:s', $cutoff);
+        $query->condition('m.DATE_LAST_MOD', $formatted, '>');
+
+        \Drupal::logger('usda_aris_public_data')->notice(
+          'Projects update high-water cutoff applied: search_api_item.max(changed)=@ts (@date), using DATE_LAST_MOD > @cutoff',
+          [
+            '@ts' => $last_changed,
+            '@date' => date('Y-m-d H:i:s', $last_changed),
+            '@cutoff' => $formatted,
+          ]
+        );
+      }
+
       return $query;
     }
 
@@ -461,13 +479,20 @@ class ArisProjectsUpdate extends UsdaArsSource {
         // The row has not been imported yet.
         // We have to check because the function prepareRow() called for each row
         // in each migration batch POST request.
-        $migration_id = $this->migration->id();
+        $datasource = $this->configuration['constants']['datasource'] ?? 'aris:aris_projects';
         $prj_id = $row->getSourceProperty('prj_project_id');
-        $project_item_id = 'aris:'. $migration_id . '/prj_project_id/' . $prj_id;
+        // Ensure item_id prefix aligns with datasource to update existing rows.
+        $project_item_id = $datasource . '/prj_project_id/' . $prj_id;
         $row->setSourceProperty('project_item_id', $project_item_id);
         // Updated timestamp:
-        $date_last_mod = time();
-        $row->setSourceProperty('changed', $date_last_mod);
+        $date_last_mod = $row->getSourceProperty('prj_date_last_mod');
+        if (!empty($date_last_mod)) {
+          $date_last_mod = (int) strtotime($date_last_mod);
+        }
+        if (empty($date_last_mod)) {
+          $date_last_mod = time();
+        }
+        $row->setSourceProperty('changed', (int) $date_last_mod);
       }
         return parent::prepareRow($row);
     }

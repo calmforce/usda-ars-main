@@ -47,12 +47,31 @@ class ArisPublicationsUpdate extends UsdaArsSource {
       $query->where('pub.JOURNAL_ACCPT_DATE IS NOT NULL AND pub.JOURNAL_ACCPT_DATE < GETDATE()');
       $query->orderBy('pub.SEQ_NO_115', 'DESC');
 
-      // For consecutive imports, we shall check the time of last import
-      // to compare with DATE_LAST_MOD:
+      // For consecutive imports, only fetch records updated after the
+      // latest 'changed' in search_api_item for this datasource.
       $query->isNotNull('main.DATE_LAST_MOD');
-      $migrate_last_imported_store = \Drupal::keyValue('migrate_last_imported');
-      $last_imported = $migrate_last_imported_store->get($this->migration->id(), FALSE);
-      $query->condition('main.DATE_LAST_MOD', $last_imported, '>');
+      $query->orderBy('main.DATE_LAST_MOD', 'ASC');
+
+      // High-water mark from search_api_item for this datasource.
+      $index_id = $this->configuration['constants']['index_id'] ?? 'aris_public_data';
+      $datasource = $this->configuration['constants']['datasource'] ?? 'aris:aris_pubs';
+      $last_changed = $this->getLatestSearchApiChanged($index_id, $datasource);
+      if (!empty($last_changed)) {
+        // Subtract 1 second to avoid missing boundary updates (ms vs s).
+        $cutoff = $last_changed - 1;
+        $formatted = date('Y-m-d H:i:s', $cutoff);
+        $query->condition('main.DATE_LAST_MOD', $formatted, '>');
+
+        \Drupal::logger('usda_aris_public_data')->notice(
+          'Publications update high-water cutoff applied: search_api_item.max(changed)=@ts (@date), using DATE_LAST_MOD > @cutoff',
+          [
+            '@ts' => $last_changed,
+            '@date' => date('Y-m-d H:i:s', $last_changed),
+            '@cutoff' => $formatted,
+          ]
+        );
+      }
+
       return $query;
     }
 
@@ -236,19 +255,20 @@ class ArisPublicationsUpdate extends UsdaArsSource {
         // The row has not been imported yet.
         // We have to check because the function prepareRow() called for each row
         // in each migration batch POST request.
-        $migration_id = $this->migration->id();
+        $datasource = $this->configuration['constants']['datasource'] ?? 'aris:aris_pubs';
         $pub_id = $row->getSourceProperty('pub_pub_id');
-        $publication_item_id = 'aris:'. $migration_id . '/pub_pub_id/' . $pub_id;
+        // Ensure item_id prefix aligns with datasource to update existing rows.
+        $publication_item_id = $datasource . '/pub_pub_id/' . $pub_id;
         $row->setSourceProperty('publication_item_id', $publication_item_id);
         // Updated timestamp:
         $date_last_mod = $row->getSourceProperty('pub_date_last_mod');
         if (!empty($date_last_mod)) {
-          $date_last_mod = strtotime($date_last_mod);
+          $date_last_mod = (int) strtotime($date_last_mod);
         }
-        else {
+        if (empty($date_last_mod)) {
           $date_last_mod = time();
         }
-        $row->setSourceProperty('changed', $date_last_mod);
+        $row->setSourceProperty('changed', (int) $date_last_mod);
       }
         return parent::prepareRow($row);
     }

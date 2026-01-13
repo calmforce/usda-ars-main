@@ -53,7 +53,7 @@ class ArisPeopleUpdate extends UsdaArsSource {
         // For consecutive imports, only fetch records updated after the
         // latest 'changed' in search_api_item for this datasource.
         $query->isNotNull('p.DATE_LAST_MOD');
-        $query->orderBy('p.DATE_LAST_MOD', 'DESC');
+        $query->orderBy('p.DATE_LAST_MOD', 'ASC');
 
         // High-water mark from search_api_item.
         $index_id = $this->configuration['constants']['index_id'] ?? 'aris_public_data';

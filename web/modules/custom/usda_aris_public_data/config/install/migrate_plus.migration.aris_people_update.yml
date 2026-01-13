@@ -36,7 +36,8 @@ destination:
   # DB table for storage.
   table_name: search_api_item
   # Maximum number of rows to insert in one query.
-  batch_size: 3
+  # For update migrations we must disable batching so MERGE (upsert) is used.
+  batch_size: 1
   # Fields used by migrate to identify table rows uniquely. At least one
   # field is required.
   id_fields:

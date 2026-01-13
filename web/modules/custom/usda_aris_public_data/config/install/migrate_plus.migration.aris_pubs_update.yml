@@ -36,16 +36,19 @@ destination:
   # DB table for storage.
   table_name: search_api_item
   # Maximum number of rows to insert in one query.
-  batch_size: 10
+  # For update migrations we must disable batching so MERGE (upsert) is used.
+  batch_size: 1
   # Fields used by migrate to identify table rows uniquely. At least one
   # field is required.
   id_fields:
+    index_id:
+      type: string
     item_id:
       type: string
   # Mapping of column names to values set in migrate process, as column:value.
   fields:
     index_id: index_id
     datasource: datasource
-    item_id: publication_item_id
+    item_id: item_id
     changed: changed
     status: status
