@@ -51,7 +51,7 @@
         "drupal/groupblock": "^3.0@alpha",
         "drupal/groupmedia": "^4.0",
         "drupal/inline_entity_form": "^3.0@RC",
-        "drupal/key": "^1.20",
+        "drupal/key": "^1.21",
         "drupal/layout_library": "^1.0@beta",
         "drupal/leaflet_more_maps": "^2.1",
         "drupal/leaflet_more_markers": "^1.1",
