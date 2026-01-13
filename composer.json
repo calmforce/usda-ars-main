@@ -32,7 +32,7 @@
         "drupal/config_split": "^2.0",
         "drupal/core-composer-scaffold": "^10.2",
         "drupal/core-project-message": "^10.2",
-        "drupal/core-recommended": "^10.2",
+        "drupal/core-recommended": "^10.6",
         "drupal/csv_serialization": "4.0.1",
         "drupal/ctools": "^4.1",
         "drupal/dropzonejs": "^2.8",
