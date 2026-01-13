@@ -191,6 +191,8 @@
                 "      composer remove drupal/core-project-message"
             ]
         }
+    },
+    "require-dev": {
+        "drupal/stage_file_proxy": "^3.1"
     }
-
 }
