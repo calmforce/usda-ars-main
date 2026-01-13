@@ -76,7 +76,7 @@
         "drupal/search_api_location": "^1.0@alpha",
         "drupal/search_api_solr": "^4.3.10",
         "drupal/search_api_spellcheck": "^4.0",
-        "drupal/simple_search_form": "^1.6",
+        "drupal/simple_search_form": "^1.9",
         "drupal/slick": "^3.0",
         "drupal/slick_extras": "^2.0",
         "drupal/slick_views": "^3.0",
