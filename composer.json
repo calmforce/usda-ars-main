@@ -95,7 +95,7 @@
         "drupal/views_data_export": "^1.4",
         "drupal/views_field_view": "^1.0@beta",
         "drupal/webform": "^6.2",
-        "drush/drush": "^12.4",
+        "drush/drush": "^12.5",
         "oomphinc/composer-installers-extender": "^2.0"
     },
     "conflict": {
