@@ -29,7 +29,7 @@ destination:
   plugin: table
   database_key: default
   table_name: search_api_item
-  batch_size: 3
+  batch_size: 1
   id_fields:
     index_id:
       type: string
