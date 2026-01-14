@@ -1,0 +1,21 @@
+uuid: 9d48a2d0-3c3b-42d8-ba53-4fef54c300f2
+langcode: en
+status: true
+dependencies:
+  module:
+    - masquerade
+  theme:
+    - usda_ars_uswds
+id: usda_ars_uswds_masquerade
+theme: usda_ars_uswds
+region: footer_menu
+weight: -16
+provider: null
+plugin: masquerade
+settings:
+  id: masquerade
+  label: Masquerade
+  label_display: visible
+  provider: masquerade
+  show_unmasquerade_link: true
+visibility: {  }

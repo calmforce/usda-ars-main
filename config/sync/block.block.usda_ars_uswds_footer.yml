@@ -13,7 +13,7 @@ _core:
 id: usda_ars_uswds_footer
 theme: usda_ars_uswds
 region: footer_menu
-weight: -16
+weight: -17
 provider: null
 plugin: 'system_menu_block:footer'
 settings:
