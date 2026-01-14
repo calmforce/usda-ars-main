@@ -875,6 +875,10 @@ $settings['migrate_node_migrate_type_classic'] = FALSE;
 # $settings['migrate_file_public_path'] = '';
 # $settings['migrate_file_private_path'] = '';
 
+$settings['file_temp_path'] = '/tmp';
+$settings["config_sync_directory"] = '../config';
+$settings['file_assets_path'] = 'sites/default/files';
+
 /**
  * Load local development override configuration, if available.
  *
