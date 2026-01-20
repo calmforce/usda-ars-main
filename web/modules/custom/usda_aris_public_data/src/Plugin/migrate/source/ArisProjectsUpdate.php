@@ -46,29 +46,11 @@ class ArisProjectsUpdate extends UsdaArsSource {
       $query->addExpression("RIGHT('00'+CAST(prj.[modecode_1] AS VARCHAR(2)),2) + '-' + RIGHT('00'+CAST(prj.[modecode_2] AS VARCHAR(2)),2) + '-' + RIGHT('00'+CAST(prj.[modecode_3] AS VARCHAR(2)),2) + '-' + RIGHT('00'+CAST(prj.[modecode_4] AS VARCHAR(2)),2)", 'prj_modecode');
       $query->addExpression("RIGHT('00'+CAST(loc.[modecode_1] AS VARCHAR(2)),2) + RIGHT('00'+CAST(loc.[modecode_2] AS VARCHAR(2)),2) + RIGHT('00'+CAST(loc.[modecode_3] AS VARCHAR(2)),2) + RIGHT('00'+CAST(loc.[modecode_4] AS VARCHAR(2)),2)", 'prj_loc_modecode');
 
-      // For consecutive imports, only fetch records updated after the
-      // latest 'changed' in search_api_item for this datasource.
+      // Enable core high-water behavior by ensuring not-null date and
+      // deterministic ordering (date then id).
       $query->isNotNull('m.DATE_LAST_MOD');
       $query->orderBy('m.DATE_LAST_MOD', 'ASC');
-
-      // High-water mark from search_api_item for this datasource.
-      $index_id = $this->configuration['constants']['index_id'] ?? 'aris_public_data';
-      $datasource = $this->configuration['constants']['datasource'] ?? 'aris:aris_projects';
-      $last_changed = $this->getLatestSearchApiChanged($index_id, $datasource);
-      if (!empty($last_changed)) {
-        $cutoff = $last_changed - 1;
-        $formatted = date('Y-m-d H:i:s', $cutoff);
-        $query->condition('m.DATE_LAST_MOD', $formatted, '>');
-
-        \Drupal::logger('usda_aris_public_data')->notice(
-          'Projects update high-water cutoff applied: search_api_item.max(changed)=@ts (@date), using DATE_LAST_MOD > @cutoff',
-          [
-            '@ts' => $last_changed,
-            '@date' => date('Y-m-d H:i:s', $last_changed),
-            '@cutoff' => $formatted,
-          ]
-        );
-      }
+      $query->orderBy('prj.ACCN_NO', 'ASC');
 
       return $query;
     }
@@ -493,6 +475,12 @@ class ArisProjectsUpdate extends UsdaArsSource {
           $date_last_mod = time();
         }
         $row->setSourceProperty('changed', (int) $date_last_mod);
+
+        // Synthetic high-water to avoid ties when many rows share exact
+        // DATE_LAST_MOD. Compose from timestamp and the unique id.
+        // Multiply to keep ordering numeric and strictly increasing.
+        $highwater = ((int) $date_last_mod) * 1000000 + (int) $prj_id;
+        $row->setSourceProperty('prj_highwater', $highwater);
       }
         return parent::prepareRow($row);
     }

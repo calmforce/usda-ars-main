@@ -50,33 +50,18 @@ class ArisPeopleUpdate extends UsdaArsSource {
         $query->addField('p', 'DeskZip4', 'people_address_zip');
         $query->addField('p', 'DATE_LAST_MOD', 'people_date_last_mod');
 
-        // For consecutive imports, only fetch records updated after the
-        // latest 'changed' in search_api_item for this datasource.
+        // Provide SQL-level synthetic high-water so core can ORDER BY it.
+        // people_highwater = epoch_seconds(people_date_last_mod) * 1,000,000 + PersonID
+        $query->addExpression(
+          "CAST(DATEDIFF(second, '1970-01-01', p.[DATE_LAST_MOD]) AS BIGINT) * 1000000 + CAST(p.[PersonID] AS BIGINT)",
+          'people_highwater'
+        );
+
+        // Enable core high-water behavior by ensuring not-null date and
+        // deterministic ordering (date then id).
         $query->isNotNull('p.DATE_LAST_MOD');
         $query->orderBy('p.DATE_LAST_MOD', 'ASC');
-
-        // High-water mark from search_api_item.
-        $index_id = $this->configuration['constants']['index_id'] ?? 'aris_public_data';
-        $datasource = $this->configuration['constants']['datasource'] ?? 'aris:aris_people';
-        $last_changed = $this->getLatestSearchApiChanged($index_id, $datasource);
-        if (!empty($last_changed)) {
-            // Subtract 1 second to avoid missing boundary updates (ms vs s).
-            $cutoff = $last_changed - 1;
-            $formatted = date('Y-m-d H:i:s', $cutoff);
-            // Apply cutoff to the MSSQL DATETIME column.
-            $query->condition('p.DATE_LAST_MOD', $formatted, '>');
-
-            // Log the cutoff used.
-            \Drupal::logger('usda_aris_public_data')->notice(
-              'People update high-water cutoff applied: search_api_item.max(changed)=@ts (@date), using DATE_LAST_MOD > @cutoff',
-              [
-                '@ts' => $last_changed,
-                '@date' => date('Y-m-d H:i:s', $last_changed),
-                '@cutoff' => $formatted,
-              ]
-            );
-        }
-
+        $query->orderBy('p.PersonID', 'ASC');
 
         return $query;
     }
@@ -206,6 +191,11 @@ class ArisPeopleUpdate extends UsdaArsSource {
           $date_last_mod = time();
         }
         $row->setSourceProperty('changed', (int) $date_last_mod);
+
+        // Synthetic high-water to avoid ties when many rows share exact
+        // DATE_LAST_MOD. Compose from timestamp and the unique id.
+        $highwater = ((int) $date_last_mod) * 1000000 + (int) $person_id;
+        $row->setSourceProperty('people_highwater', $highwater);
 
       }
         return parent::prepareRow($row);

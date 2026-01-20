@@ -15,8 +15,10 @@ dependencies:
 source:
   plugin: usda_aris_data_pubs_update
   key: aris_public_web
-  # Enable "track changes" feature.
-  # track_changes: true
+  # Use core high-water tracking based on a synthetic, strictly
+  # increasing numeric value composed from DATE_LAST_MOD and ID.
+  high_water_property:
+    name: pub_highwater
   constants:
     index_id: 'aris_public_data'
     datasource: 'aris:aris_pubs'

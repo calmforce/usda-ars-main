@@ -44,33 +44,20 @@ class ArisPublicationsUpdate extends UsdaArsSource {
       $query->addField('pub_type', 'DESCRIPTION', 'pub_type');
       $query->addExpression("RIGHT('00'+CAST(pub.[modecode_1] AS VARCHAR(2)),2) + '-' + RIGHT('00'+CAST(pub.[modecode_2] AS VARCHAR(2)),2) + '-' + RIGHT('00'+CAST(pub.[modecode_3] AS VARCHAR(2)),2) + '-' + RIGHT('00'+CAST(pub.[modecode_4] AS VARCHAR(2)),2)", 'pub_modecode');
       $query->addExpression("RIGHT('00'+CAST(pub.[modecode_1] AS VARCHAR(2)),2) + RIGHT('00'+CAST(pub.[modecode_2] AS VARCHAR(2)),2) + RIGHT('00'+CAST(pub.[modecode_3] AS VARCHAR(2)),2) + RIGHT('00'+CAST(pub.[modecode_4] AS VARCHAR(2)),2)", 'pub_loc_modecode');
+      // Provide SQL-level synthetic high-water so core can ORDER BY it.
+      // pub_highwater = epoch_seconds(pub_date_last_mod) * 1,000,000 + SEQ_NO_115
+      $query->addExpression(
+        "CAST(DATEDIFF(second, '1970-01-01', main.[DATE_LAST_MOD]) AS BIGINT) * 1000000 + CAST(pub.[SEQ_NO_115] AS BIGINT)",
+        'pub_highwater'
+      );
       $query->where('pub.JOURNAL_ACCPT_DATE IS NOT NULL AND pub.JOURNAL_ACCPT_DATE < GETDATE()');
       $query->orderBy('pub.SEQ_NO_115', 'DESC');
 
-      // For consecutive imports, only fetch records updated after the
-      // latest 'changed' in search_api_item for this datasource.
+      // Enable core high-water behavior by ensuring not-null date and
+      // deterministic ordering (date then id).
       $query->isNotNull('main.DATE_LAST_MOD');
       $query->orderBy('main.DATE_LAST_MOD', 'ASC');
-
-      // High-water mark from search_api_item for this datasource.
-      $index_id = $this->configuration['constants']['index_id'] ?? 'aris_public_data';
-      $datasource = $this->configuration['constants']['datasource'] ?? 'aris:aris_pubs';
-      $last_changed = $this->getLatestSearchApiChanged($index_id, $datasource);
-      if (!empty($last_changed)) {
-        // Subtract 1 second to avoid missing boundary updates (ms vs s).
-        $cutoff = $last_changed - 1;
-        $formatted = date('Y-m-d H:i:s', $cutoff);
-        $query->condition('main.DATE_LAST_MOD', $formatted, '>');
-
-        \Drupal::logger('usda_aris_public_data')->notice(
-          'Publications update high-water cutoff applied: search_api_item.max(changed)=@ts (@date), using DATE_LAST_MOD > @cutoff',
-          [
-            '@ts' => $last_changed,
-            '@date' => date('Y-m-d H:i:s', $last_changed),
-            '@cutoff' => $formatted,
-          ]
-        );
-      }
+      $query->orderBy('pub.SEQ_NO_115', 'ASC');
 
       return $query;
     }
@@ -269,6 +256,11 @@ class ArisPublicationsUpdate extends UsdaArsSource {
           $date_last_mod = time();
         }
         $row->setSourceProperty('changed', (int) $date_last_mod);
+
+        // Synthetic high-water to avoid ties when many rows share exact
+        // DATE_LAST_MOD. Compose from timestamp and the unique id.
+        $highwater = ((int) $date_last_mod) * 1000000 + (int) $pub_id;
+        $row->setSourceProperty('pub_highwater', $highwater);
       }
         return parent::prepareRow($row);
     }
