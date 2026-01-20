@@ -46,6 +46,13 @@ class ArisProjectsUpdate extends UsdaArsSource {
       $query->addExpression("RIGHT('00'+CAST(prj.[modecode_1] AS VARCHAR(2)),2) + '-' + RIGHT('00'+CAST(prj.[modecode_2] AS VARCHAR(2)),2) + '-' + RIGHT('00'+CAST(prj.[modecode_3] AS VARCHAR(2)),2) + '-' + RIGHT('00'+CAST(prj.[modecode_4] AS VARCHAR(2)),2)", 'prj_modecode');
       $query->addExpression("RIGHT('00'+CAST(loc.[modecode_1] AS VARCHAR(2)),2) + RIGHT('00'+CAST(loc.[modecode_2] AS VARCHAR(2)),2) + RIGHT('00'+CAST(loc.[modecode_3] AS VARCHAR(2)),2) + RIGHT('00'+CAST(loc.[modecode_4] AS VARCHAR(2)),2)", 'prj_loc_modecode');
 
+      // Provide SQL-level synthetic high-water so core can ORDER BY it.
+      // prj_highwater = epoch_seconds(prj_date_last_mod) * 1,000,000 + ACCN_NO
+      $query->addExpression(
+        "CAST(DATEDIFF(second, '1970-01-01', m.[DATE_LAST_MOD]) AS BIGINT) * 1000000 + CAST(prj.[ACCN_NO] AS BIGINT)",
+        'prj_highwater'
+      );
+
       // Enable core high-water behavior by ensuring not-null date and
       // deterministic ordering (date then id).
       $query->isNotNull('m.DATE_LAST_MOD');
