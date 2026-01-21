@@ -56,6 +56,21 @@ class ArisPublicationsUpdate extends UsdaArsSource {
       // Enable core high-water behavior by ensuring not-null date and
       // deterministic ordering (date then id).
       $query->isNotNull('main.DATE_LAST_MOD');
+
+      // Apply migrate last-imported cutoff (no padding) with fallback to initial
+      // migration's last-imported.
+      $initial_migration = $this->configuration['constants']['initial_migration'] ?? NULL;
+      $cutoff_ms = $this->resolveUpdateCutoff($initial_migration);
+      if (!empty($cutoff_ms)) {
+        $cutoff_sec = (int) floor(((int) $cutoff_ms) / 1000);
+        $formatted = date('Y-m-d H:i:s', $cutoff_sec);
+        $query->condition('main.DATE_LAST_MOD', $formatted, '>');
+        \Drupal::logger('usda_aris_public_data')->notice('Pubs update cutoff applied: DATE_LAST_MOD > @cutoff (source=@src)', [
+          '@cutoff' => $formatted,
+          '@src' => ($this->getMigrationLastImported($this->migration->id()) ? 'update' : 'initial'),
+        ]);
+      }
+
       $query->orderBy('main.DATE_LAST_MOD', 'ASC');
       $query->orderBy('pub.SEQ_NO_115', 'ASC');
 

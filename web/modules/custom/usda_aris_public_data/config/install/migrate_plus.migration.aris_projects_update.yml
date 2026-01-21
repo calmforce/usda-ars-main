@@ -22,6 +22,7 @@ source:
   constants:
     index_id: 'aris_public_data'
     datasource: 'aris:aris_projects'
+    initial_migration: 'aris_projects'
     status: 1
 
 process:

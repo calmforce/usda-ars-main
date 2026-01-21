@@ -188,7 +188,7 @@ class ArisPeople extends UsdaArsSource {
           $date_last_mod = (int) strtotime($date_last_mod);
         }
         if (empty($date_last_mod)) {
-          $date_last_mod = time();
+          $date_last_mod = 0;
         }
         $row->setSourceProperty('changed', (int) $date_last_mod);
 

@@ -22,6 +22,7 @@ source:
   constants:
     index_id: 'aris_public_data'
     datasource: 'aris:aris_pubs'
+    initial_migration: 'aris_pubs'
     status: 1
 
 process:

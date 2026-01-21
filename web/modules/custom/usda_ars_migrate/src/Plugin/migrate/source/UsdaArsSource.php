@@ -115,6 +115,54 @@ abstract class UsdaArsSource extends SqlBase {
   }
 
   /**
+   * Get the migrate_tools "last imported" timestamp for a migration.
+   *
+   * Note: migrate_tools stores this as milliseconds since epoch at the time
+   * the migration completed. Returns NULL if not set.
+   */
+  protected function getMigrationLastImported(string $migration_id): ?int {
+    try {
+      $store = \Drupal::keyValue('migrate_last_imported');
+      $value = $store->get($migration_id, NULL);
+      if ($value === NULL || $value === FALSE) {
+        return NULL;
+      }
+      return (int) $value; // Milliseconds since epoch.
+    }
+    catch (\Exception $e) {
+      \Drupal::logger('usda_ars_migrate')->error('Failed to read migrate_last_imported for @id: @msg', [
+        '@id' => $migration_id,
+        '@msg' => $e->getMessage(),
+      ]);
+      return NULL;
+    }
+  }
+
+  /**
+   * Resolve update cutoff based on migrate last-imported timestamps.
+   *
+   * Prefers the current (update) migration's last imported. If missing and
+   * an initial migration id is provided, falls back to that. Returns the
+   * cutoff in milliseconds since epoch or NULL if none found.
+   */
+  protected function resolveUpdateCutoff(?string $initial_migration_id = NULL): ?int {
+    $update_id = $this->migration ? $this->migration->id() : NULL;
+    if (!empty($update_id)) {
+      $ms = $this->getMigrationLastImported($update_id);
+      if ($ms) {
+        return $ms;
+      }
+    }
+    if (!empty($initial_migration_id)) {
+      $ms = $this->getMigrationLastImported($initial_migration_id);
+      if ($ms) {
+        return $ms;
+      }
+    }
+    return NULL;
+  }
+
+  /**
    * Adds SEO-specific properties plus 2 page params to the Row.
    *
    * @param array $properties
