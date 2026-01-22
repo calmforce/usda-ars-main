@@ -66,10 +66,11 @@ class ArisUpdateSettingsForm extends ConfigFormBase {
     if (empty($selected) || !isset($migrations[$selected])) {
       // Remember last selected migration per-user.
       try {
-        $tempstore = \Drupal::service('user.private_tempstore')->get('usda_aris_public_data');
+        $tempstore = \Drupal::service('tempstore.private')->get('usda_aris_public_data');
         $remembered = $tempstore->get('last_selected_migration');
       }
       catch (\Exception $e) {
+        \Drupal::logger('usda_aris_public_data')->error('Failed to read private tempstore (build): @msg', ['@msg' => $e->getMessage()]);
         $remembered = NULL;
       }
       $selected = $remembered && isset($migrations[$remembered]) ? $remembered : 'aris_people_update';
@@ -94,7 +95,7 @@ class ArisUpdateSettingsForm extends ConfigFormBase {
         }
       }
       catch (\Exception $e) {
-        // Ignore.
+        \Drupal::logger('usda_aris_public_data')->error('Failed to fetch MAX(changed): @msg', ['@msg' => $e->getMessage()]);
       }
     }
     $last_imported_ms = NULL;
@@ -105,7 +106,9 @@ class ArisUpdateSettingsForm extends ConfigFormBase {
         $last_imported_ms = (int) $li;
       }
     }
-    catch (\Exception $e) {}
+    catch (\Exception $e) {
+      \Drupal::logger('usda_aris_public_data')->error('Failed to read migrate_last_imported for @id: @msg', ['@id' => $selected, '@msg' => $e->getMessage()]);
+    }
 
     $form['migration_id'] = [
       '#type' => 'select',
@@ -117,37 +120,42 @@ class ArisUpdateSettingsForm extends ConfigFormBase {
       '#ajax' => [
         'callback' => '::ajaxUpdateCurrent',
         'event' => 'change',
-        'wrapper' => 'aris-update-current',
+        'wrapper' => 'aris-update-state',
+      ],
+    ];
+    // AJAX wrapper for state (checkbox + current values). Only this portion is updated on change.
+    $form['state_wrapper'] = [
+      '#type' => 'container',
+      '#attributes' => [
+        'id' => 'aris-update-state',
       ],
     ];
 
-    $form['use_last_imported'] = [
+    // Place per-migration checkbox inside the AJAX wrapper so it refreshes per selection.
+    $form['state_wrapper']['use_last_imported'] = [
       '#type' => 'checkbox',
       '#title' => $this->t('Use migrate last-imported in cutoff (min of max(changed) and last-imported)'),
       '#default_value' => $use_flag,
       '#description' => $this->t('When checked, the cutoff for the update query will be the minimum of max(changed) and the migrate last-imported time.'),
     ];
 
-    // AJAX wrapper for current values. Only this portion is updated on change.
-    $form['current_wrapper'] = [
-      '#type' => 'container',
-      '#attributes' => [
-        'id' => 'aris-update-current',
-      ],
+    // Ensure status messages are rendered inside the AJAX wrapper.
+    $form['state_wrapper']['messages'] = [
+      '#type' => 'status_messages',
     ];
 
-    $form['current_wrapper']['current'] = [
+    $form['state_wrapper']['current'] = [
       '#type' => 'details',
       '#title' => $this->t('Current values'),
       '#open' => TRUE,
     ];
-    $form['current_wrapper']['current']['current_index'] = [
+    $form['state_wrapper']['current']['current_index'] = [
       '#markup' => '<div><strong>' . $this->t('Index/Datasource') . ':</strong> ' . ($index_id ?: '-') . ' / ' . ($datasource ?: '-') . '</div>',
     ];
-    $form['current_wrapper']['current']['current_max_changed'] = [
+    $form['state_wrapper']['current']['current_max_changed'] = [
       '#markup' => '<div><strong>' . $this->t('MAX(changed)') . ':</strong> ' . ($max_changed !== NULL ? ($max_changed . ' (' . gmdate('Y-m-d H:i:s', $max_changed) . ' UTC)') : $this->t('n/a')) . '</div>',
     ];
-    $form['current_wrapper']['current']['current_last_imported'] = [
+    $form['state_wrapper']['current']['current_last_imported'] = [
       '#markup' => '<div><strong>' . $this->t('Last imported (migrate_tools)') . ':</strong> ' . ($last_imported_ms !== NULL ? ($last_imported_ms . ' ms (' . gmdate('Y-m-d H:i:s', (int) floor($last_imported_ms / 1000)) . ' UTC)') : $this->t('n/a')) . '</div>',
     ];
 
@@ -158,6 +166,8 @@ class ArisUpdateSettingsForm extends ConfigFormBase {
       '#default_value' => NULL,
       '#required' => FALSE,
       '#date_timezone' => 'UTC',
+      // Use 12-hour format with AM/PM to match the widget behavior.
+      '#date_time_format' => 'h:i:s A',
       // If the user selects only a date, default time to 00:00:00.
       '#element_validate' => ['::validateLastImportedDefaultTime'],
     ];
@@ -187,11 +197,35 @@ class ArisUpdateSettingsForm extends ConfigFormBase {
     $migration_id = $form_state->getValue('migration_id');
     if (!empty($migration_id)) {
       try {
-        \Drupal::service('user.private_tempstore')->get('usda_aris_public_data')->set('last_selected_migration', $migration_id);
+        \Drupal::service('tempstore.private')->get('usda_aris_public_data')->set('last_selected_migration', $migration_id);
       }
-      catch (\Exception $e) {}
+      catch (\Exception $e) {
+        \Drupal::logger('usda_aris_public_data')->error('Failed to write private tempstore (AJAX): @msg', ['@msg' => $e->getMessage()]);
+      }
     }
-    return $form['current_wrapper'];
+    // Clear any stale user input for the per-migration checkbox so defaults apply.
+    $input = $form_state->getUserInput();
+    if (isset($input['use_last_imported'])) {
+      unset($input['use_last_imported']);
+      $form_state->setUserInput($input);
+    }
+    $form_state->unsetValue('use_last_imported');
+
+    // Emit a status message indicating the saved checkbox value for the selected migration.
+    try {
+      $config = \Drupal::config('usda_aris_public_data.settings');
+      $map = $config->get('use_last_imported_cutoff') ?? [];
+      $flag = !empty($map[$migration_id]);
+      $state_label = $flag ? $this->t('ENABLED') : $this->t('DISABLED');
+      $this->messenger()->addStatus($this->t('For @id: "Use migrate last-imported in cutoff" is @state.', [
+        '@id' => $migration_id,
+        '@state' => $state_label,
+      ]));
+    }
+    catch (\Exception $e) {
+      \Drupal::logger('usda_aris_public_data')->error('Failed to read config for status message: @msg', ['@msg' => $e->getMessage()]);
+    }
+    return $form['state_wrapper'];
   }
 
   /**
@@ -205,8 +239,8 @@ class ArisUpdateSettingsForm extends ConfigFormBase {
       $date = $value['date'] ?? '';
       $time = $value['time'] ?? '';
       if (!empty($date) && (empty($time) || trim($time) === '')) {
-        // Set default time to midnight UTC.
-        $value['time'] = '00:00:00';
+        // Set default time to midnight in 12-hour format expected by widget.
+        $value['time'] = '12:00:00 AM';
         NestedArray::setValue($input, $parents, $value);
         $form_state->setUserInput($input);
       }
@@ -229,9 +263,11 @@ class ArisUpdateSettingsForm extends ConfigFormBase {
 
     // Remember selection for future loads and rebuild to reflect changes.
     try {
-      \Drupal::service('user.private_tempstore')->get('usda_aris_public_data')->set('last_selected_migration', $migration_id);
+      \Drupal::service('tempstore.private')->get('usda_aris_public_data')->set('last_selected_migration', $migration_id);
     }
-    catch (\Exception $e) {}
+    catch (\Exception $e) {
+      \Drupal::logger('usda_aris_public_data')->error('Failed to write private tempstore (submit): @msg', ['@msg' => $e->getMessage()]);
+    }
     $form_state->setRebuild(TRUE);
 
     $this->messenger()->addStatus($this->t('Setting saved for @id.', ['@id' => $migration_id]));
@@ -242,21 +278,44 @@ class ArisUpdateSettingsForm extends ConfigFormBase {
    */
   public function submitSetLastImported(array &$form, FormStateInterface $form_state) {
     $migration_id = $form_state->getValue('migration_id');
-    /** @var \Drupal\Core\Datetime\DrupalDateTime|null $dt */
-    $dt = $form_state->getValue('last_imported');
-    if (!$dt instanceof DrupalDateTime) {
-      $this->messenger()->addError($this->t('Please select a valid date/time.'));
-      return;
+    /** @var mixed $date_time */
+    $date_time = $form_state->getValue('last_imported');
+    // Handle cases where the datetime element returns an array with 'object'.
+    if (is_array($date_time) && isset($date_time['object']) && $date_time['object'] instanceof DrupalDateTime) {
+      $date_time = $date_time['object'];
     }
-    $timestamp = (int) $dt->getTimestamp();
+    if (!$date_time instanceof DrupalDateTime) {
+      // Attempt to construct from raw input with default midnight if time missing.
+      $input = $form_state->getUserInput();
+      $raw = $input['last_imported'] ?? NULL;
+      if (is_array($raw) && !empty($raw['date'])) {
+        $date = $raw['date'];
+        $time = isset($raw['time']) && trim((string) $raw['time']) !== '' ? $raw['time'] : '12:00:00 AM';
+        try {
+          $date_time = new DrupalDateTime($date . ' ' . $time, 'UTC');
+        }
+        catch (\Exception $e) {
+          \Drupal\Core\Logger\LoggerChannelFactoryInterface::class; // no-op to avoid unused import
+          \Drupal::logger('usda_aris_public_data')->error('Failed to construct DrupalDateTime from input: @msg', ['@msg' => $e->getMessage()]);
+          $date_time = NULL;
+        }
+      }
+      if (!$date_time instanceof DrupalDateTime) {
+        $this->messenger()->addError($this->t('Please select a valid date/time.'));
+        return;
+      }
+    }
+    $timestamp = (int) $date_time->getTimestamp();
     $ms = $timestamp * 1000;
     try {
       \Drupal::keyValue('migrate_last_imported')->set($migration_id, $ms);
       // Remember selection and rebuild form to show updated current values.
       try {
-        \Drupal::service('user.private_tempstore')->get('usda_aris_public_data')->set('last_selected_migration', $migration_id);
+        \Drupal::service('tempstore.private')->get('usda_aris_public_data')->set('last_selected_migration', $migration_id);
       }
-      catch (\Exception $e) {}
+      catch (\Exception $e) {
+        \Drupal::logger('usda_aris_public_data')->error('Failed to write private tempstore (set last imported): @msg', ['@msg' => $e->getMessage()]);
+      }
       $form_state->setRebuild(TRUE);
       $this->messenger()->addStatus($this->t('Last imported set for @id: @ts (@date UTC).', [
         '@id' => $migration_id,
@@ -265,6 +324,7 @@ class ArisUpdateSettingsForm extends ConfigFormBase {
       ]));
     }
     catch (\Exception $e) {
+      \Drupal::logger('usda_aris_public_data')->error('Failed to set migrate_last_imported for @id: @msg', ['@id' => $migration_id, '@msg' => $e->getMessage()]);
       $this->messenger()->addError($this->t('Failed to set last imported: @msg', ['@msg' => $e->getMessage()]));
     }
   }
