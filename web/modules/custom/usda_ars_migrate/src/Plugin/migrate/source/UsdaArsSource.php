@@ -163,6 +163,85 @@ abstract class UsdaArsSource extends SqlBase {
   }
 
   /**
+   * Resolve the effective cutoff in seconds for an index/datasource.
+   *
+   * Logic:
+   * - Always consider MAX(search_api_item.changed) for (index_id, datasource).
+   * - Optionally (per-settings), also consider the migration "last imported"
+   *   time and take the minimum of the two to avoid missing items.
+   * - If only one of the sources exists, use it; if neither exists, return NULL.
+   *
+   * @param string $index_id
+   *   Search API index id.
+   * @param string $datasource
+   *   Datasource id.
+   * @param string|null $initial_migration_id
+   *   Initial migration id to use as a fallback when the current (update)
+   *   migration has not yet recorded a last-imported value.
+   *
+   * @return int|null
+   *   Cutoff as unix timestamp (seconds) or NULL if none could be determined.
+   */
+  protected function resolveDatasourceCutoff(string $index_id, string $datasource, ?string $initial_migration_id = NULL): ?int {
+    // Primary source: MAX(changed) from search_api_item.
+    $max_changed = $this->getLatestSearchApiChanged($index_id, $datasource);
+
+    // Optional source: migrate_tools last imported (milliseconds) -> seconds.
+    $last_imported_ms = $this->resolveUpdateCutoff($initial_migration_id);
+    $last_imported_sec = NULL;
+    if (!empty($last_imported_ms)) {
+      $last_imported_sec = (int) floor(((int) $last_imported_ms) / 1000);
+    }
+
+    // Toggle: whether to include migrate_last_imported in the decision.
+    $migration_id = $this->migration ? $this->migration->id() : '';
+    $use_last_imported = FALSE;
+    try {
+      $config = \Drupal::config('usda_aris_public_data.settings');
+      $use_last_imported = (bool) $config->get('use_last_imported_cutoff.' . $migration_id);
+    }
+    catch (\Exception $e) {
+      // If config isn't available, default to FALSE (use only max(changed)).
+    }
+
+    $chosen = NULL;
+    if ($use_last_imported) {
+      if ($max_changed !== NULL && $last_imported_sec !== NULL) {
+        $chosen = min($max_changed, $last_imported_sec);
+      }
+      elseif ($max_changed !== NULL) {
+        $chosen = $max_changed;
+      }
+      elseif ($last_imported_sec !== NULL) {
+        $chosen = $last_imported_sec;
+      }
+    }
+    else {
+      // Default: use max(changed) when available; else last_imported; else none.
+      if ($max_changed !== NULL) {
+        $chosen = $max_changed;
+      }
+      elseif ($last_imported_sec !== NULL) {
+        $chosen = $last_imported_sec;
+      }
+    }
+
+    // Log the decision for visibility.
+    \Drupal::logger('usda_ars_migrate')->notice(
+      'Cutoff resolved for @migration: max_changed=@mc, last_imported=@li, use_last_imported=@use -> chosen=@ch',
+      [
+        '@migration' => $migration_id,
+        '@mc' => ($max_changed !== NULL ? (string) $max_changed : 'NULL'),
+        '@li' => ($last_imported_sec !== NULL ? (string) $last_imported_sec : 'NULL'),
+        '@use' => $use_last_imported ? '1' : '0',
+        '@ch' => ($chosen !== NULL ? (string) $chosen : 'NULL'),
+      ]
+    );
+
+    return $chosen;
+  }
+
+  /**
    * Adds SEO-specific properties plus 2 page params to the Row.
    *
    * @param array $properties
