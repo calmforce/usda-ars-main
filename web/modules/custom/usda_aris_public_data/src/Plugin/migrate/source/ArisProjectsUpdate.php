@@ -57,17 +57,17 @@ class ArisProjectsUpdate extends UsdaArsSource {
       // deterministic ordering (date then id).
       $query->isNotNull('m.DATE_LAST_MOD');
 
-      // Apply migrate last-imported cutoff (no padding) with fallback to initial
-      // migration's last-imported.
+      // Apply cutoff based on Search API max(changed), optionally combined
+      // with migrate last-imported per admin setting.
+      $index_id = $this->configuration['constants']['index_id'] ?? 'aris_public_data';
+      $datasource = $this->configuration['constants']['datasource'] ?? 'aris:aris_projects';
       $initial_migration = $this->configuration['constants']['initial_migration'] ?? NULL;
-      $cutoff_ms = $this->resolveUpdateCutoff($initial_migration);
-      if (!empty($cutoff_ms)) {
-        $cutoff_sec = (int) floor(((int) $cutoff_ms) / 1000);
+      $cutoff_sec = $this->resolveDatasourceCutoff($index_id, $datasource, $initial_migration);
+      if ($cutoff_sec !== NULL) {
         $formatted = date('Y-m-d H:i:s', $cutoff_sec);
         $query->condition('m.DATE_LAST_MOD', $formatted, '>');
-        \Drupal::logger('usda_aris_public_data')->notice('Projects update cutoff applied: DATE_LAST_MOD > @cutoff (source=@src)', [
+        \Drupal::logger('usda_aris_public_data')->notice('Projects update cutoff applied: DATE_LAST_MOD > @cutoff (effective seconds)', [
           '@cutoff' => $formatted,
-          '@src' => ($this->getMigrationLastImported($this->migration->id()) ? 'update' : 'initial'),
         ]);
       }
 
@@ -488,14 +488,8 @@ class ArisProjectsUpdate extends UsdaArsSource {
         // Ensure item_id prefix aligns with datasource to update existing rows.
         $project_item_id = $datasource . '/prj_project_id/' . $prj_id;
         $row->setSourceProperty('project_item_id', $project_item_id);
-        // Updated timestamp:
-        $date_last_mod = $row->getSourceProperty('prj_date_last_mod');
-        if (!empty($date_last_mod)) {
-          $date_last_mod = (int) strtotime($date_last_mod);
-        }
-        if (empty($date_last_mod)) {
-          $date_last_mod = time();
-        }
+        // Updated timestamp (DATE_LAST_MOD is guaranteed NOT NULL by query()).
+        $date_last_mod = (int) strtotime($row->getSourceProperty('prj_date_last_mod'));
         $row->setSourceProperty('changed', (int) $date_last_mod);
 
         // Synthetic high-water to avoid ties when many rows share exact

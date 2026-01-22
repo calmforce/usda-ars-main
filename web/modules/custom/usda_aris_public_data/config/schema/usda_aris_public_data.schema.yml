@@ -1,0 +1,11 @@
+usda_aris_public_data.settings:
+  type: config_object
+  label: 'USDA ARIS Public Data settings'
+  mapping:
+    use_last_imported_cutoff:
+      type: mapping
+      label: 'Use migrate last-imported in cutoff (per migration)'
+      mapping:
+        '*':
+          type: boolean
+          label: 'Enabled'
