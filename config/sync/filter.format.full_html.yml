@@ -115,6 +115,7 @@ filters:
         title: '0'
       optionset: default
       layout: ''
+      admin_uri: '/admin/config/content/formats/manage/full_html?destination=/admin/config/content/formats'
       background: false
       box_caption: ''
       box_caption_custom: ''

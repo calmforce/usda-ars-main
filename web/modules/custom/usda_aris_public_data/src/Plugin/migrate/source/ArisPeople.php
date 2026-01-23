@@ -58,9 +58,10 @@ class ArisPeople extends UsdaArsSource {
         /* For consecutive imports, we shall check the time of last import
         to compare with DATE_LAST_MOD:
         use $query->isNotNull('p.DATE_LAST_MOD');
-        $migrate_last_imported_store = \Drupal::keyValue('migrate_last_imported');
-        $last_imported = $migrate_last_imported_store->get($migration->id(), FALSE);
         */
+        $migrate_last_imported_store = \Drupal::keyValue('migrate_last_imported');
+        $last_imported = $migrate_last_imported_store->get($this->migration->id(), FALSE);
+
 
         return $query;
     }
@@ -176,16 +177,20 @@ class ArisPeople extends UsdaArsSource {
         // The row has not been imported yet.
         // We have to check because the function prepareRow() called for each row
         // in each migration batch POST request.
-        $migration_id = $this->migration->id();
+        $datasource = $this->configuration['constants']['datasource'] ?? 'aris:aris_people';
         $person_id = $row->getSourceProperty('people_person_id');
-        $people_item_id = 'aris:'. $migration_id . '/people_person_id/' . $person_id;
+        // Ensure item_id prefix aligns with datasource to update existing rows.
+        $people_item_id = $datasource . '/people_person_id/' . $person_id;
         $row->setSourceProperty('people_item_id', $people_item_id);
         // Updated timestamp:
-        $date_last_mod = strtotime($row->getSourceProperty('people_date_last_mod'));
-        if (empty($date_last_mod)) {
-          $date_last_mod = time();
+        $date_last_mod = $row->getSourceProperty('people_date_last_mod');
+        if (!empty($date_last_mod)) {
+          $date_last_mod = (int) strtotime($date_last_mod);
         }
-        $row->setSourceProperty('changed', $date_last_mod);
+        if (empty($date_last_mod)) {
+          $date_last_mod = 0;
+        }
+        $row->setSourceProperty('changed', (int) $date_last_mod);
 
       }
         return parent::prepareRow($row);

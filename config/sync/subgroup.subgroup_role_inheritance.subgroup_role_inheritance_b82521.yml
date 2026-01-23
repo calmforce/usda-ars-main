@@ -1,0 +1,11 @@
+uuid: 7a9e9399-e3b9-408d-a217-ad44758fe237
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.role.area-group_content_editor
+    - group.role.rsch_center-grp_content_edit
+id: subgroup_role_inheritance_b82521
+source: area-group_content_editor
+target: rsch_center-grp_content_edit
+tree: ars_locations
