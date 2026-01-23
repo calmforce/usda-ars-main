@@ -101,14 +101,18 @@ class ArisUpdateSettingsForm extends ConfigFormBase {
     $last_imported_ms = NULL;
     try {
       $store = \Drupal::keyValue('migrate_last_imported');
-      $li = $store->get($selected);
-      if ($li) {
-        $last_imported_ms = (int) $li;
+      $last_imported_value = $store->get($selected);
+      if ($last_imported_value !== NULL && $last_imported_value !== FALSE) {
+        $last_imported_ms = (int) $last_imported_value;
       }
     }
     catch (\Exception $e) {
       \Drupal::logger('usda_aris_public_data')->error('Failed to read migrate_last_imported for @id: @msg', ['@id' => $selected, '@msg' => $e->getMessage()]);
     }
+
+    $has_last_imported = ($last_imported_ms !== NULL);
+    // Effective flag cannot be TRUE if there is no last_imported timestamp.
+    $effective_use_flag = $has_last_imported ? $use_flag : FALSE;
 
     $form['migration_id'] = [
       '#type' => 'select',
@@ -135,8 +139,9 @@ class ArisUpdateSettingsForm extends ConfigFormBase {
     $form['state_wrapper']['use_last_imported'] = [
       '#type' => 'checkbox',
       '#title' => $this->t('Use migrate last-imported in cutoff (min of max(changed) and last-imported)'),
-      '#default_value' => $use_flag,
+      '#default_value' => $effective_use_flag,
       '#description' => $this->t('When checked, the cutoff for the update query will be the minimum of max(changed) and the migrate last-imported time.'),
+      '#disabled' => !$has_last_imported,
     ];
 
     // Ensure status messages are rendered inside the AJAX wrapper.
@@ -255,6 +260,19 @@ class ArisUpdateSettingsForm extends ConfigFormBase {
 
     $migration_id = $form_state->getValue('migration_id');
     $flag = (bool) $form_state->getValue('use_last_imported');
+    // Do not allow enabling when there is no last_imported timestamp.
+    try {
+      $last_imported_value = \Drupal::keyValue('migrate_last_imported')->get($migration_id);
+      if ($last_imported_value === NULL || $last_imported_value === FALSE) {
+        if ($flag) {
+          $this->messenger()->addWarning($this->t('Cannot enable "Use migrate last-imported in cutoff" for @id because Last Imported is not set.', ['@id' => $migration_id]));
+        }
+        $flag = FALSE;
+      }
+    }
+    catch (\Exception $e) {
+      \Drupal::logger('usda_aris_public_data')->error('Failed to read migrate_last_imported during save for @id: @msg', ['@id' => $migration_id, '@msg' => $e->getMessage()]);
+    }
 
     $config = $this->configFactory()->getEditable('usda_aris_public_data.settings');
     $map = $config->get('use_last_imported_cutoff') ?? [];
