@@ -11,3 +11,7 @@ services:
     class: Drupal\usda_aris_public_data\EventSubscriber\SolrResultsSubscriber
     tags:
       - { name: event_subscriber }
+  usda_aris_public_data.migrate_cutoff_reset_subscriber:
+    class: Drupal\usda_aris_public_data\EventSubscriber\MigrateCutoffResetSubscriber
+    tags:
+      - { name: event_subscriber }

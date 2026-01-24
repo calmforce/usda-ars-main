@@ -56,6 +56,20 @@ class ArisUpdateSettingsForm extends ConfigFormBase {
   }
 
   /**
+   * Returns the initial migration id for a given update migration.
+   *
+   * If a non-update migration id is provided, returns NULL.
+   */
+  protected function getInitialMigrationIdForUpdate(string $migration_id): ?string {
+    $map = [
+      'aris_people_update' => 'aris_people',
+      'aris_pubs_update' => 'aris_pubs',
+      'aris_projects_update' => 'aris_projects',
+    ];
+    return $map[$migration_id] ?? NULL;
+  }
+
+  /**
    * {@inheritdoc}
    */
   public function buildForm(array $form, FormStateInterface $form_state) {
@@ -110,7 +124,22 @@ class ArisUpdateSettingsForm extends ConfigFormBase {
       \Drupal::logger('usda_aris_public_data')->error('Failed to read migrate_last_imported for @id: @msg', ['@id' => $selected, '@msg' => $e->getMessage()]);
     }
 
+    // Consider fallback to initial migration's Last Imported for update migrations.
     $has_last_imported = ($last_imported_ms !== NULL);
+    if (!$has_last_imported) {
+      $initial_for_update = $this->getInitialMigrationIdForUpdate($selected);
+      if ($initial_for_update) {
+        try {
+          $initial_last_imported_value = \Drupal::keyValue('migrate_last_imported')->get($initial_for_update);
+          if ($initial_last_imported_value !== NULL && $initial_last_imported_value !== FALSE) {
+            $has_last_imported = TRUE;
+          }
+        }
+        catch (\Exception $e) {
+          \Drupal::logger('usda_aris_public_data')->error('Failed to read migrate_last_imported for initial @id: @msg', ['@id' => $initial_for_update, '@msg' => $e->getMessage()]);
+        }
+      }
+    }
     // Effective flag cannot be TRUE if there is no last_imported timestamp.
     $effective_use_flag = $has_last_imported ? $use_flag : FALSE;
 
@@ -260,10 +289,20 @@ class ArisUpdateSettingsForm extends ConfigFormBase {
 
     $migration_id = $form_state->getValue('migration_id');
     $flag = (bool) $form_state->getValue('use_last_imported');
-    // Do not allow enabling when there is no last_imported timestamp.
+    // Do not allow enabling when there is no last_imported timestamp
+    // for either the selected migration or its initial (fallback).
     try {
       $last_imported_value = \Drupal::keyValue('migrate_last_imported')->get($migration_id);
-      if ($last_imported_value === NULL || $last_imported_value === FALSE) {
+      $has_last_imported_here = !($last_imported_value === NULL || $last_imported_value === FALSE);
+      $has_any_last_imported = $has_last_imported_here;
+      if (!$has_any_last_imported) {
+        $initial_for_update = $this->getInitialMigrationIdForUpdate($migration_id);
+        if ($initial_for_update) {
+          $initial_last_imported_value = \Drupal::keyValue('migrate_last_imported')->get($initial_for_update);
+          $has_any_last_imported = !($initial_last_imported_value === NULL || $initial_last_imported_value === FALSE);
+        }
+      }
+      if (!$has_any_last_imported) {
         if ($flag) {
           $this->messenger()->addWarning($this->t('Cannot enable "Use migrate last-imported in cutoff" for @id because Last Imported is not set.', ['@id' => $migration_id]));
         }

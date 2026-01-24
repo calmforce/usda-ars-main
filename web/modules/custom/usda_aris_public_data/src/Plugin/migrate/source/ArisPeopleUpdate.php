@@ -66,7 +66,7 @@ class ArisPeopleUpdate extends UsdaArsSource {
         $index_id = $this->configuration['constants']['index_id'] ?? 'aris_public_data';
         $datasource = $this->configuration['constants']['datasource'] ?? 'aris:aris_people';
         $initial_migration = $this->configuration['constants']['initial_migration'] ?? NULL;
-        $cutoff_sec = $this->resolveDatasourceCutoff($index_id, $datasource, $initial_migration);
+        $cutoff_sec = $this->getFixedCutoff($index_id, $datasource, $initial_migration);
         if ($cutoff_sec !== NULL) {
           $formatted = date('Y-m-d H:i:s', $cutoff_sec);
           $query->condition('p.DATE_LAST_MOD', $formatted, '>');

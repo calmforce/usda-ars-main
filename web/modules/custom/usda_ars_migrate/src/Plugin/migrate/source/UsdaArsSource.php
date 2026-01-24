@@ -242,6 +242,55 @@ abstract class UsdaArsSource extends SqlBase {
   }
 
   /**
+   * Get a fixed cutoff (seconds) for the current migration run.
+   *
+   * The first time this is called during a migration run, it computes the
+   * cutoff via resolveDatasourceCutoff() and stores it in state keyed by the
+   * migration id. Subsequent calls during the same run will reuse the stored
+   * value to ensure a constant cutoff across all batches/requests.
+   *
+   * The value is cleared by an event subscriber on POST_IMPORT/POST_ROLLBACK.
+   */
+  protected function getFixedCutoff(string $index_id, string $datasource, ?string $initial_migration_id = NULL): ?int {
+    $migration_id = $this->migration ? $this->migration->id() : '';
+    if ($migration_id === '') {
+      return $this->resolveDatasourceCutoff($index_id, $datasource, $initial_migration_id);
+    }
+    $state_key = "usda_aris_public_data.cutoff.$migration_id";
+    try {
+      $existing = \Drupal::state()->get($state_key);
+      if ($existing !== NULL) {
+        return (int) $existing;
+      }
+    }
+    catch (\Exception $e) {
+      \Drupal::logger('usda_ars_migrate')->error('Failed to read fixed cutoff state for @id: @msg', [
+        '@id' => $migration_id,
+        '@msg' => $e->getMessage(),
+      ]);
+    }
+
+    $computed = $this->resolveDatasourceCutoff($index_id, $datasource, $initial_migration_id);
+    if ($computed !== NULL) {
+      try {
+        \Drupal::state()->set($state_key, (int) $computed);
+        \Drupal::logger('usda_ars_migrate')->notice('Fixed cutoff set for @migration: @cutoff (@date UTC).', [
+          '@migration' => $migration_id,
+          '@cutoff' => (string) $computed,
+          '@date' => gmdate('Y-m-d H:i:s', (int) $computed),
+        ]);
+      }
+      catch (\Exception $e) {
+        \Drupal::logger('usda_ars_migrate')->error('Failed to persist fixed cutoff for @id: @msg', [
+          '@id' => $migration_id,
+          '@msg' => $e->getMessage(),
+        ]);
+      }
+    }
+    return $computed;
+  }
+
+  /**
    * Adds SEO-specific properties plus 2 page params to the Row.
    *
    * @param array $properties
