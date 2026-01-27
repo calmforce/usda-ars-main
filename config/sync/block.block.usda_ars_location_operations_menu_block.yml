@@ -10,7 +10,7 @@ dependencies:
 id: usda_ars_location_operations_menu_block
 theme: usda_ars_uswds
 region: footer_menu
-weight: -17
+weight: -18
 provider: null
 plugin: usda_ars_location_operations_menu_block
 settings:

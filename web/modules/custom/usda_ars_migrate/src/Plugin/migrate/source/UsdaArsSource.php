@@ -84,6 +84,164 @@ abstract class UsdaArsSource extends SqlBase {
   }
 
   /**
+   * Get the latest 'changed' timestamp from search_api_item for the given key.
+   *
+   * @param string $index_id
+   *   The Search API index id (e.g., 'aris_public_data').
+   * @param string $datasource
+   *   The datasource id (e.g., 'aris:aris_people').
+   *
+   * @return int|null
+   *   The latest changed timestamp (unix seconds) or NULL if not found.
+   */
+  protected function getLatestSearchApiChanged(string $index_id, string $datasource): ?int {
+    try {
+      $connection = \Drupal::database();
+      $query = $connection->select('search_api_item', 's');
+      $query->condition('s.index_id', $index_id);
+      $query->condition('s.datasource', $datasource);
+      $query->addExpression('MAX(changed)', 'max_changed');
+      $result = $query->execute()->fetchField();
+      if ($result !== FALSE && $result !== NULL) {
+        return (int) $result;
+      }
+    }
+    catch (\Exception $e) {
+      // Log and proceed without a cutoff if anything goes wrong.
+      \Drupal::logger('usda_ars_migrate')->error('Failed to fetch latest Search API changed timestamp: @msg', ['@msg' => $e->getMessage()]);
+    }
+
+    return NULL;
+  }
+
+  /**
+   * Get the migrate_tools "last imported" timestamp for a migration.
+   *
+   * Note: migrate_tools stores this as milliseconds since epoch at the time
+   * the migration completed. Returns NULL if not set.
+   */
+  protected function getMigrationLastImported(string $migration_id): ?int {
+    try {
+      $store = \Drupal::keyValue('migrate_last_imported');
+      $value = $store->get($migration_id, NULL);
+      if ($value === NULL || $value === FALSE) {
+        return NULL;
+      }
+      return (int) $value; // Milliseconds since epoch.
+    }
+    catch (\Exception $e) {
+      \Drupal::logger('usda_ars_migrate')->error('Failed to read migrate_last_imported for @id: @msg', [
+        '@id' => $migration_id,
+        '@msg' => $e->getMessage(),
+      ]);
+      return NULL;
+    }
+  }
+
+  /**
+   * Resolve update cutoff based on migrate last-imported timestamps.
+   *
+   * Prefers the current (update) migration's last imported. If missing and
+   * an initial migration id is provided, falls back to that. Returns the
+   * cutoff in milliseconds since epoch or NULL if none found.
+   */
+  protected function resolveUpdateCutoff(?string $initial_migration_id = NULL): ?int {
+    $update_id = $this->migration ? $this->migration->id() : NULL;
+    if (!empty($update_id)) {
+      $ms = $this->getMigrationLastImported($update_id);
+      if ($ms) {
+        return $ms;
+      }
+    }
+    if (!empty($initial_migration_id)) {
+      $ms = $this->getMigrationLastImported($initial_migration_id);
+      if ($ms) {
+        return $ms;
+      }
+    }
+    return NULL;
+  }
+
+  /**
+   * Resolve the effective cutoff in seconds for an index/datasource.
+   *
+   * Logic:
+   * - Always consider MAX(search_api_item.changed) for (index_id, datasource).
+   * - Optionally (per-settings), also consider the migration "last imported"
+   *   time and take the minimum of the two to avoid missing items.
+   * - If only one of the sources exists, use it; if neither exists, return NULL.
+   *
+   * @param string $index_id
+   *   Search API index id.
+   * @param string $datasource
+   *   Datasource id.
+   * @param string|null $initial_migration_id
+   *   Initial migration id to use as a fallback when the current (update)
+   *   migration has not yet recorded a last-imported value.
+   *
+   * @return int|null
+   *   Cutoff as unix timestamp (seconds) or NULL if none could be determined.
+   */
+  protected function resolveDatasourceCutoff(string $index_id, string $datasource, ?string $initial_migration_id = NULL): ?int {
+    // Primary source: MAX(changed) from search_api_item.
+    $max_changed = $this->getLatestSearchApiChanged($index_id, $datasource);
+
+    // Optional source: migrate_tools last imported (milliseconds) -> seconds.
+    $last_imported_ms = $this->resolveUpdateCutoff($initial_migration_id);
+    $last_imported_sec = NULL;
+    if (!empty($last_imported_ms)) {
+      $last_imported_sec = (int) floor(((int) $last_imported_ms) / 1000);
+    }
+
+    // Toggle: whether to include migrate_last_imported in the decision.
+    $migration_id = $this->migration ? $this->migration->id() : '';
+    $use_last_imported = FALSE;
+    try {
+      $config = \Drupal::config('usda_aris_public_data.settings');
+      $use_last_imported = (bool) $config->get('use_last_imported_cutoff.' . $migration_id);
+    }
+    catch (\Exception $e) {
+      // If config isn't available, default to FALSE (use only max(changed)).
+    }
+
+    $chosen = NULL;
+    if ($use_last_imported) {
+      if ($max_changed !== NULL && $last_imported_sec !== NULL) {
+        $chosen = min($max_changed, $last_imported_sec);
+      }
+      elseif ($max_changed !== NULL) {
+        $chosen = $max_changed;
+      }
+      elseif ($last_imported_sec !== NULL) {
+        $chosen = $last_imported_sec;
+      }
+    }
+    else {
+      // Default: use max(changed) when available; else last_imported; else none.
+      if ($max_changed !== NULL) {
+        $chosen = $max_changed;
+      }
+      elseif ($last_imported_sec !== NULL) {
+        $chosen = $last_imported_sec;
+      }
+    }
+
+    // Log the decision for visibility.
+    \Drupal::logger('usda_ars_migrate')->notice(
+      'Cutoff resolved for @migration: max_changed=@mc, last_imported=@li, use_last_imported=@use -> chosen=@ch',
+      [
+        '@migration' => $migration_id,
+        '@mc' => ($max_changed !== NULL ? (string) $max_changed : 'NULL'),
+        '@li' => ($last_imported_sec !== NULL ? (string) $last_imported_sec : 'NULL'),
+        '@use' => $use_last_imported ? '1' : '0',
+        '@ch' => ($chosen !== NULL ? (string) $chosen : 'NULL'),
+      ]
+    );
+
+    return $chosen;
+  }
+
+  /**
    * Adds SEO-specific properties plus 2 page params to the Row.
    *
    * @param array $properties

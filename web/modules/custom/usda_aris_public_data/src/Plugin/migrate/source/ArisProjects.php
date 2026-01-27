@@ -21,11 +21,14 @@ class ArisProjects extends UsdaArsSource {
      */
     public function query() {
       $query = $this->select('w_clean_projects_all', 'prj');
+      $query->leftJoin('A416_MAIN', 'm', "m.ACCN_NO = prj.ACCN_NO");
       $query->leftJoin('v_locations', 'loc', 'loc.modecode_1 = prj.modecode_1 AND loc.modecode_2 = prj.modecode_2 AND loc.modecode_3 = prj.modecode_3 AND loc.modecode_4 = prj.modecode_4');
       $query->leftJoin('V_PROJECT_TEAM', 't', "t.ACCN_NO = prj.ACCN_NO AND t.PRIME_INDICATOR = 'P'");
       $query->leftJoin('AETS_Agreements', 'a', "a.ACCN_NO = prj.ACCN_NO");
       $query->leftJoin('REF_ETS_RECIPIENT', 'r', "r.RECIPIENT_CODE = a.RECIPIENT_CODE");
       $query->addField('prj', 'ACCN_NO', 'prj_project_id');
+      // Include DATE_LAST_MOD for downstream 'changed' mapping.
+      $query->addField('m', 'DATE_LAST_MOD', 'prj_date_last_mod');
       $query->addField('prj', 'START_DATE', 'prj_start_date');
       $query->addField('prj', 'TERM_DATE', 'prj_end_date');
       $query->addField('prj', 'PRJ_TITLE', 'prj_title');
@@ -453,13 +456,19 @@ class ArisProjects extends UsdaArsSource {
         // The row has not been imported yet.
         // We have to check because the function prepareRow() called for each row
         // in each migration batch POST request.
-        $migration_id = $this->migration->id();
+        $datasource = $this->configuration['constants']['datasource'] ?? 'aris:aris_projects';
         $prj_id = $row->getSourceProperty('prj_project_id');
-        $project_item_id = 'aris:'. $migration_id . '/prj_project_id/' . $prj_id;
+        $project_item_id = $datasource . '/prj_project_id/' . $prj_id;
         $row->setSourceProperty('project_item_id', $project_item_id);
-        // Updated timestamp:
-        $date_last_mod = time();
-        $row->setSourceProperty('changed', $date_last_mod);
+        // Updated timestamp derived from prj_date_last_mod (if available).
+        $date_last_mod = $row->getSourceProperty('prj_date_last_mod');
+        if (!empty($date_last_mod)) {
+          $date_last_mod = (int) strtotime($date_last_mod);
+        }
+        else {
+          $date_last_mod = 0;
+        }
+        $row->setSourceProperty('changed', (int) $date_last_mod);
       }
         return parent::prepareRow($row);
     }

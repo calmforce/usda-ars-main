@@ -1,6 +1,9 @@
-usda_aris_public_data.connection_test:
-  path: '/admin/config/development/mssql-aris-public-db-connection-test'
+usda_aris_public_data.update_settings:
+  path: '/admin/config/search/usda-aris-updates'
   defaults:
-    _controller: '\Drupal\usda_aris_public_data\Controller\MssqlTestController::testConnection'
+    _form: '\Drupal\usda_aris_public_data\Form\ArisUpdateSettingsForm'
+    _title: 'ARIS Updates cutoff settings'
   requirements:
-    _permission: 'access content'
+    _permission: 'administer site configuration'
+  options:
+    _admin_route: TRUE
