@@ -8,7 +8,6 @@ use Drupal\migrate\Event\MigrateImportEvent;
 use Drupal\migrate\Event\MigrateRollbackEvent;
 // Note: PRE_IMPORT also uses MigrateImportEvent.
 use Drupal\migrate\Event\MigratePostRowSaveEvent;
-use Drupal\migrate\Event\MigrateMapDeleteEvent;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 /**
@@ -28,8 +27,6 @@ class MigrateCutoffResetSubscriber implements EventSubscriberInterface {
       MigrateEvents::POST_ROLLBACK => 'onPostRollback',
       // Clear after saving the last row (when detected).
       MigrateEvents::POST_ROW_SAVE => 'onPostRowSave',
-      // Clear when the migration is Reset (map delete via UI/Drush).
-      MigrateEvents::MAP_DELETE => 'onMapDelete',
     ];
   }
 
@@ -46,8 +43,8 @@ class MigrateCutoffResetSubscriber implements EventSubscriberInterface {
         return;
       }
       // Mark run as started and clear any stale per-run keys once.
-      \Drupal::state()->set($run_started_key, 1);
       $this->clearCutoff($migration_id);
+      \Drupal::state()->set($run_started_key, 1);
       \Drupal::logger('usda_aris_public_data')->notice('Marked run started for @id and cleared stale cutoff keys.', ['@id' => $migration_id]);
     }
     catch (\Exception $e) {
@@ -81,7 +78,10 @@ class MigrateCutoffResetSubscriber implements EventSubscriberInterface {
       $row_highwater = NULL;
       foreach (['people_highwater', 'pub_highwater', 'prj_highwater'] as $highwater_property) {
         $property_value = $row->getSourceProperty($highwater_property);
-        if ($property_value !== NULL) { $row_highwater = (int) $property_value; break; }
+        if ($property_value !== NULL) {
+          $row_highwater = (int) $property_value;
+          break;
+        }
       }
       if ($row_highwater !== NULL && $row_highwater === (int) $target_highwater) {
         // Clear both the fixed cutoff and the cached target max.
@@ -118,10 +118,4 @@ class MigrateCutoffResetSubscriber implements EventSubscriberInterface {
     }
   }
 
-  /**
-   * React to Reset (map delete) operation: clear fixed cutoff and per-run keys.
-   */
-  public function onMapDelete(MigrateMapDeleteEvent $event) : void {
-    $this->clearCutoff($event->getMigration()->id());
-  }
 }

@@ -377,7 +377,7 @@ class ArisUpdateSettingsForm extends ConfigFormBase {
     if (!$date_time instanceof DrupalDateTime) {
       // Attempt to construct from raw input with default midnight if time missing.
       $input = $form_state->getUserInput();
-      $raw = $input['state_wrapper']['last_imported'] ?? NULL;
+      $raw = $input['last_imported'] ?? NULL;
       if (is_array($raw) && !empty($raw['date'])) {
         $date = $raw['date'];
         $time = isset($raw['time']) && trim((string) $raw['time']) !== '' ? $raw['time'] : '12:00:00 AM';
