@@ -71,6 +71,31 @@ class ArisProjectsUpdate extends UsdaArsSource {
         ]);
       }
 
+      // Compute and store the target max highwater for this run once so
+      // the subscriber can detect the last row on POST_ROW_SAVE.
+      try {
+        $target_key = 'usda_aris_public_data.run_max_highwater.' . $this->migration->id();
+        if (\Drupal::state()->get($target_key) === NULL) {
+          $maxq = $this->select('w_clean_projects_all', 'prj2');
+          $maxq->leftJoin('A416_MAIN', 'm2', 'm2.ACCN_NO = prj2.ACCN_NO');
+          $maxq->isNotNull('m2.DATE_LAST_MOD');
+          if ($cutoff_sec !== NULL) {
+            $maxq->condition('m2.DATE_LAST_MOD', date('Y-m-d H:i:s', $cutoff_sec), '>');
+          }
+          $maxq->addExpression(
+            "MAX(CAST(DATEDIFF(second, '1970-01-01', m2.[DATE_LAST_MOD]) AS BIGINT) * 1000000 + CAST(prj2.[ACCN_NO] AS BIGINT))",
+            'max_hw'
+          );
+          $max_hw = $maxq->execute()->fetchField();
+          if ($max_hw !== FALSE && $max_hw !== NULL) {
+            \Drupal::state()->set($target_key, (int) $max_hw);
+          }
+        }
+      }
+      catch (\Exception $e) {
+        \Drupal::logger('usda_aris_public_data')->error('Failed to compute run max highwater for Projects: @msg', ['@msg' => $e->getMessage()]);
+      }
+
       $query->orderBy('m.DATE_LAST_MOD', 'ASC');
       $query->orderBy('prj.ACCN_NO', 'ASC');
 

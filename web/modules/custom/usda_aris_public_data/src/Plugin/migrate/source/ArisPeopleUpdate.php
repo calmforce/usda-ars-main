@@ -75,6 +75,30 @@ class ArisPeopleUpdate extends UsdaArsSource {
           ]);
         }
 
+        // Compute and store the target max highwater for this run once so
+        // subscriber can detect the last row on POST_ROW_SAVE.
+        try {
+          $target_key = 'usda_aris_public_data.run_max_highwater.' . $this->migration->id();
+          if (\Drupal::state()->get($target_key) === NULL) {
+            $maxq = $this->select('V_PEOPLE_INFO_2_DIRECTORY', 'p2');
+            $maxq->isNotNull('p2.DATE_LAST_MOD');
+            if ($cutoff_sec !== NULL) {
+              $maxq->condition('p2.DATE_LAST_MOD', date('Y-m-d H:i:s', $cutoff_sec), '>');
+            }
+            $maxq->addExpression(
+              "MAX(CAST(DATEDIFF(second, '1970-01-01', p2.[DATE_LAST_MOD]) AS BIGINT) * 1000000 + CAST(p2.[PersonID] AS BIGINT))",
+              'max_hw'
+            );
+            $max_hw = $maxq->execute()->fetchField();
+            if ($max_hw !== FALSE && $max_hw !== NULL) {
+              \Drupal::state()->set($target_key, (int) $max_hw);
+            }
+          }
+        }
+        catch (\Exception $e) {
+          \Drupal::logger('usda_aris_public_data')->error('Failed to compute run max highwater for People: @msg', ['@msg' => $e->getMessage()]);
+        }
+
         $query->orderBy('p.DATE_LAST_MOD', 'ASC');
         $query->orderBy('p.PersonID', 'ASC');
 

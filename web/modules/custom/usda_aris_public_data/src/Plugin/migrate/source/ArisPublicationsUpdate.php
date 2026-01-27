@@ -71,6 +71,31 @@ class ArisPublicationsUpdate extends UsdaArsSource {
         ]);
       }
 
+      // Compute and store the target max highwater for this run once so
+      // the subscriber can detect the last row on POST_ROW_SAVE.
+      try {
+        $target_key = 'usda_aris_public_data.run_max_highwater.' . $this->migration->id();
+        if (\Drupal::state()->get($target_key) === NULL) {
+          $maxq = $this->select('GEN_public_115s', 'pub2');
+          $maxq->leftJoin('A115_MAIN', 'main2', 'pub2.SEQ_NO_115 = main2.SEQ_NO_115');
+          $maxq->isNotNull('main2.DATE_LAST_MOD');
+          if ($cutoff_sec !== NULL) {
+            $maxq->condition('main2.DATE_LAST_MOD', date('Y-m-d H:i:s', $cutoff_sec), '>');
+          }
+          $maxq->addExpression(
+            "MAX(CAST(DATEDIFF(second, '1970-01-01', main2.[DATE_LAST_MOD]) AS BIGINT) * 1000000 + CAST(pub2.[SEQ_NO_115] AS BIGINT))",
+            'max_hw'
+          );
+          $max_hw = $maxq->execute()->fetchField();
+          if ($max_hw !== FALSE && $max_hw !== NULL) {
+            \Drupal::state()->set($target_key, (int) $max_hw);
+          }
+        }
+      }
+      catch (\Exception $e) {
+        \Drupal::logger('usda_aris_public_data')->error('Failed to compute run max highwater for Publications: @msg', ['@msg' => $e->getMessage()]);
+      }
+
       $query->orderBy('main.DATE_LAST_MOD', 'ASC');
       $query->orderBy('pub.SEQ_NO_115', 'ASC');
 

@@ -168,7 +168,7 @@ class ArisUpdateSettingsForm extends ConfigFormBase {
     $form['state_wrapper']['use_last_imported'] = [
       '#type' => 'checkbox',
       '#title' => $this->t('Use migrate last-imported in cutoff (min of max(changed) and last-imported)'),
-      '#default_value' => $effective_use_flag,
+      '#default_value' => $effective_use_flag ? 1 : 0,
       '#description' => $this->t('When checked, the cutoff for the update query will be the minimum of max(changed) and the migrate last-imported time.'),
       '#disabled' => !$has_last_imported,
     ];
@@ -193,11 +193,22 @@ class ArisUpdateSettingsForm extends ConfigFormBase {
       '#markup' => '<div><strong>' . $this->t('Last imported (migrate_tools)') . ':</strong> ' . ($last_imported_ms !== NULL ? ($last_imported_ms . ' ms (' . gmdate('Y-m-d H:i:s', (int) floor($last_imported_ms / 1000)) . ' UTC)') : $this->t('n/a')) . '</div>',
     ];
 
-    $form['last_imported'] = [
+    // Initialize the Last Imported picker with current value when available.
+    $default_dt = NULL;
+    if ($last_imported_ms !== NULL) {
+      try {
+        $default_dt = new DrupalDateTime(gmdate('Y-m-d H:i:s', (int) floor($last_imported_ms / 1000)), 'UTC');
+      }
+      catch (\Exception $e) {
+        \Drupal::logger('usda_aris_public_data')->error('Failed to build default datetime for Last Imported: @msg', ['@msg' => $e->getMessage()]);
+      }
+    }
+
+    $form['state_wrapper']['last_imported'] = [
       '#type' => 'datetime',
       '#title' => $this->t('Set Last Imported (UTC)'),
       '#description' => $this->t('Pick a date/time in UTC to store as migrate last-imported for the selected migration.'),
-      '#default_value' => NULL,
+      '#default_value' => $default_dt,
       '#required' => FALSE,
       '#date_timezone' => 'UTC',
       // Use 12-hour format with AM/PM to match the widget behavior.
@@ -239,25 +250,47 @@ class ArisUpdateSettingsForm extends ConfigFormBase {
     }
     // Clear any stale user input for the per-migration checkbox so defaults apply.
     $input = $form_state->getUserInput();
-    if (isset($input['use_last_imported'])) {
-      unset($input['use_last_imported']);
+    if (isset($input['state_wrapper']['use_last_imported'])) {
+      unset($input['state_wrapper']['use_last_imported']);
       $form_state->setUserInput($input);
     }
-    $form_state->unsetValue('use_last_imported');
+    $form_state->unsetValue(['state_wrapper', 'use_last_imported']);
 
-    // Emit a status message indicating the saved checkbox value for the selected migration.
+    // Emit a status message indicating the effective checkbox value for the selected migration.
     try {
       $config = \Drupal::config('usda_aris_public_data.settings');
       $map = $config->get('use_last_imported_cutoff') ?? [];
-      $flag = !empty($map[$migration_id]);
-      $state_label = $flag ? $this->t('ENABLED') : $this->t('DISABLED');
+      $saved_flag = !empty($map[$migration_id]);
+      // Determine effective availability (selected or initial has LI).
+      $has_any_last_imported = FALSE;
+      try {
+        $val = \Drupal::keyValue('migrate_last_imported')->get($migration_id);
+        $has_any_last_imported = !($val === NULL || $val === FALSE);
+      }
+      catch (\Exception $e) {
+        \Drupal::logger('usda_aris_public_data')->error('Failed to read migrate_last_imported for status msg: @msg', ['@msg' => $e->getMessage()]);
+      }
+      if (!$has_any_last_imported) {
+        $initial_for_update = $this->getInitialMigrationIdForUpdate($migration_id);
+        if ($initial_for_update) {
+          try {
+            $ival = \Drupal::keyValue('migrate_last_imported')->get($initial_for_update);
+            $has_any_last_imported = !($ival === NULL || $ival === FALSE);
+          }
+          catch (\Exception $e) {
+            \Drupal::logger('usda_aris_public_data')->error('Failed to read migrate_last_imported (initial) for status msg: @msg', ['@msg' => $e->getMessage()]);
+          }
+        }
+      }
+      $effective_flag = $has_any_last_imported ? $saved_flag : FALSE;
+      $state_label = $effective_flag ? $this->t('ENABLED') : $this->t('DISABLED');
       $this->messenger()->addStatus($this->t('For @id: "Use migrate last-imported in cutoff" is @state.', [
         '@id' => $migration_id,
         '@state' => $state_label,
       ]));
     }
     catch (\Exception $e) {
-      \Drupal::logger('usda_aris_public_data')->error('Failed to read config for status message: @msg', ['@msg' => $e->getMessage()]);
+      \Drupal::logger('usda_aris_public_data')->error('Failed to build status message: @msg', ['@msg' => $e->getMessage()]);
     }
     return $form['state_wrapper'];
   }
@@ -288,7 +321,7 @@ class ArisUpdateSettingsForm extends ConfigFormBase {
     parent::submitForm($form, $form_state);
 
     $migration_id = $form_state->getValue('migration_id');
-    $flag = (bool) $form_state->getValue('use_last_imported');
+    $flag = (bool) $form_state->getValue(['state_wrapper', 'use_last_imported']);
     // Do not allow enabling when there is no last_imported timestamp
     // for either the selected migration or its initial (fallback).
     try {
@@ -336,7 +369,7 @@ class ArisUpdateSettingsForm extends ConfigFormBase {
   public function submitSetLastImported(array &$form, FormStateInterface $form_state) {
     $migration_id = $form_state->getValue('migration_id');
     /** @var mixed $date_time */
-    $date_time = $form_state->getValue('last_imported');
+    $date_time = $form_state->getValue(['state_wrapper', 'last_imported']);
     // Handle cases where the datetime element returns an array with 'object'.
     if (is_array($date_time) && isset($date_time['object']) && $date_time['object'] instanceof DrupalDateTime) {
       $date_time = $date_time['object'];
@@ -344,7 +377,7 @@ class ArisUpdateSettingsForm extends ConfigFormBase {
     if (!$date_time instanceof DrupalDateTime) {
       // Attempt to construct from raw input with default midnight if time missing.
       $input = $form_state->getUserInput();
-      $raw = $input['last_imported'] ?? NULL;
+      $raw = $input['state_wrapper']['last_imported'] ?? NULL;
       if (is_array($raw) && !empty($raw['date'])) {
         $date = $raw['date'];
         $time = isset($raw['time']) && trim((string) $raw['time']) !== '' ? $raw['time'] : '12:00:00 AM';
