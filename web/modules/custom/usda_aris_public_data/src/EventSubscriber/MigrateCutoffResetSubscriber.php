@@ -8,6 +8,7 @@ use Drupal\migrate\Event\MigrateImportEvent;
 use Drupal\migrate\Event\MigrateRollbackEvent;
 // Note: PRE_IMPORT also uses MigrateImportEvent.
 use Drupal\migrate\Event\MigratePostRowSaveEvent;
+use Drupal\migrate\Event\MigrateMapDeleteEvent;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 /**
@@ -27,6 +28,8 @@ class MigrateCutoffResetSubscriber implements EventSubscriberInterface {
       MigrateEvents::POST_ROLLBACK => 'onPostRollback',
       // Clear after saving the last row (when detected).
       MigrateEvents::POST_ROW_SAVE => 'onPostRowSave',
+      // Clear when the migration is Reset (map delete via UI/Drush).
+      MigrateEvents::MAP_DELETE => 'onMapDelete',
     ];
   }
 
@@ -34,7 +37,22 @@ class MigrateCutoffResetSubscriber implements EventSubscriberInterface {
    * React to migration starting: clear fixed cutoff state.
    */
   public function onPreImport(MigrateImportEvent $event) : void {
-    $this->clearCutoff($event->getMigration()->id());
+    $migration_id = $event->getMigration()->id();
+    $run_started_key = "usda_aris_public_data.run_started.$migration_id";
+    try {
+      $already_started = \Drupal::state()->get($run_started_key);
+      if ($already_started) {
+        // This is another batch within the same run; do not clear.
+        return;
+      }
+      // Mark run as started and clear any stale per-run keys once.
+      \Drupal::state()->set($run_started_key, 1);
+      $this->clearCutoff($migration_id);
+      \Drupal::logger('usda_aris_public_data')->notice('Marked run started for @id and cleared stale cutoff keys.', ['@id' => $migration_id]);
+    }
+    catch (\Exception $e) {
+      \Drupal::logger('usda_aris_public_data')->error('Failed in PRE_IMPORT for @id: @msg', ['@id' => $migration_id, '@msg' => $e->getMessage()]);
+    }
   }
 
   /**
@@ -69,6 +87,8 @@ class MigrateCutoffResetSubscriber implements EventSubscriberInterface {
         // Clear both the fixed cutoff and the cached target max.
         \Drupal::state()->delete($fixed_key);
         \Drupal::state()->delete($target_max_key);
+        // Mark run finished so next PRE_IMPORT clears again.
+        \Drupal::state()->delete('usda_aris_public_data.run_started.' . $migration_id);
         \Drupal::logger('usda_aris_public_data')->notice('Detected last row for @id (highwater=@highwater); cleared fixed cutoff.', [
           '@id' => $migration_id,
           '@highwater' => (string) $row_highwater,
@@ -86,13 +106,22 @@ class MigrateCutoffResetSubscriber implements EventSubscriberInterface {
   protected function clearCutoff(string $migration_id) : void {
     $key = "usda_aris_public_data.cutoff.$migration_id";
     $max_hw_key = "usda_aris_public_data.run_max_highwater.$migration_id";
+    $run_started_key = "usda_aris_public_data.run_started.$migration_id";
     try {
       \Drupal::state()->delete($key);
       \Drupal::state()->delete($max_hw_key);
+      \Drupal::state()->delete($run_started_key);
       \Drupal::logger('usda_aris_public_data')->notice('Cleared fixed cutoff for @id', ['@id' => $migration_id]);
     }
     catch (\Exception $e) {
       \Drupal::logger('usda_aris_public_data')->error('Failed to clear fixed cutoff for @id: @msg', ['@id' => $migration_id, '@msg' => $e->getMessage()]);
     }
+  }
+
+  /**
+   * React to Reset (map delete) operation: clear fixed cutoff and per-run keys.
+   */
+  public function onMapDelete(MigrateMapDeleteEvent $event) : void {
+    $this->clearCutoff($event->getMigration()->id());
   }
 }
