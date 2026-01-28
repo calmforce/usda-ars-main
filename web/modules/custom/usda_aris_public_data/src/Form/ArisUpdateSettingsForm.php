@@ -248,13 +248,17 @@ class ArisUpdateSettingsForm extends ConfigFormBase {
         \Drupal::logger('usda_aris_public_data')->error('Failed to write private tempstore (AJAX): @msg', ['@msg' => $e->getMessage()]);
       }
     }
-    // Clear any stale user input for the per-migration checkbox so defaults apply.
+    // Clear any stale user input so defaults apply for the new selection.
     $input = $form_state->getUserInput();
     if (isset($input['state_wrapper']['use_last_imported'])) {
       unset($input['state_wrapper']['use_last_imported']);
-      $form_state->setUserInput($input);
     }
+    if (isset($input['state_wrapper']['last_imported'])) {
+      unset($input['state_wrapper']['last_imported']);
+    }
+    $form_state->setUserInput($input);
     $form_state->unsetValue(['state_wrapper', 'use_last_imported']);
+    $form_state->unsetValue(['state_wrapper', 'last_imported']);
 
     // Emit a status message indicating the effective checkbox value for the selected migration.
     try {

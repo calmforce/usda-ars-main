@@ -209,29 +209,23 @@ class ArisPeopleUpdate extends UsdaArsSource {
    * {@inheritdoc}
    * @throws \Exception
    */
-    public function prepareRow(Row $row) {
+  public function prepareRow(Row $row) {
+    // Always populate derived properties needed by destination and
+    // end-of-run detection, regardless of ID map/highwater status.
+    $datasource = $this->configuration['constants']['datasource'] ?? 'aris:aris_people';
+    $person_id = $row->getSourceProperty('people_person_id');
+    // Ensure item_id prefix aligns with datasource to update existing rows.
+    $people_item_id = $datasource . '/people_person_id/' . $person_id;
+    $row->setSourceProperty('people_item_id', $people_item_id);
+    // Updated timestamp (DATE_LAST_MOD is guaranteed NOT NULL by query()).
+    $date_last_mod = (int) strtotime($row->getSourceProperty('people_date_last_mod'));
+    $row->setSourceProperty('changed', (int) $date_last_mod);
+    // Synthetic high-water to avoid ties when many rows share exact
+    // DATE_LAST_MOD. Compose from timestamp and the unique id.
+    $highwater = ((int) $date_last_mod) * 1000000 + (int) $person_id;
+    $row->setSourceProperty('people_highwater', $highwater);
 
-      // The source properties can be added or modified in prepareRow().
-      if (!$row->getIdMap() || $row->needsUpdate() || $this->aboveHighwater($row) || $this->rowChanged($row)) {
-        // The row has not been imported yet.
-        // We have to check because the function prepareRow() called for each row
-        // in each migration batch POST request.
-        $datasource = $this->configuration['constants']['datasource'] ?? 'aris:aris_people';
-        $person_id = $row->getSourceProperty('people_person_id');
-        // Ensure item_id prefix aligns with datasource to update existing rows.
-        $people_item_id = $datasource . '/people_person_id/' . $person_id;
-        $row->setSourceProperty('people_item_id', $people_item_id);
-        // Updated timestamp (DATE_LAST_MOD is guaranteed NOT NULL by query()).
-        $date_last_mod = (int) strtotime($row->getSourceProperty('people_date_last_mod'));
-        $row->setSourceProperty('changed', (int) $date_last_mod);
-
-        // Synthetic high-water to avoid ties when many rows share exact
-        // DATE_LAST_MOD. Compose from timestamp and the unique id.
-        $highwater = ((int) $date_last_mod) * 1000000 + (int) $person_id;
-        $row->setSourceProperty('people_highwater', $highwater);
-
-      }
-        return parent::prepareRow($row);
-    }
+    return parent::prepareRow($row);
+  }
 
 }

@@ -275,28 +275,23 @@ class ArisPublicationsUpdate extends UsdaArsSource {
    * {@inheritdoc}
    * @throws \Exception
    */
-    public function prepareRow(Row $row) {
+  public function prepareRow(Row $row) {
+    // Always populate derived properties needed by destination and
+    // end-of-run detection, regardless of ID map/highwater status.
+    $datasource = $this->configuration['constants']['datasource'] ?? 'aris:aris_pubs';
+    $pub_id = $row->getSourceProperty('pub_pub_id');
+    // Ensure item_id prefix aligns with datasource to update existing rows.
+    $publication_item_id = $datasource . '/pub_pub_id/' . $pub_id;
+    $row->setSourceProperty('publication_item_id', $publication_item_id);
+    // Updated timestamp (DATE_LAST_MOD is guaranteed NOT NULL by query()).
+    $date_last_mod = (int) strtotime($row->getSourceProperty('pub_date_last_mod'));
+    $row->setSourceProperty('changed', (int) $date_last_mod);
 
-      // The source properties can be added or modified in prepareRow().
-      if (!$row->getIdMap() || $row->needsUpdate() || $this->aboveHighwater($row) || $this->rowChanged($row)) {
-        // The row has not been imported yet.
-        // We have to check because the function prepareRow() called for each row
-        // in each migration batch POST request.
-        $datasource = $this->configuration['constants']['datasource'] ?? 'aris:aris_pubs';
-        $pub_id = $row->getSourceProperty('pub_pub_id');
-        // Ensure item_id prefix aligns with datasource to update existing rows.
-        $publication_item_id = $datasource . '/pub_pub_id/' . $pub_id;
-        $row->setSourceProperty('publication_item_id', $publication_item_id);
-        // Updated timestamp (DATE_LAST_MOD is guaranteed NOT NULL by query()).
-        $date_last_mod = (int) strtotime($row->getSourceProperty('pub_date_last_mod'));
-        $row->setSourceProperty('changed', (int) $date_last_mod);
+    // Synthetic high-water to avoid ties when many rows share exact DATE_LAST_MOD.
+    $highwater = ((int) $date_last_mod) * 1000000 + (int) $pub_id;
+    $row->setSourceProperty('pub_highwater', $highwater);
 
-        // Synthetic high-water to avoid ties when many rows share exact
-        // DATE_LAST_MOD. Compose from timestamp and the unique id.
-        $highwater = ((int) $date_last_mod) * 1000000 + (int) $pub_id;
-        $row->setSourceProperty('pub_highwater', $highwater);
-      }
-        return parent::prepareRow($row);
-    }
+    return parent::prepareRow($row);
+  }
 
 }

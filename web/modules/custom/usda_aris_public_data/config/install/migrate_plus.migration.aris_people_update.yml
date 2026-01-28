@@ -15,6 +15,10 @@ dependencies:
 source:
   plugin: usda_aris_data_people_update
   key: aris_public_web
+  # Enable change detection so SourcePluginBase::rowChanged() returns TRUE
+  # when the source-derived properties (e.g., 'changed') differ from the
+  # previous run and force processing in next().
+  track_changes: true
   constants:
     index_id: 'aris_public_data'
     datasource: 'aris:aris_people'
