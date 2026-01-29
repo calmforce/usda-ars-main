@@ -5,7 +5,7 @@ namespace Drupal\usda_aris_public_data\Commands;
 use Drush\Commands\DrushCommands;
 
 /**
- * Drush commands to manage fixed cutoff state for ARIS update migrations.
+ * Drush commands to manage the fixed cutoff state for ARIS update migrations.
  */
 class ArisCutoffCommands extends DrushCommands {
 
