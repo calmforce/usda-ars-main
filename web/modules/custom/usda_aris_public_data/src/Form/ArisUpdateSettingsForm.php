@@ -173,9 +173,18 @@ class ArisUpdateSettingsForm extends ConfigFormBase {
       '#disabled' => !$has_any_last_imported,
     ];
 
-    // Ensure status messages are rendered inside the AJAX wrapper.
-    $form['state_wrapper']['messages'] = [
-      '#type' => 'status_messages',
+    // Inline summary (no messenger in AJAX): show saved vs effective clearly.
+    $saved_label_inline = $saved_flag ? $this->t('YES') : $this->t('NO');
+    $effective_label_inline = $effective_use_flag ? $this->t('YES') : $this->t('NO');
+    $form['state_wrapper']['summary'] = [
+      '#type' => 'container',
+      '#attributes' => ['class' => ['uarsa-summary']],
+      'text' => [
+        '#markup' => '<div><strong>' . $this->t('Use Last Imported') . ':</strong> ' . $this->t('Saved=@saved; Effective=@effective', [
+          '@saved' => $saved_label_inline,
+          '@effective' => $effective_label_inline,
+        ]) . '</div>',
+      ],
     ];
 
     $form['state_wrapper']['current'] = [
@@ -260,44 +269,60 @@ class ArisUpdateSettingsForm extends ConfigFormBase {
     $form_state->unsetValue(['state_wrapper', 'use_last_imported']);
     $form_state->unsetValue(['state_wrapper', 'last_imported']);
 
-    // Emit a status message indicating saved and effective checkbox value for the selected migration.
+    // Ensure the checkbox and datetime show the freshly computed defaults for
+    // the newly selected migration. This affects only the AJAX-refresh and
+    // does not lock the values for a subsequent Save submit.
+    try {
+      $selected = $form_state->getValue('migration_id');
+      $config = \Drupal::config('usda_aris_public_data.settings');
+      $map = $config->get('use_last_imported_cutoff') ?? [];
+      $saved_flag_now = !empty($map[$selected]);
+      $form['state_wrapper']['use_last_imported']['#default_value'] = $saved_flag_now ? 1 : 0;
+      $form['state_wrapper']['use_last_imported']['#value'] = $saved_flag_now ? 1 : 0;
+
+      // Reset the datetime default to the selected migration's LI.
+      $dt_default = NULL;
+      try {
+        $li = \Drupal::keyValue('migrate_last_imported')->get($selected);
+        if ($li) {
+          $dt_default = new DrupalDateTime(gmdate('Y-m-d H:i:s', (int) floor(((int) $li) / 1000)), 'UTC');
+        }
+      }
+      catch (\Exception $e) {}
+      $form['state_wrapper']['last_imported']['#default_value'] = $dt_default;
+    }
+    catch (\Exception $e) {}
+
+    // Debug log (temporary): capture selected, saved, availability, effective.
     try {
       $config = \Drupal::config('usda_aris_public_data.settings');
       $map = $config->get('use_last_imported_cutoff') ?? [];
-      $saved_flag = !empty($map[$migration_id]);
-      // Determine effective availability (selected or initial has LI).
-      $has_any_last_imported = FALSE;
+      $saved_flag_dbg = !empty($map[$migration_id]);
+      $has_any_last_imported_dbg = FALSE;
       try {
         $val = \Drupal::keyValue('migrate_last_imported')->get($migration_id);
-        $has_any_last_imported = !($val === NULL || $val === FALSE);
+        $has_any_last_imported_dbg = !($val === NULL || $val === FALSE);
       }
-      catch (\Exception $e) {
-        \Drupal::logger('usda_aris_public_data')->error('Failed to read migrate_last_imported for status msg: @msg', ['@msg' => $e->getMessage()]);
-      }
-      if (!$has_any_last_imported) {
+      catch (\Exception $e) {}
+      if (!$has_any_last_imported_dbg) {
         $initial_for_update = $this->getInitialMigrationIdForUpdate($migration_id);
         if ($initial_for_update) {
           try {
             $ival = \Drupal::keyValue('migrate_last_imported')->get($initial_for_update);
-            $has_any_last_imported = !($ival === NULL || $ival === FALSE);
+            $has_any_last_imported_dbg = !($ival === NULL || $ival === FALSE);
           }
-          catch (\Exception $e) {
-            \Drupal::logger('usda_aris_public_data')->error('Failed to read migrate_last_imported (initial) for status msg: @msg', ['@msg' => $e->getMessage()]);
-          }
+          catch (\Exception $e) {}
         }
       }
-      $effective_flag = $has_any_last_imported ? $saved_flag : FALSE;
-      $saved_label = $saved_flag ? $this->t('YES') : $this->t('NO');
-      $effective_label = $effective_flag ? $this->t('YES') : $this->t('NO');
-      $this->messenger()->addStatus($this->t('For @id: Saved=@saved; Effective=@effective.', [
+      $effective_flag_dbg = $has_any_last_imported_dbg ? $saved_flag_dbg : FALSE;
+      \Drupal::logger('usda_aris_public_data')->notice('AJAX migration switch: id=@id saved=@saved has_li=@hasli effective=@eff', [
         '@id' => $migration_id,
-        '@saved' => $saved_label,
-        '@effective' => $effective_label,
-      ]));
+        '@saved' => $saved_flag_dbg ? 'YES' : 'NO',
+        '@hasli' => $has_any_last_imported_dbg ? 'YES' : 'NO',
+        '@eff' => $effective_flag_dbg ? 'YES' : 'NO',
+      ]);
     }
-    catch (\Exception $e) {
-      \Drupal::logger('usda_aris_public_data')->error('Failed to build status message: @msg', ['@msg' => $e->getMessage()]);
-    }
+    catch (\Exception $e) {}
     return $form['state_wrapper'];
   }
 
