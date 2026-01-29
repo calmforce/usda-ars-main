@@ -291,6 +291,31 @@ abstract class UsdaArsSource extends SqlBase {
   }
 
   /**
+   * Convert a datetime string (no tz) to SQL Server-like local epoch seconds.
+   *
+   * SQL Server DATETIME is timezone-naive. Expressions like
+   *   DATEDIFF(second, '1970-01-01', DATE_LAST_MOD)
+   * effectively compute the difference in the server's local time context.
+   * To match that in PHP, interpret the input in the target timezone and
+   * subtract the timezone offset at that instant to get a "local-naive"
+   * seconds-since-epoch value.
+   */
+  protected function toSqlLocalEpochSeconds(string $date_string, string $tz_id = 'America/New_York'): int {
+    try {
+      $tz = new \DateTimeZone($tz_id);
+      $dt = new \DateTimeImmutable($date_string, $tz);
+      $timestamp_utc = $dt->getTimestamp();
+      $offset = $tz->getOffset($dt);
+      // Remove the offset to emulate timezone-naive seconds like SQL Server.
+      return (int) ($timestamp_utc - $offset);
+    }
+    catch (\Exception $e) {
+      // Fallback: best effort using strtotime (likely UTC on servers).
+      return (int) strtotime($date_string);
+    }
+  }
+
+  /**
    * Adds SEO-specific properties plus 2 page params to the Row.
    *
    * @param array $properties
