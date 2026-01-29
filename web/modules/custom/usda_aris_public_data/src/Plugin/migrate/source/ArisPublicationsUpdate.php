@@ -287,9 +287,8 @@ class ArisPublicationsUpdate extends UsdaArsSource {
     $date_last_mod = (int) strtotime($row->getSourceProperty('pub_date_last_mod'));
     $row->setSourceProperty('changed', (int) $date_last_mod);
 
-    // Synthetic high-water to avoid ties when many rows share exact DATE_LAST_MOD.
-    $highwater = ((int) $date_last_mod) * 1000000 + (int) $pub_id;
-    $row->setSourceProperty('pub_highwater', $highwater);
+    // Do NOT recompute pub_highwater here. The SQL query already selected
+    // the exact highwater via addExpression('... AS pub_highwater').
 
     return parent::prepareRow($row);
   }

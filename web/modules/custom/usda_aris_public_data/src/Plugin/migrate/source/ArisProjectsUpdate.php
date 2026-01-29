@@ -513,11 +513,8 @@ class ArisProjectsUpdate extends UsdaArsSource {
     $date_last_mod = (int) strtotime($row->getSourceProperty('prj_date_last_mod'));
     $row->setSourceProperty('changed', (int) $date_last_mod);
 
-    // Synthetic high-water to avoid ties when many rows share exact
-    // DATE_LAST_MOD. Compose from timestamp and the unique id.
-    // Multiply to keep ordering numeric and strictly increasing.
-    $highwater = ((int) $date_last_mod) * 1000000 + (int) $project_id;
-    $row->setSourceProperty('prj_highwater', $highwater);
+    // Do NOT recompute prj_highwater here. The SQL query already selected
+    // the exact highwater via addExpression('... AS prj_highwater').
 
     return parent::prepareRow($row);
   }
