@@ -218,12 +218,13 @@ class ArisPeopleUpdate extends UsdaArsSource {
     $people_item_id = $datasource . '/people_person_id/' . $person_id;
     $row->setSourceProperty('people_item_id', $people_item_id);
     // Updated timestamp (DATE_LAST_MOD is guaranteed NOT NULL by query()).
-    $date_last_mod = (int) strtotime($row->getSourceProperty('people_date_last_mod'));
-    $row->setSourceProperty('changed', (int) $date_last_mod);
-    // Synthetic high-water to avoid ties when many rows share exact
-    // DATE_LAST_MOD. Compose from timestamp and the unique id.
-    $highwater = ((int) $date_last_mod) * 1000000 + (int) $person_id;
-    $row->setSourceProperty('people_highwater', $highwater);
+    $date_last_mod_string = $row->getSourceProperty('people_date_last_mod');
+    // Store 'changed' as usual (epoch seconds), consistent with prior data.
+    $changed_epoch = (int) strtotime($date_last_mod_string);
+    $row->setSourceProperty('changed', $changed_epoch);
+    // Do NOT recompute people_highwater here. The query already selected
+    // the exact SQL-computed highwater via addExpression('people_highwater').
+    // Rely on that value to guarantee equality with the per-run max.
 
     return parent::prepareRow($row);
   }

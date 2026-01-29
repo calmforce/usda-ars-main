@@ -91,7 +91,7 @@ class ArisUpdateSettingsForm extends ConfigFormBase {
     }
 
     $use_map = $config->get('use_last_imported_cutoff') ?? [];
-    $use_flag = !empty($use_map[$selected]);
+    $saved_flag = !empty($use_map[$selected]);
 
     // Read current values for display.
     [$index_id, $datasource] = $this->getIndexDatasourceForMigration($selected);
@@ -124,24 +124,23 @@ class ArisUpdateSettingsForm extends ConfigFormBase {
       \Drupal::logger('usda_aris_public_data')->error('Failed to read migrate_last_imported for @id: @msg', ['@id' => $selected, '@msg' => $e->getMessage()]);
     }
 
-    // Consider fallback to initial migration's Last Imported for update migrations.
-    $has_last_imported = ($last_imported_ms !== NULL);
-    if (!$has_last_imported) {
+    // Consider fallback to initial migration's Last Imported for update migrations
+    // to determine if the checkbox should be ENABLED (not its saved value).
+    $has_any_last_imported = ($last_imported_ms !== NULL);
+    if (!$has_any_last_imported) {
       $initial_for_update = $this->getInitialMigrationIdForUpdate($selected);
       if ($initial_for_update) {
         try {
           $initial_last_imported_value = \Drupal::keyValue('migrate_last_imported')->get($initial_for_update);
-          if ($initial_last_imported_value !== NULL && $initial_last_imported_value !== FALSE) {
-            $has_last_imported = TRUE;
-          }
+          $has_any_last_imported = ($initial_last_imported_value !== NULL && $initial_last_imported_value !== FALSE);
         }
         catch (\Exception $e) {
           \Drupal::logger('usda_aris_public_data')->error('Failed to read migrate_last_imported for initial @id: @msg', ['@id' => $initial_for_update, '@msg' => $e->getMessage()]);
         }
       }
     }
-    // Effective flag cannot be TRUE if there is no last_imported timestamp.
-    $effective_use_flag = $has_last_imported ? $use_flag : FALSE;
+    // Saved flag is the stored preference; effective applies only if LI exists.
+    $effective_use_flag = $has_any_last_imported ? $saved_flag : FALSE;
 
     $form['migration_id'] = [
       '#type' => 'select',
@@ -168,9 +167,10 @@ class ArisUpdateSettingsForm extends ConfigFormBase {
     $form['state_wrapper']['use_last_imported'] = [
       '#type' => 'checkbox',
       '#title' => $this->t('Use migrate last-imported in cutoff (min of max(changed) and last-imported)'),
-      '#default_value' => $effective_use_flag ? 1 : 0,
+      // Show the SAVED value, independent of availability; disable when not applicable.
+      '#default_value' => $saved_flag ? 1 : 0,
       '#description' => $this->t('When checked, the cutoff for the update query will be the minimum of max(changed) and the migrate last-imported time.'),
-      '#disabled' => !$has_last_imported,
+      '#disabled' => !$has_any_last_imported,
     ];
 
     // Ensure status messages are rendered inside the AJAX wrapper.
@@ -260,7 +260,7 @@ class ArisUpdateSettingsForm extends ConfigFormBase {
     $form_state->unsetValue(['state_wrapper', 'use_last_imported']);
     $form_state->unsetValue(['state_wrapper', 'last_imported']);
 
-    // Emit a status message indicating the effective checkbox value for the selected migration.
+    // Emit a status message indicating saved and effective checkbox value for the selected migration.
     try {
       $config = \Drupal::config('usda_aris_public_data.settings');
       $map = $config->get('use_last_imported_cutoff') ?? [];
@@ -287,10 +287,12 @@ class ArisUpdateSettingsForm extends ConfigFormBase {
         }
       }
       $effective_flag = $has_any_last_imported ? $saved_flag : FALSE;
-      $state_label = $effective_flag ? $this->t('ENABLED') : $this->t('DISABLED');
-      $this->messenger()->addStatus($this->t('For @id: "Use migrate last-imported in cutoff" is @state.', [
+      $saved_label = $saved_flag ? $this->t('YES') : $this->t('NO');
+      $effective_label = $effective_flag ? $this->t('YES') : $this->t('NO');
+      $this->messenger()->addStatus($this->t('For @id: Saved=@saved; Effective=@effective.', [
         '@id' => $migration_id,
-        '@state' => $state_label,
+        '@saved' => $saved_label,
+        '@effective' => $effective_label,
       ]));
     }
     catch (\Exception $e) {
