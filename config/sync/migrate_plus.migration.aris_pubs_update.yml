@@ -15,9 +15,11 @@ label: '2 - USDA ARS Publications Update from REE/ARIS -> Search Index'
 source:
   plugin: usda_aris_data_pubs_update
   key: aris_public_web
+  track_changes: true
   constants:
     index_id: aris_public_data
     datasource: 'aris:aris_pubs'
+    initial_migration: aris_pubs
     status: 1
 process:
   index_id: constants/index_id
@@ -29,14 +31,16 @@ destination:
   plugin: table
   database_key: default
   table_name: search_api_item
-  batch_size: 10
+  batch_size: 1
   id_fields:
+    index_id:
+      type: string
     item_id:
       type: string
   fields:
     index_id: index_id
     datasource: datasource
-    item_id: publication_item_id
+    item_id: item_id
     changed: changed
     status: status
 migration_dependencies: null

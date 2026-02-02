@@ -15,9 +15,11 @@ label: '1 - USDA ARS People Update from REE/ARIS -> Search Index'
 source:
   plugin: usda_aris_data_people_update
   key: aris_public_web
+  track_changes: true
   constants:
     index_id: aris_public_data
     datasource: 'aris:aris_people'
+    initial_migration: aris_people
     status: 1
 process:
   index_id: constants/index_id
