@@ -1,3 +1,8 @@
+usda_aris_public_data.test_mssql_connection:
+  title: Test MSSQL Connection
+  description: 'Test connection to MSSQL DB configured via settings.local.php'
+  route_name: usda_aris_public_data.connection_test
+  parent: system.admin_config_development
 usda_aris_public_data.update_settings:
   title: 'ARIS Updates cutoff settings'
   description: 'Configure cutoff behavior and Last Imported time for ARIS migrations.'
