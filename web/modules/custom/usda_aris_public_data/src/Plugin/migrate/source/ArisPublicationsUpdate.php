@@ -62,13 +62,38 @@ class ArisPublicationsUpdate extends UsdaArsSource {
       $index_id = $this->configuration['constants']['index_id'] ?? 'aris_public_data';
       $datasource = $this->configuration['constants']['datasource'] ?? 'aris:aris_pubs';
       $initial_migration = $this->configuration['constants']['initial_migration'] ?? NULL;
-      $cutoff_sec = $this->resolveDatasourceCutoff($index_id, $datasource, $initial_migration);
+      $cutoff_sec = $this->getFixedCutoff($index_id, $datasource, $initial_migration);
       if ($cutoff_sec !== NULL) {
         $formatted = date('Y-m-d H:i:s', $cutoff_sec);
         $query->condition('main.DATE_LAST_MOD', $formatted, '>');
         \Drupal::logger('usda_aris_public_data')->notice('Pubs update cutoff applied: DATE_LAST_MOD > @cutoff (effective seconds)', [
           '@cutoff' => $formatted,
         ]);
+      }
+
+      // Compute and store the target max highwater for this run once so
+      // the subscriber can detect the last row on POST_ROW_SAVE.
+      try {
+        $target_key = 'usda_aris_public_data.run_max_highwater.' . $this->migration->id();
+        if (\Drupal::state()->get($target_key) === NULL) {
+          $maxq = $this->select('GEN_public_115s', 'pub2');
+          $maxq->leftJoin('A115_MAIN', 'main2', 'pub2.SEQ_NO_115 = main2.SEQ_NO_115');
+          $maxq->isNotNull('main2.DATE_LAST_MOD');
+          if ($cutoff_sec !== NULL) {
+            $maxq->condition('main2.DATE_LAST_MOD', date('Y-m-d H:i:s', $cutoff_sec), '>');
+          }
+          $maxq->addExpression(
+            "MAX(CAST(DATEDIFF(second, '1970-01-01', main2.[DATE_LAST_MOD]) AS BIGINT) * 1000000 + CAST(pub2.[SEQ_NO_115] AS BIGINT))",
+            'max_hw'
+          );
+          $max_hw = $maxq->execute()->fetchField();
+          if ($max_hw !== FALSE && $max_hw !== NULL) {
+            \Drupal::state()->set($target_key, (int) $max_hw);
+          }
+        }
+      }
+      catch (\Exception $e) {
+        \Drupal::logger('usda_aris_public_data')->error('Failed to compute run max highwater for Publications: @msg', ['@msg' => $e->getMessage()]);
       }
 
       $query->orderBy('main.DATE_LAST_MOD', 'ASC');
@@ -250,28 +275,22 @@ class ArisPublicationsUpdate extends UsdaArsSource {
    * {@inheritdoc}
    * @throws \Exception
    */
-    public function prepareRow(Row $row) {
+  public function prepareRow(Row $row) {
+    // Always populate derived properties needed by destination and
+    // end-of-run detection, regardless of ID map/highwater status.
+    $datasource = $this->configuration['constants']['datasource'] ?? 'aris:aris_pubs';
+    $pub_id = $row->getSourceProperty('pub_pub_id');
+    // Ensure item_id prefix aligns with datasource to update existing rows.
+    $publication_item_id = $datasource . '/pub_pub_id/' . $pub_id;
+    $row->setSourceProperty('publication_item_id', $publication_item_id);
+    // Updated timestamp (DATE_LAST_MOD is guaranteed NOT NULL by query()).
+    $date_last_mod = (int) strtotime($row->getSourceProperty('pub_date_last_mod'));
+    $row->setSourceProperty('changed', (int) $date_last_mod);
 
-      // The source properties can be added or modified in prepareRow().
-      if (!$row->getIdMap() || $row->needsUpdate() || $this->aboveHighwater($row) || $this->rowChanged($row)) {
-        // The row has not been imported yet.
-        // We have to check because the function prepareRow() called for each row
-        // in each migration batch POST request.
-        $datasource = $this->configuration['constants']['datasource'] ?? 'aris:aris_pubs';
-        $pub_id = $row->getSourceProperty('pub_pub_id');
-        // Ensure item_id prefix aligns with datasource to update existing rows.
-        $publication_item_id = $datasource . '/pub_pub_id/' . $pub_id;
-        $row->setSourceProperty('publication_item_id', $publication_item_id);
-        // Updated timestamp (DATE_LAST_MOD is guaranteed NOT NULL by query()).
-        $date_last_mod = (int) strtotime($row->getSourceProperty('pub_date_last_mod'));
-        $row->setSourceProperty('changed', (int) $date_last_mod);
+    // Do NOT recompute pub_highwater here. The SQL query already selected
+    // the exact highwater via addExpression('... AS pub_highwater').
 
-        // Synthetic high-water to avoid ties when many rows share exact
-        // DATE_LAST_MOD. Compose from timestamp and the unique id.
-        $highwater = ((int) $date_last_mod) * 1000000 + (int) $pub_id;
-        $row->setSourceProperty('pub_highwater', $highwater);
-      }
-        return parent::prepareRow($row);
-    }
+    return parent::prepareRow($row);
+  }
 
 }

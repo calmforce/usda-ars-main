@@ -15,10 +15,10 @@ dependencies:
 source:
   plugin: usda_aris_data_people_update
   key: aris_public_web
-  # Use core high-water tracking based on a synthetic, strictly
-  # increasing numeric value composed from DATE_LAST_MOD and ID.
-  high_water_property:
-    name: people_highwater
+  # Enable change detection so SourcePluginBase::rowChanged() returns TRUE
+  # when the source-derived properties (e.g., 'changed') differ from the
+  # previous run and force processing in next().
+  track_changes: true
   constants:
     index_id: 'aris_public_data'
     datasource: 'aris:aris_people'

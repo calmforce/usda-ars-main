@@ -1,3 +1,11 @@
+
+usda_aris_public_data.connection_test:
+  path: '/admin/config/development/mssql-aris-public-db-connection-test'
+  defaults:
+    _controller: '\Drupal\usda_aris_public_data\Controller\MssqlTestController::testConnection'
+    _title: 'MS SQL Connection Test'
+  requirements:
+    _permission: 'access content'
 usda_aris_public_data.update_settings:
   path: '/admin/config/search/usda-aris-updates'
   defaults:

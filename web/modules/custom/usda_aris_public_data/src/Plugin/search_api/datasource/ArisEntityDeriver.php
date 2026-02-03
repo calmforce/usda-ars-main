@@ -39,17 +39,25 @@ class ArisEntityDeriver extends DeriverBase implements ContainerDeriverInterface
    */
   public function getDerivativeDefinitions($base_plugin_definition) {
     if (!isset($this->derivatives)) {
+      // Derive a stable set of Search API datasource plugin instances that do
+      // not depend on the timing/order of migration entities during config
+      // import. These correspond to the custom datasource IDs used by the
+      // project: aris:aris_people, aris:aris_projects, aris:aris_pubs,
+      // and aris:aris_reports.
+      $definitions = [
+        'aris_people' => $this->t('USDA ARIS People'),
+        'aris_projects' => $this->t('USDA ARIS Projects'),
+        'aris_pubs' => $this->t('USDA ARIS Publications'),
+        'aris_reports' => $this->t('USDA ARIS Annual Reports'),
+      ];
+
       $plugin_derivatives = [];
-      $migrations = Migration::loadMultiple();
-      /** @var \Drupal\migrate_plus\Entity\MigrationInterface $migration */
-      foreach ($migrations as $id => $migration) {
-        if ($migration->destination["plugin"] == 'table' && $migration->destination["table_name"] == 'search_api_item') {
-          $plugin_derivatives[$id] = [
-            'migration_name' => $id,
-            'label' => $migration->label(),
-            'description' => $this->t('Provides USDA ARIS Data items for indexing and searching.'),
-          ] + $base_plugin_definition;
-        }
+      foreach ($definitions as $id => $label) {
+        $plugin_derivatives[$id] = [
+          'migration_name' => $id,
+          'label' => $label,
+          'description' => $this->t('Provides USDA ARIS Data items for indexing and searching.'),
+        ] + $base_plugin_definition;
       }
 
       $this->derivatives = $plugin_derivatives;

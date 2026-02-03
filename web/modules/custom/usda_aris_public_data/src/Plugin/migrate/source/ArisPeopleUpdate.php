@@ -66,13 +66,37 @@ class ArisPeopleUpdate extends UsdaArsSource {
         $index_id = $this->configuration['constants']['index_id'] ?? 'aris_public_data';
         $datasource = $this->configuration['constants']['datasource'] ?? 'aris:aris_people';
         $initial_migration = $this->configuration['constants']['initial_migration'] ?? NULL;
-        $cutoff_sec = $this->resolveDatasourceCutoff($index_id, $datasource, $initial_migration);
+        $cutoff_sec = $this->getFixedCutoff($index_id, $datasource, $initial_migration);
         if ($cutoff_sec !== NULL) {
           $formatted = date('Y-m-d H:i:s', $cutoff_sec);
           $query->condition('p.DATE_LAST_MOD', $formatted, '>');
           \Drupal::logger('usda_aris_public_data')->notice('People update cutoff applied: DATE_LAST_MOD > @cutoff (effective seconds)', [
             '@cutoff' => $formatted,
           ]);
+        }
+
+        // Compute and store the target max highwater for this run once so
+        // subscriber can detect the last row on POST_ROW_SAVE.
+        try {
+          $target_key = 'usda_aris_public_data.run_max_highwater.' . $this->migration->id();
+          if (\Drupal::state()->get($target_key) === NULL) {
+            $maxq = $this->select('V_PEOPLE_INFO_2_DIRECTORY', 'p2');
+            $maxq->isNotNull('p2.DATE_LAST_MOD');
+            if ($cutoff_sec !== NULL) {
+              $maxq->condition('p2.DATE_LAST_MOD', date('Y-m-d H:i:s', $cutoff_sec), '>');
+            }
+            $maxq->addExpression(
+              "MAX(CAST(DATEDIFF(second, '1970-01-01', p2.[DATE_LAST_MOD]) AS BIGINT) * 1000000 + CAST(p2.[PersonID] AS BIGINT))",
+              'max_hw'
+            );
+            $max_hw = $maxq->execute()->fetchField();
+            if ($max_hw !== FALSE && $max_hw !== NULL) {
+              \Drupal::state()->set($target_key, (int) $max_hw);
+            }
+          }
+        }
+        catch (\Exception $e) {
+          \Drupal::logger('usda_aris_public_data')->error('Failed to compute run max highwater for People: @msg', ['@msg' => $e->getMessage()]);
         }
 
         $query->orderBy('p.DATE_LAST_MOD', 'ASC');
@@ -185,29 +209,24 @@ class ArisPeopleUpdate extends UsdaArsSource {
    * {@inheritdoc}
    * @throws \Exception
    */
-    public function prepareRow(Row $row) {
+  public function prepareRow(Row $row) {
+    // Always populate derived properties needed by destination and
+    // end-of-run detection, regardless of ID map/highwater status.
+    $datasource = $this->configuration['constants']['datasource'] ?? 'aris:aris_people';
+    $person_id = $row->getSourceProperty('people_person_id');
+    // Ensure item_id prefix aligns with datasource to update existing rows.
+    $people_item_id = $datasource . '/people_person_id/' . $person_id;
+    $row->setSourceProperty('people_item_id', $people_item_id);
+    // Updated timestamp (DATE_LAST_MOD is guaranteed NOT NULL by query()).
+    $date_last_mod_string = $row->getSourceProperty('people_date_last_mod');
+    // Store 'changed' as usual (epoch seconds), consistent with prior data.
+    $changed_epoch = (int) strtotime($date_last_mod_string);
+    $row->setSourceProperty('changed', $changed_epoch);
+    // Do NOT recompute people_highwater here. The query already selected
+    // the exact SQL-computed highwater via addExpression('people_highwater').
+    // Rely on that value to guarantee equality with the per-run max.
 
-      // The source properties can be added or modified in prepareRow().
-      if (!$row->getIdMap() || $row->needsUpdate() || $this->aboveHighwater($row) || $this->rowChanged($row)) {
-        // The row has not been imported yet.
-        // We have to check because the function prepareRow() called for each row
-        // in each migration batch POST request.
-        $datasource = $this->configuration['constants']['datasource'] ?? 'aris:aris_people';
-        $person_id = $row->getSourceProperty('people_person_id');
-        // Ensure item_id prefix aligns with datasource to update existing rows.
-        $people_item_id = $datasource . '/people_person_id/' . $person_id;
-        $row->setSourceProperty('people_item_id', $people_item_id);
-        // Updated timestamp (DATE_LAST_MOD is guaranteed NOT NULL by query()).
-        $date_last_mod = (int) strtotime($row->getSourceProperty('people_date_last_mod'));
-        $row->setSourceProperty('changed', (int) $date_last_mod);
-
-        // Synthetic high-water to avoid ties when many rows share exact
-        // DATE_LAST_MOD. Compose from timestamp and the unique id.
-        $highwater = ((int) $date_last_mod) * 1000000 + (int) $person_id;
-        $row->setSourceProperty('people_highwater', $highwater);
-
-      }
-        return parent::prepareRow($row);
-    }
+    return parent::prepareRow($row);
+  }
 
 }

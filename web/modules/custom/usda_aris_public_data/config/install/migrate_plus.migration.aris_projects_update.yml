@@ -15,10 +15,9 @@ dependencies:
 source:
   plugin: usda_aris_data_projects_update
   key: aris_public_web
-  # Use core high-water tracking based on a synthetic, strictly
-  # increasing numeric value composed from DATE_LAST_MOD and ID.
-  high_water_property:
-    name: prj_highwater
+  # Enable change detection so SourcePluginBase::rowChanged() returns TRUE
+  # when any relevant source-derived properties differ from the previous run.
+  track_changes: true
   constants:
     index_id: 'aris_public_data'
     datasource: 'aris:aris_projects'
