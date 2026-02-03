@@ -1,0 +1,56 @@
+id: aris_projects_update
+label: 3 - USDA ARS Projects Update -> Search Index
+migration_group: usda_ars_update_from_ree_aris
+description: Updating and Adding Projects from ARIS Public Web DB directly to Solr
+
+audit: true
+
+# Define a forced module dependency. This will cause the migration definition to be reloaded,
+# when you uninstall and reinstall your custom module.
+dependencies:
+  enforced:
+    module:
+      - usda_aris_public_data
+
+source:
+  plugin: usda_aris_data_projects_update
+  key: aris_public_web
+  # Enable change detection so SourcePluginBase::rowChanged() returns TRUE
+  # when any relevant source-derived properties differ from the previous run.
+  track_changes: true
+  constants:
+    index_id: 'aris_public_data'
+    datasource: 'aris:aris_projects'
+    initial_migration: 'aris_projects'
+    status: 1
+
+process:
+  index_id: 'constants/index_id'
+  datasource: 'constants/datasource'
+  item_id: project_item_id
+  changed: changed
+  status: 'constants/status'
+
+destination:
+  plugin: table
+  # Key for the database connection to use for inserting records.
+  database_key: default
+  # DB table for storage.
+  table_name: search_api_item
+  # Maximum number of rows to insert in one query.
+  # For update migrations we must disable batching so MERGE (upsert) is used.
+  batch_size: 1
+  # Fields used by migrate to identify table rows uniquely. At least one
+  # field is required.
+  id_fields:
+    index_id:
+      type: string
+    item_id:
+      type: string
+  # Mapping of column names to values set in migrate process, as column:value.
+  fields:
+    index_id: index_id
+    datasource: datasource
+    item_id: item_id
+    changed: changed
+    status: status

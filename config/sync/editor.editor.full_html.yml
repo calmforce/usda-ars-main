@@ -63,12 +63,12 @@ settings:
       multiBlock: true
     ckeditor5_sourceEditing:
       allowed_tags: {  }
-    linkit_extension:
-      linkit_enabled: false
     media_media:
       allow_view_mode_override: true
     uswds_ckeditor_integration_accordion:
       bordered: true
+      multiselect: false
+      collapsed: false
     uswds_ckeditor_integration_ckeditor5_overrides:
       override_lists: true
       override_links: true
@@ -77,17 +77,15 @@ settings:
       table_content_items: true
     uswds_ckeditor_integration_grid:
       available_columns:
-        - '1'
-        - '2'
-        - '3'
-        - '4'
+        - 1
+        - 2
+        - 3
+        - 4
       available_breakpoints:
+        - card
         - mobile
-        - mobile-lg
         - tablet
-        - tablet-lg
         - desktop
-        - desktop-lg
 image_upload:
   status: true
   scheme: public

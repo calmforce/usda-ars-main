@@ -67,6 +67,7 @@ module:
   leaflet_views: 0
   link: 0
   linkit: 0
+  masquerade: 0
   media: 0
   media_entity_twitter: 0
   media_library: 0
@@ -125,7 +126,6 @@ module:
   usda_ars_software_download: 0
   user: 0
   uswds_blb_configuration: 0
-  uswds_blb_configuration_media_library: 0
   uswds_ckeditor_integration: 0
   views_block_area: 0
   views_bulk_operations: 0

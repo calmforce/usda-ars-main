@@ -40,6 +40,8 @@ destination:
   # Fields used by migrate to identify table rows uniquely. At least one
   # field is required.
   id_fields:
+    index_id:
+      type: string
     item_id:
       type: string
   # Mapping of column names to values set in migrate process, as column:value.

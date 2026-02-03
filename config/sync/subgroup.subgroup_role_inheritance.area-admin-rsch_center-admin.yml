@@ -1,0 +1,11 @@
+uuid: cdf6791d-4ffa-4264-9e0a-d3d745d7e2fd
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.role.area-admin
+    - group.role.rsch_center-admin
+id: area-admin-rsch_center-admin
+source: area-admin
+target: rsch_center-admin
+tree: ars_locations

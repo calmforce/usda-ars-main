@@ -1,0 +1,5 @@
+services:
+  usda_aris_public_data.drush_commands:
+    class: Drupal\usda_aris_public_data\Commands\ArisCutoffCommands
+    tags:
+      - { name: drush.command }

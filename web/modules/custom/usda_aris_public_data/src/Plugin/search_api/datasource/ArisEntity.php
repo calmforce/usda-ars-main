@@ -128,7 +128,8 @@ class ArisEntity extends DatasourcePluginBase { //implements PluginFormInterface
   public function setMigration(string $plugin_id) {
     $migration_id = explode(':', $plugin_id)[1];
     try {
-      $this->migration = $this->migrationPluginManager->createInstance($migration_id);
+      $instance = $this->migrationPluginManager->createInstance($migration_id);
+      $this->migration = $instance instanceof \Drupal\migrate\Plugin\MigrationInterface ? $instance : NULL;
     }
     catch (\Exception $e) {
       $message = $e->getMessage();
@@ -139,6 +140,7 @@ class ArisEntity extends DatasourcePluginBase { //implements PluginFormInterface
           '@code' => $e->getCode(),
           '@message' => $message,
         ]);
+      $this->migration = NULL;
     }
     return $this;
   }
@@ -315,6 +317,16 @@ class ArisEntity extends DatasourcePluginBase { //implements PluginFormInterface
    * {@inheritdoc}
    */
   public function getPropertyDefinitions() {
+    // If the migration cannot be resolved (e.g., during early discovery or
+    // when the migration plugin doesn’t exist yet), return an empty set of
+    // property definitions to avoid fatal type errors. Search API will retry
+    // later once plugins are fully available.
+    if (!$this->migration instanceof \Drupal\migrate\Plugin\MigrationInterface) {
+      \Drupal::logger('usda_aris_public_data')->warning('Aris datasource @id could not resolve its migration at this time; returning empty property definitions.', [
+        '@id' => $this->getPluginId(),
+      ]);
+      return [];
+    }
     return $this->getArisEntityFieldManager()->getFieldDefinitions($this->index, $this->migration);
   }
 

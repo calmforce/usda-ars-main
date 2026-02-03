@@ -31,6 +31,8 @@ destination:
   table_name: search_api_item
   batch_size: 10
   id_fields:
+    index_id:
+      type: string
     item_id:
       type: string
   fields:
@@ -40,3 +42,4 @@ destination:
     changed: changed
     status: status
 migration_dependencies: null
+include: null

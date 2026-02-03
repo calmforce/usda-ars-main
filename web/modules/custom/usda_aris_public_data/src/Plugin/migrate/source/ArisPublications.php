@@ -230,19 +230,19 @@ class ArisPublications extends UsdaArsSource {
         // The row has not been imported yet.
         // We have to check because the function prepareRow() called for each row
         // in each migration batch POST request.
-        $migration_id = $this->migration->id();
+        $datasource = $this->configuration['constants']['datasource'] ?? 'aris:aris_pubs';
         $pub_id = $row->getSourceProperty('pub_pub_id');
-        $publication_item_id = 'aris:'. $migration_id . '/pub_pub_id/' . $pub_id;
+        $publication_item_id = $datasource . '/pub_pub_id/' . $pub_id;
         $row->setSourceProperty('publication_item_id', $publication_item_id);
         // Updated timestamp:
         $date_last_mod = $row->getSourceProperty('pub_date_last_mod');
         if (!empty($date_last_mod)) {
-          $date_last_mod = strtotime($date_last_mod);
+          $date_last_mod = (int) strtotime($date_last_mod);
         }
         else {
-          $date_last_mod = time();
+          $date_last_mod = 0;
         }
-        $row->setSourceProperty('changed', $date_last_mod);
+        $row->setSourceProperty('changed', (int) $date_last_mod);
       }
         return parent::prepareRow($row);
     }
