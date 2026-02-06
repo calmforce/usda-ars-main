@@ -1,16 +1,12 @@
 <?php
-
-/* @file
- * Hook implementations for USDA ARS Groups Module.
- */
-
+// Restored use statements. Do not remove.
 use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
+use Drupal\Core\Entity\EntityInterface;
 use Drupal\group\Entity\GroupInterface;
 use Drupal\group\Entity\GroupRelationshipInterface;
 use Drupal\path_alias\Entity\PathAlias;
 use Drupal\usda_ars_groups\LocationCRUDOps;
 use Drupal\user\UserInterface;
-
 /**
  * Implements hook_module_implements_alter().
  */
@@ -140,6 +136,178 @@ function usda_ars_groups_path_alias_delete(PathAlias $path_alias) {
     \Drupal::service('class_resolver')
       ->getInstanceFromDefinition(LocationCRUDOps::class)
       ->onGroupPathAliasUpdate($path_alias);
+  }
+}
+
+/**
+ * Implements hook_entity_view().
+ *
+ * Enhances the Group Content (membership) view page so it shows the
+ * member's name (as title) and the roles assigned within the group.
+ */
+function usda_ars_groups_entity_view(array &$build, EntityInterface $entity, EntityViewDisplayInterface $display, $view_mode) {
+  // We only care about Group Content entities representing memberships.
+  if ($entity instanceof GroupRelationshipInterface) {
+    // Detect membership based on the relationship's plugin id. Some versions
+    // expose getPluginId(), otherwise fall back to field value.
+    $is_membership = FALSE;
+    try {
+      $plugin_id = NULL;
+      if (method_exists($entity, 'getPluginId')) {
+        $plugin_id = $entity->getPluginId();
+      }
+      elseif ($entity->hasField('plugin_id')) {
+        $plugin_id = $entity->get('plugin_id')->value ?? NULL;
+      }
+      $is_membership = ($plugin_id === 'group_membership');
+    }
+    catch (\Throwable $e) {
+      $is_membership = FALSE;
+    }
+
+    if ($is_membership) {
+      // Load the referenced user account for this membership if possible.
+      $account = NULL;
+      if (method_exists($entity, 'getEntity')) {
+        $account = $entity->getEntity();
+      }
+      elseif ($entity->hasField('entity_id') && $entity->get('entity_id')->entity) {
+        $account = $entity->get('entity_id')->entity;
+      }
+
+      // Set page title to the member's name when available.
+      if ($account instanceof UserInterface) {
+        $build['#title'] = $account->label();
+      }
+
+      // Derive the roles granted to this member within the group.
+      $roles_markup = '';
+      try {
+        $group = $entity->getGroup();
+        if ($group && $account instanceof UserInterface) {
+          if (method_exists($group, 'getMember')) {
+            $membership = $group->getMember($account);
+            if ($membership) {
+              $role_labels = [];
+              if (method_exists($membership, 'getRoles')) {
+                foreach ($membership->getRoles() as $role) {
+                  // $role may implement GroupRoleInterface.
+                  $role_labels[] = method_exists($role, 'label') ? $role->label() : (string) $role;
+                }
+              }
+              if (!empty($role_labels)) {
+                $roles_markup = '<ul><li>' . implode('</li><li>', array_map('htmlspecialchars', $role_labels)) . '</li></ul>';
+              }
+            }
+          }
+        }
+      }
+      catch (\Throwable $e) {
+        // Do not fail the page on errors; just omit the roles section.
+      }
+
+      // Inject a compact roles section above the default render, if applicable.
+      $build['usda_ars_groups_membership_header'] = [
+        '#type' => 'container',
+        '#attributes' => ['class' => ['ars-membership-view']],
+        'name' => [
+          '#markup' => $account instanceof UserInterface ? '<h2>' . htmlspecialchars($account->label()) . '</h2>' : '',
+        ],
+        'roles' => [
+          '#markup' => $roles_markup ?: '<div><em>' . t('No roles assigned.') . '</em></div>',
+        ],
+        '#weight' => -100,
+      ];
+    }
+  }
+}
+
+/**
+ * Implements hook_form_alter().
+ *
+ * Adjust the membership delete confirmation to avoid implying the user
+ * account will be deleted. Make it clear we remove the membership only.
+ */
+function usda_ars_groups_form_alter(array &$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id) {
+  // Target any group membership delete form across group types. Examples:
+  // - group_relationship_hq_office-group_membership_delete_form
+  // - group_relationship_<bundle>-group_membership_delete_form
+  $is_membership_delete = (strpos($form_id, 'group_membership_delete_form') !== FALSE)
+    || $form_id === 'group_content_delete_form';
+
+  if ($is_membership_delete) {
+    /** @var \Drupal\group\Entity\GroupRelationshipInterface|null $rel */
+    $rel = NULL;
+    // Prefer the form object's entity when available.
+    try {
+      $form_object = $form_state->getFormObject();
+      if ($form_object && method_exists($form_object, 'getEntity')) {
+        $candidate = $form_object->getEntity();
+        if ($candidate instanceof GroupRelationshipInterface) {
+          $rel = $candidate;
+        }
+      }
+    }
+    catch (\Throwable $e) {}
+
+    // Fallback to #entity on the form array.
+    if (!$rel && isset($form['#entity']) && $form['#entity'] instanceof GroupRelationshipInterface) {
+      $rel = $form['#entity'];
+    }
+
+    // Last resort: route parameters.
+    if (!$rel) {
+      try {
+        $route_match = \Drupal::routeMatch();
+        foreach ([
+          'group_relationship',
+          'group_content',
+          'relationship',
+        ] as $param_name) {
+          $param = $route_match->getParameter($param_name);
+          if ($param instanceof GroupRelationshipInterface) {
+            $rel = $param;
+            break;
+          }
+        }
+      }
+      catch (\Throwable $e) {}
+    }
+
+    if ($rel instanceof GroupRelationshipInterface) {
+      $member_name = '';
+      $group_name = '';
+      try {
+        $group = $rel->getGroup();
+        if ($group) {
+          $group_name = $group->label();
+        }
+        $account = method_exists($rel, 'getEntity') ? $rel->getEntity() : ($rel->hasField('entity_id') ? $rel->get('entity_id')->entity : NULL);
+        if ($account instanceof UserInterface) {
+          $member_name = $account->label();
+        }
+      }
+      catch (\Throwable $e) {}
+
+      // Set a clear title and confirmation question.
+      $title = t('Remove membership: @name', ['@name' => $member_name ?: t('member')]);
+      $question = t('Are you sure you want to remove the group membership for @name from @group?', [
+        '@name' => $member_name ?: t('this user'),
+        '@group' => $group_name ?: t('this group'),
+      ]);
+
+      $form['#title'] = $title;
+      if (isset($form['question'])) {
+        $form['question']['#markup'] = $question;
+      }
+      elseif (isset($form['description'])) {
+        $form['description']['#markup'] = $question;
+      }
+      // Submit button label clarity.
+      if (isset($form['actions']['submit'])) {
+        $form['actions']['submit']['#value'] = t('Remove membership');
+      }
+    }
   }
 }
 
