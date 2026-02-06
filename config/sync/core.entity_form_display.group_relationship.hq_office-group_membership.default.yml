@@ -1,3 +1,4 @@
+uuid: 16fd2042-a142-4ce7-b3aa-7a9e4d4b14d5
 langcode: en
 status: true
 dependencies:
@@ -27,25 +28,25 @@ content:
       match_limit: 10
       size: 60
       placeholder: ''
-    third_party_settings: { }
+    third_party_settings: {  }
   group_roles:
     type: options_buttons
     weight: 31
     region: content
-    settings: { }
-    third_party_settings: { }
+    settings: {  }
+    third_party_settings: {  }
   langcode:
     type: language_select
     weight: 2
     region: content
     settings:
       include_locked: true
-    third_party_settings: { }
+    third_party_settings: {  }
   path:
     type: path
     weight: 30
     region: content
-    settings: { }
-    third_party_settings: { }
+    settings: {  }
+    third_party_settings: {  }
 hidden:
   uid: true
