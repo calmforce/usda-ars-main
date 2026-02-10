@@ -25,21 +25,21 @@ function main() {
 
 function uninstall_solr() {
   if [ -f /etc/init.d/solr ]; then
-   echo "Stop solr service using systemctl:"
-   sudo systemctl stop solr.service
+    echo "Stop solr service using systemctl:"
+    sudo systemctl stop solr.service
 
-   echo "Remove Solr starup script:"
-   sudo rm /etc/default/solr.in.sh
+     echo "Remove Solr starup script:"
+     sudo rm /etc/default/solr.in.sh
 
-   echo "Remove Solr home installation directory and symlink:"
-   sudo rm -vrf /opt/solr/
-   sudo rm -vrf /opt/solr-*
+     echo "Remove Solr home installation directory and symlink:"
+     sudo rm -vrf /opt/solr/
+     sudo rm -vrf /opt/solr-*
    
-   echo "Remove Solr configuration, index data, and Solr core(s):"
-   sudo rm -vrf /var/solr/
+     echo "Remove Solr configuration, index data, and Solr core(s):"
+     sudo rm -vrf /var/solr/
 
-   echo "Remove Solr init.d executable:"
-   sudo rm -vrf /etc/init.d/solr
+     echo "Remove Solr init.d executable:"
+     sudo rm -vrf /etc/init.d/solr
   fi
 }
 
@@ -106,13 +106,16 @@ function manually_create_solr_core() {
   echo "Create Solr Core for ARS:"
   sudo -u solr /opt/solr/bin/solr create_core -c usda_ars_aris
 
-  echo "Move aside the automatically created configuration:"
-  sudo mv /var/solr/data/usda_ars_aris/conf /var/solr/data/usda_ars_aris/conf_orig
+  if [ -d /var/www/html/ars.usda.gov/solr_9.x_config ]; then  
+    echo "Move aside the automatically created configuration:"
+    sudo mv /var/solr/data/usda_ars_aris/conf /var/solr/data/usda_ars_aris/conf_orig
  
-  echo "Copy Search API configuration from Drupal project:"
-  sudo cp -vrf /var/www/html/ars.usda.gov/solr_9.x_config /var/solr/data/usda_ars_aris/
-  sudo mv -v /var/solr/data/usda_ars_aris/solr_9.x_config /var/solr/data/usda_ars_aris/conf
-
+    echo "Copy Search API configuration from Drupal project:"
+    sudo cp -vrf /var/www/html/ars.usda.gov/solr_9.x_config /var/solr/data/usda_ars_aris/
+    sudo mv -v /var/solr/data/usda_ars_aris/solr_9.x_config /var/solr/data/usda_ars_aris/conf
+  elif
+   echo "Drupal Search API Solr configuration was not found."
+  fi
   echo "Set file permissions for solr user:"
   sudo chown -R solr:solr /var/solr/
 }
