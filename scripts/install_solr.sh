@@ -84,9 +84,6 @@ function install_solr() {
 
   echo "Restart Solr using systemctl:"
   sudo systemctl restart solr.service
-
-  echo "Status of Solr using systemctl:"
-  sudo systemctl status solr.service
 }
 
 function create_solr_core() {
@@ -113,8 +110,8 @@ function manually_create_solr_core() {
     echo "Copy Search API configuration from Drupal project:"
     sudo cp -vrf /var/www/html/ars.usda.gov/solr_9.x_config /var/solr/data/usda_ars_aris/
     sudo mv -v /var/solr/data/usda_ars_aris/solr_9.x_config /var/solr/data/usda_ars_aris/conf
-  elif
-   echo "Drupal Search API Solr configuration was not found."
+  else
+    echo "Drupal Search API Solr configuration was not found."
   fi
   echo "Set file permissions for solr user:"
   sudo chown -R solr:solr /var/solr/
