@@ -122,14 +122,13 @@
         }
     },
     "extra": {
+        "composer-exit-on-patch-failure": true,
+        "patchLevel": {
+            "drupal/core": "-p2"
+        },    
         "patches": {
-            "drupal/redirect": {
-                "Fixing error when deleting custom group menu": "https://www.drupal.org/files/issues/2022-10-07/redirect-catch-exception-3314032-2.patch"
-            },
             "drupal/facets": {
-                "Fixing session error while rendering facets with ajax search": "https://www.drupal.org/files/issues/2024-11-21/3466281-7.patch"
-            },
-            "drupal/facets": {
+                "Fixing session error while rendering facets with ajax search": "https://www.drupal.org/files/issues/2024-11-21/3466281-7.patch",
                 "Error: Call to a member function supportsFeature() on null": "https://www.drupal.org/files/issues/2024-12-10/supportsfeature_error_3492866_1.patch"
             }
         },
