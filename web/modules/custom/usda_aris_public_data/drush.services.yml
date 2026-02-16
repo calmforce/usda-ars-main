@@ -3,3 +3,7 @@ services:
     class: Drupal\usda_aris_public_data\Commands\ArisCutoffCommands
     tags:
       - { name: drush.command }
+  usda_aris_public_data.drush_reseed_commands:
+    class: Drupal\usda_aris_public_data\Commands\UsdaArisPublicDataCommands
+    tags:
+      - { name: drush.command }
