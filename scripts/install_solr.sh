@@ -28,18 +28,18 @@ function uninstall_solr() {
     echo "Stop solr service using systemctl:"
     sudo systemctl stop solr.service
 
-     echo "Remove Solr starup script:"
-     sudo rm /etc/default/solr.in.sh
+    echo "Remove Solr starup script:"
+    sudo rm /etc/default/solr.in.sh
 
-     echo "Remove Solr home installation directory and symlink:"
-     sudo rm -vrf /opt/solr/
-     sudo rm -vrf /opt/solr-*
-   
-     echo "Remove Solr configuration, index data, and Solr core(s):"
-     sudo rm -vrf /var/solr/
+    echo "Remove Solr home installation directory and symlink:"
+    sudo rm -vrf /opt/solr/
+    sudo rm -vrf /opt/solr-*
 
-     echo "Remove Solr init.d executable:"
-     sudo rm -vrf /etc/init.d/solr
+    echo "Remove Solr configuration, index data, and Solr core(s):"
+    sudo rm -vrf /var/solr/
+
+    echo "Remove Solr init.d executable:"
+    sudo rm -vrf /etc/init.d/solr
   fi
 }
 
