@@ -269,19 +269,27 @@ class UsdaArisPublicDataCommands extends DrushCommands {
         $result = $query->execute();
 
         $batch = [];
+        $batch_no = 0;
 
         foreach ($result as $record) {
           $batch[] = $record->item_id;
           if (count($batch) >= $batch_size) {
-            // Load raw objects for the combined item IDs, then index those
-            // specific items. Use the number of actually indexed items
-            // returned by indexSpecificItems() for accurate reporting.
+            // Load raw objects for the combined item IDs, then index
+            // those specific items. Use the number of actually indexed
+            // items returned by indexSpecificItems() for accurate
+            // reporting.
             $objects = $index->loadItemsMultiple($batch);
             if (!empty($objects)) {
               $indexed_ids = $index->indexSpecificItems($objects);
-              $total_indexed += is_array($indexed_ids)
+              $indexed_in_batch = is_array($indexed_ids)
                 ? count($indexed_ids)
                 : 0;
+              $total_indexed += $indexed_in_batch;
+              $batch_no++;
+              $this->io()->writeln(
+                "Indexed {$indexed_in_batch} item(s) in batch {$batch_no} " .
+                "(cumulative {$total_indexed})"
+              );
             }
             $batch = [];
             if ($sleep_ms > 0) {
@@ -293,9 +301,15 @@ class UsdaArisPublicDataCommands extends DrushCommands {
           $objects = $index->loadItemsMultiple($batch);
           if (!empty($objects)) {
             $indexed_ids = $index->indexSpecificItems($objects);
-            $total_indexed += is_array($indexed_ids)
+            $indexed_in_batch = is_array($indexed_ids)
               ? count($indexed_ids)
               : 0;
+            $total_indexed += $indexed_in_batch;
+            $batch_no++;
+            $this->io()->writeln(
+              "Indexed {$indexed_in_batch} item(s) in batch {$batch_no} " .
+              "(cumulative {$total_indexed})"
+            );
           }
         }
       }
