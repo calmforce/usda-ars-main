@@ -319,9 +319,24 @@ class UsdaArisPublicDataCommands extends DrushCommands {
       }
     }
 
-    $elapsed = microtime(TRUE) - $start;
-    $elapsed_str = number_format($elapsed, 2);
-    $this->io()->success("Index '{$index_id}', datasource '{$datasource}': indexed {$total_indexed} item(s) in {$elapsed_str}s.");
+    // Format elapsed time. Round to whole seconds. If 60s or more, print
+    // hh:mm:ss. For shorter runs, print seconds with an 's' suffix.
+    $elapsed_seconds = (int) round(microtime(TRUE) - $start);
+    if ($elapsed_seconds >= 60) {
+      $hours = (int) floor($elapsed_seconds / 3600);
+      $minutes = (int) floor(($elapsed_seconds % 3600) / 60);
+      $seconds = $elapsed_seconds % 60;
+      $elapsed_str = sprintf('%02d:%02d:%02d', $hours, $minutes, $seconds);
+      $elapsed_suffix = '';
+    }
+    else {
+      $elapsed_str = (string) $elapsed_seconds;
+      $elapsed_suffix = 's';
+    }
+    $this->io()->success(
+      "Index '{$index_id}', datasource '{$datasource}': indexed " .
+      "{$total_indexed} item(s) in {$elapsed_str}{$elapsed_suffix}."
+    );
 
     return 0;
   }
