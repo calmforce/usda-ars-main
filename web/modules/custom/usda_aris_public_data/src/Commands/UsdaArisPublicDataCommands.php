@@ -117,8 +117,6 @@ class UsdaArisPublicDataCommands extends DrushCommands {
    *  --limit: Max number of items to index (0 = all). Default: 0
    *  --batch-size: Items per batch. Default: derive from the index option
    *    'cron_limit' (fallback 50)
-   *  --commit-every: Commit to Solr after N batches. Default: do not
-   *    override (use backend/UI defaults)
    *  --dry-run: If set, simulate the operations without making changes
    *  --no-confirm: If set, skip the confirmation prompt
    *  --sleep: Milliseconds to sleep between batches (throttle). Default: 0
@@ -134,7 +132,6 @@ class UsdaArisPublicDataCommands extends DrushCommands {
   public function indexDatasource(string $index_id, string $datasource, array $options = [
     'limit' => 0,
     'batch-size' => NULL,
-    'commit-every' => NULL,
     'dry-run' => FALSE,
     'no-confirm' => FALSE,
     'sleep' => 0,
@@ -172,7 +169,6 @@ class UsdaArisPublicDataCommands extends DrushCommands {
     $limit = (int) ($options['limit'] ?? 0);
     $opt_batch = $options['batch-size'] ?? NULL;
     $sleep_ms = (int) ($options['sleep'] ?? 0);
-    $commit_every = $options['commit-every'] ?? NULL; // null = use backend defaults
     $dry_run = (bool) ($options['dry-run'] ?? FALSE);
     $no_confirm = (bool) ($options['no-confirm'] ?? FALSE);
 
@@ -205,11 +201,7 @@ class UsdaArisPublicDataCommands extends DrushCommands {
     if ($limit > 0) {
       $this->io()->writeln("Limit: <info>{$limit}</info>");
     }
-    if ($commit_every !== NULL) {
-      $this->io()->writeln("Commit every N batches: <info>{$commit_every}</info>");
-    } else {
-      $this->io()->writeln('Commit cadence: <info>backend/UI defaults</info>');
-    }
+    $this->io()->writeln('Commit cadence: <info>backend/UI defaults</info>');
     // Informational note: actual deletion is performed via the backend's
     // deleteAllIndexItems(), which builds a safe query including index and
     // site hash. The following string is illustrative only.
@@ -231,13 +223,6 @@ class UsdaArisPublicDataCommands extends DrushCommands {
       try {
         // Use the backend API which handles index_id + site hash properly.
         $backend->deleteAllIndexItems($index, $datasource);
-        // Do not force commit unless user requested a cadence.
-        if ($commit_every !== NULL) {
-          // If commit_every == 0 we will commit only at the very end.
-          if ((int) $commit_every > 0) {
-            $backend->getSolrConnector()->commit();
-          }
-        }
         $this->io()->success(
           'Solr documents deleted for the specified datasource.'
         );
@@ -284,36 +269,33 @@ class UsdaArisPublicDataCommands extends DrushCommands {
         $result = $query->execute();
 
         $batch = [];
-        $batches_since_commit = 0;
-        $connector = $backend->getSolrConnector();
 
         foreach ($result as $record) {
           $batch[] = $record->item_id;
           if (count($batch) >= $batch_size) {
-            $index->indexItems($batch);
-            $total_indexed += count($batch);
-            $batch = [];
-            $batches_since_commit++;
-            if ($commit_every !== NULL) {
-              if ((int) $commit_every > 0 && $batches_since_commit >= (int) $commit_every) {
-                $connector->commit();
-                $batches_since_commit = 0;
-              }
+            // Load raw objects for the combined item IDs, then index those
+            // specific items. Use the number of actually indexed items
+            // returned by indexSpecificItems() for accurate reporting.
+            $objects = $index->loadItemsMultiple($batch);
+            if (!empty($objects)) {
+              $indexed_ids = $index->indexSpecificItems($objects);
+              $total_indexed += is_array($indexed_ids)
+                ? count($indexed_ids)
+                : 0;
             }
+            $batch = [];
             if ($sleep_ms > 0) {
               usleep($sleep_ms * 1000);
             }
           }
         }
         if (!empty($batch)) {
-          $index->indexItems($batch);
-          $total_indexed += count($batch);
-          $batches_since_commit++;
-        }
-        if ($commit_every !== NULL) {
-          // If user specified a cadence, ensure a final commit when 0 or leftover.
-          if ((int) $commit_every === 0 || $batches_since_commit > 0) {
-            $connector->commit();
+          $objects = $index->loadItemsMultiple($batch);
+          if (!empty($objects)) {
+            $indexed_ids = $index->indexSpecificItems($objects);
+            $total_indexed += is_array($indexed_ids)
+              ? count($indexed_ids)
+              : 0;
           }
         }
       }
