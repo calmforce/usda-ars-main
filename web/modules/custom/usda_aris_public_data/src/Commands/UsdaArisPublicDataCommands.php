@@ -192,7 +192,11 @@ class UsdaArisPublicDataCommands extends DrushCommands {
       ->execute()
       ->fetchField();
 
-    $delete_query = sprintf('search_api_index:"%s" AND search_api_datasource:"%s"', $index_id, $datasource);
+    $delete_query = sprintf(
+      'search_api_index:"%s" AND search_api_datasource:"%s"',
+      $index_id,
+      $datasource
+    );
 
     $this->io()->writeln("Index: <info>{$index_id}</info>");
     $this->io()->writeln("Datasource: <info>{$datasource}</info>");
@@ -206,7 +210,12 @@ class UsdaArisPublicDataCommands extends DrushCommands {
     } else {
       $this->io()->writeln('Commit cadence: <info>backend/UI defaults</info>');
     }
-    $this->io()->writeln("Solr delete-by-query: <comment>{$delete_query}</comment>");
+    // Informational note: actual deletion is performed via the backend's
+    // deleteAllIndexItems(), which builds a safe query including index and
+    // site hash. The following string is illustrative only.
+    $this->io()->writeln(
+      "Solr delete (illustrative query): <comment>{$delete_query}</comment>"
+    );
 
     if (!$no_confirm) {
       if (!$this->io()->confirm('Proceed with delete in Solr, DB status reset, and re-indexing for this datasource?')) {
@@ -215,21 +224,23 @@ class UsdaArisPublicDataCommands extends DrushCommands {
       }
     }
 
-    // Step A: Delete Solr docs by query.
+    // Step A: Delete Solr docs for this index + datasource via backend.
     if ($dry_run) {
       $this->io()->writeln('[DRY-RUN] Skipping Solr delete-by-query.');
     } else {
       try {
-        $connector = $backend->getSolrConnector();
-        $connector->deleteByQuery($delete_query);
+        // Use the backend API which handles index_id + site hash properly.
+        $backend->deleteAllIndexItems($index, $datasource);
         // Do not force commit unless user requested a cadence.
-        if ($commit_every !== NULL && (int) $commit_every === 0) {
-          // 0 means commit only at the end; do nothing now.
-        } elseif ($commit_every !== NULL) {
-          // Commit immediately after delete if user set a cadence.
-          $connector->commit();
+        if ($commit_every !== NULL) {
+          // If commit_every == 0 we will commit only at the very end.
+          if ((int) $commit_every > 0) {
+            $backend->getSolrConnector()->commit();
+          }
         }
-        $this->io()->success('Solr documents deleted for the specified datasource.');
+        $this->io()->success(
+          'Solr documents deleted for the specified datasource.'
+        );
       }
       catch (\Throwable $e) {
         $this->io()->error('Solr delete failed: ' . $e->getMessage());
