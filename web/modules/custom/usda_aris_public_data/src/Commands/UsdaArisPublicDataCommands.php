@@ -9,6 +9,11 @@ use Drupal\migrate\MigrateMessage;
 use Drupal\usda_aris_public_data\DrushEchoMigrateMessage;
 use Drupal\Core\StringTranslation\TranslationInterface;
 use Drupal\migrate\Plugin\MigrationInterface as CoreMigrationInterface;
+use Drupal\search_api\IndexInterface;
+use Drupal\search_api\Entity\Index as SearchApiIndex;
+use Drupal\search_api_solr\Plugin\search_api\backend\SearchApiSolrBackend;
+use Drupal\Core\Database\Connection;
+use Drupal;
 
 /**
  * Drush commands for USDA ARIS Public Data utilities.
@@ -16,7 +21,8 @@ use Drupal\migrate\Plugin\MigrationInterface as CoreMigrationInterface;
 class UsdaArisPublicDataCommands extends DrushCommands {
 
   /**
-   * Purge Search API items for a given index/datasource and reseed via migrations.
+   * Purge Search API items for a given index/datasource and reseed via
+   * migrations.
    *
    * Arguments:
    *  index_id: Search API index id (e.g., aris_public_data)
@@ -27,15 +33,17 @@ class UsdaArisPublicDataCommands extends DrushCommands {
    *  --update: Migration ID for update run (default: aris_people_update)
    *  --simulate: If set, simulate migration runs (no changes)
    *  --reset-idmap: If set, destroy the id map/messages tables for the
-   *    specified initial and update migrations before running them (schema will
-   *    be recreated automatically on import)
-   *  --reset-status: If set, reset the migration status to IDLE before running
-   *    (useful if a previous run left the migration in a busy state)
+   *    specified initial and update migrations before running them
+   *    (schema will be recreated automatically on import)
+   *  --reset-status: If set, reset the migration status to IDLE before
+   *    running (useful if a previous run left the migration in a busy
+   *    state)
    *  --feedback: Integer. Emit a progress line every N items (default: 50),
    *    similar to drush mim. Lower numbers are noisier.
    *
    * Example:
-   *  drush usda-aris:reseed-search-api aris_public_data aris:aris_people --initial=aris_people --update=aris_people_update
+   *  drush usda-aris:reseed-search-api aris_public_data aris:aris_people
+   *  --initial=aris_people --update=aris_people_update
    *
    * @command usda-aris:reseed-search-api
    * @aliases uarsa:reseed
@@ -95,6 +103,220 @@ class UsdaArisPublicDataCommands extends DrushCommands {
     $this->runMigration($initial, $simulate, $feedback_every);
     // Run update migration.
     $this->runMigration($update, $simulate, $feedback_every);
+  }
+
+  /**
+   * Delete Solr docs for a datasource, mark pending, and re-index only
+   * that datasource.
+   *
+   * Arguments:
+   *  index_id: Search API index id (matches search_api_item.index_id)
+   *  datasource: Datasource id (matches search_api_item.datasource)
+   *
+   * Options:
+   *  --limit: Max number of items to index (0 = all). Default: 0
+   *  --batch-size: Items per batch. Default: derive from the index option
+   *    'cron_limit' (fallback 50)
+   *  --commit-every: Commit to Solr after N batches. Default: do not
+   *    override (use backend/UI defaults)
+   *  --dry-run: If set, simulate the operations without making changes
+   *  --no-confirm: If set, skip the confirmation prompt
+   *  --sleep: Milliseconds to sleep between batches (throttle). Default: 0
+   *
+   * Example:
+   *  drush usda-aris:index-datasource aris_public_data aris:aris_reports
+   *  --limit=0
+   *
+   * @command usda-aris:index-datasource
+   * @aliases uarsa:index-ds
+   * @usage drush usda-aris:index-datasource <index_id> <datasource>
+   */
+  public function indexDatasource(string $index_id, string $datasource, array $options = [
+    'limit' => 0,
+    'batch-size' => NULL,
+    'commit-every' => NULL,
+    'dry-run' => FALSE,
+    'no-confirm' => FALSE,
+    'sleep' => 0,
+  ]) : int {
+    $start = microtime(TRUE);
+
+    // Load Search API index.
+    /** @var \Drupal\search_api\Entity\Index|null $index */
+    $index = SearchApiIndex::load($index_id);
+    if (!$index) {
+      $this->io()->error("Search API index not found: {$index_id}");
+      return 1;
+    }
+
+    // Ensure datasource exists on this index (do not restrict to a fixed set).
+    $datasource_plugin = $index->getDatasource($datasource);
+    if (!$datasource_plugin) {
+      $this->io()->error("Datasource '{$datasource}' is not configured on index '{$index_id}'.");
+      return 1;
+    }
+
+    // Ensure backend is Solr.
+    $server = $index->getServerInstance();
+    if (!$server) {
+      $this->io()->error("Index '{$index_id}' is not assigned to a Search API server.");
+      return 1;
+    }
+    $backend = $server->getBackend();
+    if (!$backend instanceof SearchApiSolrBackend) {
+      $this->io()->error('This command requires a Solr backend.');
+      return 1;
+    }
+
+    // Resolve options.
+    $limit = (int) ($options['limit'] ?? 0);
+    $opt_batch = $options['batch-size'] ?? NULL;
+    $sleep_ms = (int) ($options['sleep'] ?? 0);
+    $commit_every = $options['commit-every'] ?? NULL; // null = use backend defaults
+    $dry_run = (bool) ($options['dry-run'] ?? FALSE);
+    $no_confirm = (bool) ($options['no-confirm'] ?? FALSE);
+
+    // Derive batch size from index option 'cron_limit' if not passed.
+    $cron_limit = (int) ($index->getOption('cron_limit') ?? 0);
+    $batch_size = (int) ($opt_batch !== NULL ? $opt_batch : ($cron_limit > 0 ? $cron_limit : 50));
+    if ($batch_size < 1) {
+      $batch_size = 50;
+    }
+
+    // Preview counts.
+    $connection = \Drupal::database();
+    $count = (int) $connection->select('search_api_item', 's')
+      ->condition('index_id', $index_id)
+      ->condition('datasource', $datasource)
+      ->countQuery()
+      ->execute()
+      ->fetchField();
+
+    $delete_query = sprintf('search_api_index:"%s" AND search_api_datasource:"%s"', $index_id, $datasource);
+
+    $this->io()->writeln("Index: <info>{$index_id}</info>");
+    $this->io()->writeln("Datasource: <info>{$datasource}</info>");
+    $this->io()->writeln("Items in DB (search_api_item) for this datasource: <info>{$count}</info>");
+    $this->io()->writeln("Batch size: <info>{$batch_size}</info> (cron_limit derived unless overridden)");
+    if ($limit > 0) {
+      $this->io()->writeln("Limit: <info>{$limit}</info>");
+    }
+    if ($commit_every !== NULL) {
+      $this->io()->writeln("Commit every N batches: <info>{$commit_every}</info>");
+    } else {
+      $this->io()->writeln('Commit cadence: <info>backend/UI defaults</info>');
+    }
+    $this->io()->writeln("Solr delete-by-query: <comment>{$delete_query}</comment>");
+
+    if (!$no_confirm) {
+      if (!$this->io()->confirm('Proceed with delete in Solr, DB status reset, and re-indexing for this datasource?')) {
+        $this->io()->warning('Aborted by user.');
+        return 1;
+      }
+    }
+
+    // Step A: Delete Solr docs by query.
+    if ($dry_run) {
+      $this->io()->writeln('[DRY-RUN] Skipping Solr delete-by-query.');
+    } else {
+      try {
+        $connector = $backend->getSolrConnector();
+        $connector->deleteByQuery($delete_query);
+        // Do not force commit unless user requested a cadence.
+        if ($commit_every !== NULL && (int) $commit_every === 0) {
+          // 0 means commit only at the end; do nothing now.
+        } elseif ($commit_every !== NULL) {
+          // Commit immediately after delete if user set a cadence.
+          $connector->commit();
+        }
+        $this->io()->success('Solr documents deleted for the specified datasource.');
+      }
+      catch (\Throwable $e) {
+        $this->io()->error('Solr delete failed: ' . $e->getMessage());
+        return 1;
+      }
+    }
+
+    // Step B: Set status = 1 for all rows in this datasource.
+    if ($dry_run) {
+      $this->io()->writeln('[DRY-RUN] Skipping DB UPDATE of search_api_item.status.');
+    } else {
+      try {
+        $connection->update('search_api_item')
+          ->fields(['status' => 1])
+          ->condition('index_id', $index_id)
+          ->condition('datasource', $datasource)
+          ->execute();
+        $this->io()->success('search_api_item.status set to 1 for the specified datasource.');
+      }
+      catch (\Throwable $e) {
+        $this->io()->error('DB update failed: ' . $e->getMessage());
+        return 1;
+      }
+    }
+
+    // Step C: Re-index ALL items from this datasource (regardless of
+    // original status).
+    $total_indexed = 0;
+    if ($dry_run) {
+      $this->io()->writeln('[DRY-RUN] Skipping indexing.');
+    } else {
+      try {
+        $query = $connection->select('search_api_item', 's')
+          ->fields('s', ['item_id'])
+          ->condition('index_id', $index_id)
+          ->condition('datasource', $datasource)
+          ->orderBy('item_id', 'ASC');
+        if ($limit > 0) {
+          $query->range(0, $limit);
+        }
+        $result = $query->execute();
+
+        $batch = [];
+        $batches_since_commit = 0;
+        $connector = $backend->getSolrConnector();
+
+        foreach ($result as $record) {
+          $batch[] = $record->item_id;
+          if (count($batch) >= $batch_size) {
+            $index->indexItems($batch);
+            $total_indexed += count($batch);
+            $batch = [];
+            $batches_since_commit++;
+            if ($commit_every !== NULL) {
+              if ((int) $commit_every > 0 && $batches_since_commit >= (int) $commit_every) {
+                $connector->commit();
+                $batches_since_commit = 0;
+              }
+            }
+            if ($sleep_ms > 0) {
+              usleep($sleep_ms * 1000);
+            }
+          }
+        }
+        if (!empty($batch)) {
+          $index->indexItems($batch);
+          $total_indexed += count($batch);
+          $batches_since_commit++;
+        }
+        if ($commit_every !== NULL) {
+          // If user specified a cadence, ensure a final commit when 0 or leftover.
+          if ((int) $commit_every === 0 || $batches_since_commit > 0) {
+            $connector->commit();
+          }
+        }
+      }
+      catch (\Throwable $e) {
+        $this->io()->error('Indexing failed: ' . $e->getMessage());
+        return 1;
+      }
+    }
+
+    $elapsed = microtime(TRUE) - $start;
+    $elapsed_str = number_format($elapsed, 2);
+    $this->io()->success("Index '{$index_id}', datasource '{$datasource}': indexed {$total_indexed} item(s) in {$elapsed_str}s.");
+
+    return 0;
   }
 
   /**
