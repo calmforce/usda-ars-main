@@ -2,7 +2,7 @@ _core:
   default_config_hash: zzgpgFFYVnDh4Bu8k2ZNyNtoVeOOmmjTKvv41SWyRXo
 seckit_xss:
   csp:
-    checkbox: false
+    checkbox: true
     vendor-prefix:
       x: false
       webkit: false
@@ -14,27 +14,27 @@ seckit_xss:
     img-src: ''
     media-src: ''
     frame-src: ''
-    frame-ancestors: ''
+    frame-ancestors: "'self'"
     child-src: ''
     font-src: ''
     connect-src: ''
     report-uri: /report-csp-violation
-    upgrade-req: false
+    upgrade-req: true
     policy-uri: ''
   x_xss:
-    select: 0
+    select: 2
 seckit_csrf:
-  origin: false
-  origin_whitelist: ''
+  origin: true
+  origin_whitelist: 'https://dap.digitalgov.gov, https://www.google-analytics.com, https://www.googletagmanager.com, https://www.google-analytics.com'
 seckit_clickjacking:
   js_css_noscript: false
   noscript_message: 'Sorry, you need to enable JavaScript to visit this website.'
   x_frame: '1'
   x_frame_allow_from: ''
 seckit_ssl:
-  hsts: false
-  hsts_subdomains: false
-  hsts_max_age: 1000
+  hsts: true
+  hsts_subdomains: true
+  hsts_max_age: 31536000
   hsts_preload: false
 seckit_ct:
   expect_ct: false
@@ -47,6 +47,6 @@ seckit_fp:
 seckit_various:
   from_origin: false
   from_origin_destination: same
-  referrer_policy: false
-  referrer_policy_policy: no-referrer-when-downgrade
+  referrer_policy: true
+  referrer_policy_policy: no-referrer
   disable_autocomplete: false
