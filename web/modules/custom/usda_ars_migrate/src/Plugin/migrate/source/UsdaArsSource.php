@@ -331,7 +331,12 @@ abstract class UsdaArsSource extends SqlBase {
     $page_description = $properties['pageDescription']->dataNtext;
     // Three fields for the page presentation.
     $breadcrumb_label = $properties['breadcrumbLabel']->dataNvarchar;
-    $hide_title = $properties['hidePageTitle']->dataInt;
+    if (!empty($properties['hidePageTitle'])) {
+      $hide_title = $properties['hidePageTitle']->dataInt;
+    }
+    else {
+      $hide_title = 0;
+    }
     $archived = $properties['archiveOption']->dataInt;
     // Add non-empty to the Row.
     if (!empty($keywords)) {

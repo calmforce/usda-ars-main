@@ -71,10 +71,16 @@ class EntityUpdate implements ContainerInjectionInterface {
       $modecodes = [];
       foreach ($places as $place) {
         $group = $this->entityTypeManager->getStorage('group')->load($place['target_id']);
-        $modecode = $group->field_modecode->value;
-        $modecodes[] = implode('', explode('-', $modecode));
+        if (!empty($group)) {
+          $modecode = $group->field_modecode->value;
+          if (!empty($modecode)) {
+            $modecodes[] = implode('', explode('-', $modecode));
+          }
+        }
       }
-      $entity->set('field_places_modecodes', $modecodes);
+      if (!empty($modecodes)) {
+        $entity->set('field_places_modecodes', $modecodes);
+      }
     }
   }
 
