@@ -1,7 +1,0 @@
-adding:
-  dependencies:
-    config:
-      - search_api.server.aris_public_data
-  server: aris_public_data
-removing:
-  server: null
