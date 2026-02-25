@@ -14,17 +14,35 @@ set -e
 version='9.10.1'
 
 function main() {
-  uninstall_solr
-  install_java
-  make_solr_tmp
-  download_solr
-  install_solr
-  # create_solr_core # The manually_create_solr_core must be disabled.
-  manually_create_solr_core # The create_solr_core function call must disabled. This the default for now.
+  if [[ -z $1 ]] || [[ $1 == 'help' ]]; then
+    echo "Usage options:"
+    echo "Enter: '$0 install' to install solr.  "
+    echo "Enter: '$0 install create-core solr_core_name' to install solr and create a Solr core with a name of solr_core_name."
+    echo "Enter: '$0 create-core solr_core_name' to create a Solr core with the name of solr_core_name and skip the Solr installation."
+    echo "Enter: '$0 uninstall' to uninstall Solr and delete the Solr core(s)." 
+  fi 
+
+  if [[ $1 == 'uninstall' ]]; then
+    uninstall_solr "$@"
+  fi
+
+  if [[ $1 == 'install' ]] && [[ $2 == '' ]]; then
+    install_java "$@"
+    make_solr_tmp "$@"
+    download_solr "$@"
+    install_solr "$@"
+  fi
+
+  # create_solr_core "$@" # The manually_create_solr_core must be disabled to use.
+
+  # manually_create_solr_core # The create_solr_core function call must disabled. This the default for now.
+  if [[ $1 == "create-core" ]] && [[ -n $2 ]]; then
+    manually_create_solr_core "$@"
+  fi
 }
 
 function uninstall_solr() {
-  if [ -f /etc/init.d/solr ]; then
+  if [[ -f /etc/init.d/solr ]]; then
     echo "Stop solr service using systemctl:"
     sudo systemctl stop solr.service
 
@@ -50,14 +68,14 @@ function install_java() {
 
 function make_solr_tmp() {
   echo "Create ~ ${HOME}/solr/ directory for download if it does not exist."
-  if [ ! -d "${HOME}/solr/" ]; then 
+  if [[ ! -d "${HOME}/solr/" ]]; then 
     mkdir -p "${HOME}/solr/"
   fi
 }
 
 function download_solr() {
   echo "Download Apache Solr:"
-  if [ ! -f "${HOME}/solr/solr-${version}.tgz" ]; then
+  if [[ ! -f "${HOME}/solr/solr-${version}.tgz" ]]; then
     curl -L -o "${HOME}/solr/solr-${version}.tgz" "https://www.apache.org/dyn/closer.lua/solr/solr/${version}/solr-${version}.tgz?action=download"
   fi
 
@@ -100,21 +118,33 @@ function create_solr_core() {
 }
 
 function manually_create_solr_core() {
-  echo "Create Solr Core for ARS:"
-  sudo -u solr /opt/solr/bin/solr create_core -c usda_ars_aris
+  echo "Create Solr Core $2:"
+  sudo -u solr /opt/solr/bin/solr create_core -c "$2"
 
-  if [ -d /var/www/html/ars.usda.gov/solr_9.x_config ]; then  
-    echo "Move aside the automatically created configuration:"
-    sudo mv /var/solr/data/usda_ars_aris/conf /var/solr/data/usda_ars_aris/conf_orig
- 
+  echo "Move aside the automatically created configuration:"
+  sudo mv "/var/solr/data/${2}/conf" "/var/solr/data/${2}/conf_orig"
+
+  if [[ -d /var/www/html/ars.usda.gov/solr_9.x_config ]]; then 
     echo "Copy Search API configuration from Drupal project:"
-    sudo cp -vrf /var/www/html/ars.usda.gov/solr_9.x_config /var/solr/data/usda_ars_aris/
-    sudo mv -v /var/solr/data/usda_ars_aris/solr_9.x_config /var/solr/data/usda_ars_aris/conf
+    sudo cp -vrf /var/www/html/ars.usda.gov/solr_9.x_config "/var/solr/data/${1}/"
+    sudo mv -v "/var/solr/data/${2}/solr_9.x_config" "/var/solr/data/${2}/conf"
+  elif [[ ! -d /var/www/html/ars.usda.gov/solr_9.x_config ]]; then
+    echo "Clone ars.usda.gov project into ~/tmp/ directory:"
+    mkdir -p ~/tmp/
+    git clone git@github.com:USDA-REE-ARS/ars.usda.gov.git ~/tmp/ars.usda.gov
+    git -C ~/tmp/ars.usda.gov/ checkout staging
+
+    echo "Copy Search API configuration from temporary Drupal project:"
+    sudo cp -vrf ~/tmp/ars.usda.gov/solr_9.x_config "/var/solr/data/${2}/"
+    sudo mv -v "/var/solr/data/${1}/solr_9.x_config" "/var/solr/data/${2}/conf"
   else
-    echo "Drupal Search API Solr configuration was not found. Please copy Drupal Search API to /var/www/html/ars.usda.gov/solr_9.x_config and run this function again."
+    echo "Drupal Search API Solr configuration was not found. Please copy Drupal Search API into place and run this function again."
   fi
+
   echo "Set file permissions for solr user:"
   sudo chown -R solr:solr /var/solr/
+
+  # @todo restart solr or peform a core reload? 
 }
 
-main
+main "$@"
