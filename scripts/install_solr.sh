@@ -84,11 +84,11 @@ function install_solr() {
   # As of version 9.8.0 the configuration library is disable by default: 
   # https://www.drupal.org/project/search_api_solr/issues/3508084#comment-15997388
   # We enable it in the Solr provided startup script for Drupal Search API.
-  # Be careful the line is not added twice, duplicated, or was not appended to the solr.in.sh.
+  # Be careful that library configuration line was not added twice, duplicated, or was not appended to the solr.in.sh.
   echo "Enable config.lib:"
   sudo echo 'SOLR_OPTS="$SOLR_OPTS -Dsolr.config.lib.enabled=true"' | sudo tee --append /etc/default/solr.in.sh
   sudo echo 'SOLR_MODULES="extraction,langid,ltr,analysis-extras"' sudo tee -a /etc/default/solr.in.sh
-  # We should probably change the IP to an IP that is only available on the VPN for SOLR_JETTY_HOST value.
+  # For hardening, change the IP to an IP that is only available on the VPN for SOLR_JETTY_HOST value.
   sudo echo 'SOLR_JETTY_HOST="0.0.0.0"' | sudo tee -a /etc/default/solr.in.sh
 
   echo "Restart Solr using systemctl:"
