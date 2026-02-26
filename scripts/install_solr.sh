@@ -16,48 +16,43 @@ version='9.10.1'
 function main() {
   if [[ -z $1 ]] || [[ $1 == 'help' ]]; then
     echo "Usage options:"
-    echo "Enter: '$0 install' to install solr.  "
-    echo "Enter: '$0 install create-core solr_core_name' to install solr and create a Solr core with a name of solr_core_name."
-    echo "Enter: '$0 create-core solr_core_name' to create a Solr core with the name of solr_core_name and skip the Solr installation."
-    echo "Enter: '$0 uninstall' to uninstall Solr and delete the Solr core(s)." 
-  fi 
-
-  if [[ $1 == 'uninstall' ]]; then
-    uninstall_solr "$@"
+    echo "Enter: '$0 install-solr' to install Apache Solr. "
+    echo "Enter: '$0 install-solr create-drupal-solr-core solr_core_name' to install Solr and create a Solr core with a name of solr_core_name."
+    echo "Enter: '$0 install-solr create-solr-core solr_core_name' to install Solr and create a Solr core with a name of solr_core_name."
+    echo "Enter: '$0 create-drupal-solr-core solr_core_name' to create a Solr core with the name of solr_core_name, import Drupal Search API configuration and skip the Solr installation."
+    echo "Enter: '$0 create-solr-core solr_core_name' to create a Solr core with the name of solr_core_name and skip the Solr installation."
+   # todo create option to delete a solr core. 
+    echo "Enter: '$0 delete-core solr_core_name'"
+    echo "Enter: '$0 uninstall-solr' to uninstall Solr and delete all Solr core(s)."
   fi
 
-  if [[ $1 == 'install' ]] && [[ $2 == '' ]]; then
+  if [[ $1 == 'install-solr' ]]; then
     install_java "$@"
     make_solr_tmp "$@"
     download_solr "$@"
     install_solr "$@"
+
+    if [[ $2 == 'create-solr-core' ]] && [[ -n $3 ]]; then
+      create_solr_core "$@"
+    elif [[ $2 == 'create-drupal-solr-core' ]]  && [[ -n $3 ]]; then
+      create_drupal_solr_core "$@"
+    fi
   fi
 
-  # create_solr_core "$@" # The manually_create_solr_core must be disabled to use.
-
-  # manually_create_solr_core # The create_solr_core function call must disabled. This the default for now.
-  if [[ $1 == "create-core" ]] && [[ -n $2 ]]; then
-    manually_create_solr_core "$@"
+  if [[ $1 == 'create-solr-core' ]] && [[ -n $2 ]]; then
+    create_solr_core "$@"
   fi
-}
 
-function uninstall_solr() {
-  if [[ -f /etc/init.d/solr ]]; then
-    echo "Stop solr service using systemctl:"
-    sudo systemctl stop solr.service
+  if [[ $1 == 'create-drupal-solr-core' ]] && [[ -n $2 ]]; then
+    create_drupal_solr_core "$@"
+  fi
 
-    echo "Remove Solr starup script:"
-    sudo rm /etc/default/solr.in.sh
+  if [[ $1 == 'delete-core' ]] && [[ -n $2 ]]; then
+    delete_core "$@"
+  fi
 
-    echo "Remove Solr home installation directory and symlink:"
-    sudo rm -vrf /opt/solr/
-    sudo rm -vrf /opt/solr-*
-
-    echo "Remove Solr configuration, index data, and Solr core(s):"
-    sudo rm -vrf /var/solr/
-
-    echo "Remove Solr init.d executable:"
-    sudo rm -vrf /etc/init.d/solr
+  if [[ $1 == 'uninstall-solr' ]]; then
+    uninstall_solr "$@"
   fi
 }
 
@@ -67,7 +62,7 @@ function install_java() {
 }
 
 function make_solr_tmp() {
-  echo "Create ~ ${HOME}/solr/ directory for download if it does not exist."
+  echo "Create ${HOME}/solr/ directory for download if it does not exist."
   if [[ ! -d "${HOME}/solr/" ]]; then 
     mkdir -p "${HOME}/solr/"
   fi
@@ -105,46 +100,67 @@ function install_solr() {
 }
 
 function create_solr_core() {
+  local core_name="${2}"
   echo "Copy Search API configuration from Drupal project:"
-  sudo  mkdir /opt/solr/ars-aris-conf/
-  sudo cp -vrf /var/www/html/ars.usda.gov/solr_9.x_config/ /opt/solr/ars-aris-conf/
-  sudo mv -v /opt/solr/ars-aris-conf/solr_9.x_config /opt/solr/ars-aris-conf/conf
-
-  echo "Set file permissions for solr user:"
-  sudo chown -vR solr:solr /var/solr/
-
-  echo "Create Solr Core for ARS:"
-  sudo -u solr /opt/solr/bin/solr create_core -c usda_ars_aris -d /opt/solr/ars-aris-conf -n usda_ars_aris
+  sudo -u solr /opt/solr/bin/solr create -c "$core_name"
+  set_solr_file_permissions
 }
 
-function manually_create_solr_core() {
-  echo "Create Solr Core $2:"
-  sudo -u solr /opt/solr/bin/solr create_core -c "$2"
+function create_drupal_solr_core() {
+  local core_name="${2}"
+  if [[ -d $USER/solr_9.x_config ]]; then
+    echo "Create Solr Core $core_name and import Drupal Search API configuration:"
+    sudo --user="solr" /opt/solr/bin/solr create --name="$core_name"
 
-  echo "Move aside the automatically created configuration:"
-  sudo mv "/var/solr/data/${2}/conf" "/var/solr/data/${2}/conf_orig"
+    echo "Move aside the automatically created configuration:"
+    sudo mv "/var/solr/data/$core_name/conf" "/var/solr/data/$core_name/conf_orig"
 
-  if [[ -d /var/www/html/ars.usda.gov/solr_9.x_config ]]; then 
-    echo "Copy Search API configuration from Drupal project:"
-    sudo cp -vrf /var/www/html/ars.usda.gov/solr_9.x_config "/var/solr/data/${1}/"
-    sudo mv -v "/var/solr/data/${2}/solr_9.x_config" "/var/solr/data/${2}/conf"
-  elif [[ ! -d /var/www/html/ars.usda.gov/solr_9.x_config ]]; then
-    echo "Clone ars.usda.gov project into ~/tmp/ directory:"
-    mkdir -p ~/tmp/
-    git clone git@github.com:USDA-REE-ARS/ars.usda.gov.git ~/tmp/ars.usda.gov
-    git -C ~/tmp/ars.usda.gov/ checkout staging
+    echo "Copy Search API Drupal configuration from $HOME/solr_9.x_config:"
+    sudo cp -vrf "$USER/solr_9.x_config" "/var/solr/data/${core_name}/"
+    sudo mv -v "/var/solr/data/${core_name}/solr_9.x_config" "/var/solr/data/${core_name}/conf"   
 
-    echo "Copy Search API configuration from temporary Drupal project:"
-    sudo cp -vrf ~/tmp/ars.usda.gov/solr_9.x_config "/var/solr/data/${2}/"
-    sudo mv -v "/var/solr/data/${1}/solr_9.x_config" "/var/solr/data/${2}/conf"
+    echo "Create Solr Core $core_name:"
+    sudo --user="solr" /opt/solr/bin/solr create --name="$core_name"
+    set_solr_file_permissions
   else
-    echo "Drupal Search API Solr configuration was not found. Please copy Drupal Search API into place and run this function again."
+    echo "Missing Configuration"
+    echo "Drupal Search API Solr configuration was not found."
+    echo "Please copy configuration directory to $HOME/solr_9.x_config and run $0 create_core $core_name."
   fi
 
+  echo "Restart Solr using systemctl:"
+  sudo systemctl restart solr.service
+}
+
+function delete_core() {
+  local core_name="${2}"
+  echo "Remove $core_name Solr Core:"
+  sudo --user="solr" /opt/solr/bin/solr delete --name="$core_name"
+}
+
+function uninstall_solr() {
+  if [[ -f /etc/init.d/solr ]]; then
+    echo "Stop solr service using systemctl:"
+    sudo systemctl stop solr.service
+
+    echo "Remove Solr starup script:"
+    sudo rm /etc/default/solr.in.sh
+
+    echo "Remove Solr home installation directory and symlink:"
+    sudo rm -vrf /opt/solr/
+    sudo rm -vrf /opt/solr-*
+
+    echo "Remove Solr configuration, index data, and Solr core(s):"
+    sudo rm -vrf /var/solr/
+
+    echo "Remove Solr init.d executable:"
+    sudo rm -vrf /etc/init.d/solr
+  fi
+}
+
+function set_solr_file_permissions() {
   echo "Set file permissions for solr user:"
   sudo chown -R solr:solr /var/solr/
-
-  # @todo restart solr or peform a core reload? 
 }
 
 main "$@"
