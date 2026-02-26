@@ -14,6 +14,7 @@ set -e
 version='9.10.1'
 
 function main() {
+  # Function calls depending on standard input.
   if [[ -z $1 ]] || [[ $1 == 'help' ]]; then
     echo "Usage options:"
     echo "Enter: '$0 install-solr' to install Apache Solr. "
@@ -27,27 +28,18 @@ function main() {
   fi
 
   if [[ $1 == 'install-solr' ]]; then
-    install_java "$@"
-    make_solr_tmp "$@"
-    download_solr "$@"
     install_solr "$@"
-
-    if [[ $2 == 'create-solr-core' ]] && [[ -n $3 ]]; then
-      create_solr_core "$@"
-    elif [[ $2 == 'create-drupal-solr-core' ]]  && [[ -n $3 ]]; then
-      create_drupal_solr_core "$@"
-    fi
   fi
 
-  if [[ $1 == 'create-solr-core' ]] && [[ -n $2 ]]; then
+  if [[ $1 == 'create-solr-core' ]] || [[ $2 == 'create-solr-core' ]]; then
     create_solr_core "$@"
   fi
 
-  if [[ $1 == 'create-drupal-solr-core' ]] && [[ -n $2 ]]; then
+  if [[ $1 == 'create-drupal-solr-core' ]] || [[ $2 == 'create-drupal-solr-core' ]]; then
     create_drupal_solr_core "$@"
   fi
 
-  if [[ $1 == 'delete-core' ]] && [[ -n $2 ]]; then
+  if [[ $1 == 'delete-core' ]]; then
     delete_core "$@"
   fi
 
@@ -82,6 +74,10 @@ function download_solr() {
 }
 
 function install_solr() {
+  install_java "$@"
+  make_solr_tmp "$@"
+  download_solr "$@"
+
   echo "Execute Solr installation script as root user:"
   sudo -u root "${HOME}/solr/solr-${version}/bin/install_solr_service.sh" "${HOME}/solr/solr-${version}.tgz"
 
@@ -100,15 +96,32 @@ function install_solr() {
 }
 
 function create_solr_core() {
-  local core_name="${2}"
-  echo "Copy Search API configuration from Drupal project:"
+  if [[ $1 == 'install-solr' ]] && [[ $2 == 'create-solr-core' ]] && [[ -n $3 ]]; then
+    local core_name="${3}"
+  elif [[ $1 == 'create-solr-core' ]] && [[ -n $2  ]]; then
+    local core_name="${2}"
+  else
+    echo "Error: Core name was not provided."
+    echo "Please execute: '$0 create-solr-core solr_core_name'. to install Solr core."
+    exit 1
+  fi
+
   sudo -u solr /opt/solr/bin/solr create -c "$core_name"
   set_solr_file_permissions
 }
 
 function create_drupal_solr_core() {
-  local core_name="${2}"
-  if [[ -d $USER/solr_9.x_config ]]; then
+  if [[ $1 == 'install-solr' ]] && [[ $2 == 'create-drupal-solr-core' ]] && [[ -n $3 ]]; then
+    local core_name="${3}"
+  elif [[ $1 == 'create-drupal-solr-core' ]] && [[ -n $2  ]]; then
+    local core_name="${2}"
+  else
+    echo "Error: Core name was not provided."
+    echo "Please execute: '$0 create-drupal-solr-core solr_core_name'. to install Solr core for Drupal."
+    exit 1
+  fi
+
+  if [[ -d $HOME/solr_9.x_config ]]; then
     echo "Create Solr Core $core_name and import Drupal Search API configuration:"
     sudo --user="solr" /opt/solr/bin/solr create --name="$core_name"
 
@@ -116,24 +129,28 @@ function create_drupal_solr_core() {
     sudo mv "/var/solr/data/$core_name/conf" "/var/solr/data/$core_name/conf_orig"
 
     echo "Copy Search API Drupal configuration from $HOME/solr_9.x_config:"
-    sudo cp -vrf "$USER/solr_9.x_config" "/var/solr/data/${core_name}/"
-    sudo mv -v "/var/solr/data/${core_name}/solr_9.x_config" "/var/solr/data/${core_name}/conf"   
+    sudo cp -vrf "$HOME/solr_9.x_config" "/var/solr/data/${core_name}/"
+    sudo mv -v "/var/solr/data/$core_name/solr_9.x_config" "/var/solr/data/$core_name/conf"
 
-    echo "Create Solr Core $core_name:"
-    sudo --user="solr" /opt/solr/bin/solr create --name="$core_name"
     set_solr_file_permissions
+
+    echo "Restart Solr using systemctl:"
+    sudo systemctl restart solr.service
   else
     echo "Missing Configuration"
     echo "Drupal Search API Solr configuration was not found."
-    echo "Please copy configuration directory to $HOME/solr_9.x_config and run $0 create_core $core_name."
+    echo "Copy configuration directory to $HOME/solr_9.x_config and run $0 create-drupal-solr-core $core_name."
+    exit 1
   fi
-
-  echo "Restart Solr using systemctl:"
-  sudo systemctl restart solr.service
 }
 
 function delete_core() {
-  local core_name="${2}"
+  if [[ -n $2 ]]; then
+    local core_name="${2}"
+  else
+    echo "Core name not provided."
+    exit 1
+  fi
   echo "Remove $core_name Solr Core:"
   sudo --user="solr" /opt/solr/bin/solr delete --name="$core_name"
 }
@@ -155,12 +172,16 @@ function uninstall_solr() {
 
     echo "Remove Solr init.d executable:"
     sudo rm -vrf /etc/init.d/solr
+    
+    echo "OK Done"
   fi
 }
 
 function set_solr_file_permissions() {
   echo "Set file permissions for solr user:"
   sudo chown -R solr:solr /var/solr/
+  echo "Okay done."
+  exit 0
 }
 
 main "$@"
