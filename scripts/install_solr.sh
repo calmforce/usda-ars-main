@@ -22,7 +22,6 @@ function main() {
     echo "Enter: '$0 install-solr create-solr-core solr_core_name' to install Solr and create a Solr core with a name of solr_core_name."
     echo "Enter: '$0 create-drupal-solr-core solr_core_name' to create a Solr core with the name of solr_core_name, import Drupal Search API configuration and skip the Solr installation."
     echo "Enter: '$0 create-solr-core solr_core_name' to create a Solr core with the name of solr_core_name and skip the Solr installation."
-   # todo create option to delete a solr core. 
     echo "Enter: '$0 delete-core solr_core_name'"
     echo "Enter: '$0 uninstall-solr' to uninstall Solr and delete all Solr core(s)."
   fi
