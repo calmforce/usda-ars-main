@@ -1,7 +1,17 @@
 {
-    "_hash": "e1addbdb3675464cbcd9f09f80c217fe9b7e4ae8b6fa5c476a3a222e078b2486",
+    "_hash": "9509d617f466e6b2e30dc98fd2aa33d681d68711d1ad770b2467875f4794aacc",
     "patches": {
         "drupal/facets": [
+            {
+                "package": "drupal/facets",
+                "description": "Fixing session error while rendering facets with ajax search",
+                "url": "https://www.drupal.org/files/issues/2024-11-21/3466281-7.patch",
+                "sha256": "ec369a06ed76dcbe61626437e88e9892430d6a5213fbab49e8761d99cf7dde48",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            },
             {
                 "package": "drupal/facets",
                 "description": "Error: Call to a member function supportsFeature() on null",

@@ -41,7 +41,7 @@ backend_config:
   environment: default
   connector: standard
   connector_config:
-    scheme: http
+    scheme: https
     host: solr-staging-webteam.ars.usda.gov
     port: 443
     path: /

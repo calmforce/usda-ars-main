@@ -78,24 +78,32 @@ class UsdaArsTopSiteOfficePages extends UsdaArsSource {
       $row->setSourceProperty('datetime', $timestamp);
       $node_id = $row->getSourceProperty('nodeId');
       $properties = $this->umbracoDbQueryService->getNodeProperties($node_id);
-      $body = $properties['bodyText']->dataNtext;
-      $htmlCode = $properties['htmlCode']->dataNtext;
-      if (!empty($body)) {
-        $row->setSourceProperty('body', $body);
+      if(!empty($properties['bodyText'])) {
+        $body = $properties['bodyText']->dataNtext;
+        if (!empty($body)) {
+          $row->setSourceProperty('body', $body);
+        }
       }
-      $row->setSourceProperty('htmlCode', $htmlCode);
-      $mode_code = $properties['modeCode']->dataNvarchar;
-      if (empty($mode_code)) {
-        $mode_code = $this->lookUpModeCode((int) $node_id);
+      if (!empty($properties['htmlCode'])) {
+        $htmlCode = $properties['htmlCode']->dataNtext;
+        $row->setSourceProperty('htmlCode', $htmlCode);
       }
       // Node URL, if set.
       $node_url = $properties['umbracoUrlName']->dataNvarchar;
       if (!empty($node_url)) {
         $row->setSourceProperty('node_url', $node_url);
       }
-      $np_code = $properties['npCode']->dataNvarchar;
-      if (!empty($np_code)) {
-        $row->setSourceProperty('np_code', $np_code);
+      if (!empty($properties['npCode'])) {
+        $np_code = $properties['npCode']->dataNvarchar;
+        if (!empty($np_code)) {
+          $row->setSourceProperty('np_code', $np_code);
+        }
+      }
+      if (!empty($properties['modeCode'])) {
+        $mode_code = $properties['modeCode']->dataNvarchar;
+      }
+      if (empty($mode_code)) {
+        $mode_code = $this->lookUpModeCode((int) $node_id);
       }
       if (!empty($mode_code)) {
         $row->setSourceProperty('modeCode', $mode_code);

@@ -16,6 +16,4 @@ theme: {  }
 complete_list:
   - search_api.server.aris_public_data
   - search_api.server.usda_ars_solr
-partial_list:
-  - search_api.server.aris_public_data
-  - search_api.server.usda_ars_solr
+partial_list: {  }

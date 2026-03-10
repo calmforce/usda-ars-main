@@ -125,7 +125,7 @@
         "composer-exit-on-patch-failure": true,
         "patchLevel": {
             "drupal/core": "-p2"
-        },    
+        },
         "patches": {
             "drupal/facets": {
                 "Fixing session error while rendering facets with ajax search": "https://www.drupal.org/files/issues/2024-11-21/3466281-7.patch",

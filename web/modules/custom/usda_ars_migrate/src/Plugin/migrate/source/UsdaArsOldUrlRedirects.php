@@ -101,6 +101,7 @@ class UsdaArsOldUrlRedirects extends UsdaArsSource {
    */
   public function getYield($it) {
     foreach ($it as $row) {
+      $row['oldUrls'] = trim($row['oldUrls'], "/ \r\t\v\0");
       if (empty($row['oldUrls'])) {
         continue;
       }
@@ -122,7 +123,11 @@ class UsdaArsOldUrlRedirects extends UsdaArsSource {
         else {
           $path = $oldUrl;
         }
-        $new_row['source_path'] = trim($path, "/ \n\r\t\v\0");
+        $path = trim($path, "/ \n\r\t\v\0");
+        if (empty($path)) {
+          continue;
+        }
+        $new_row['source_path'] = $path;
         yield ($new_row);
       }
     }
