@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+
+# This file is designed to perform incremental migrations as a scheduled cron job.
+
+set -e
+
+function main() {
+  migrate_help "$@"
+  migrate_install "$@"
+  migrate_import "$@"
+  migrate_uninstall "$@"
+}
+
+function migrate_help() {
+  if [[ -n $1 ]] || [[ $1 == '--help' ]] || [[ $1 == 'help' ]]; then
+    echo "Enter '$0 install' to install the incremental migration crontjob in '/etc/cron.d/migrate_incremental'." 
+    echo "Enter '$0 import' to execute the migration cron job."
+    echo "Enter '$0 uninstall' to remove the cronjob."
+  fi
+}
+
+function migrate_install() {
+  if [[ $1 == 'install' ]]; then
+    echo "Installing daily migrate cron job to /etc/cron.d/migrate_incremental"
+    local cronjob='0 3 * * * root bash /var/www/html/ars.usda.gov/scripts/migrate_incremental.sh';
+    sudo printf "%s\n" "$cronjob" | sudo tee /etc/cron.d/migrate_incremental
+  fi
+}
+
+function migrate_import() {
+  if [[ $1 == 'import' ]]; then
+    echo "Importing people:"
+    /var/www/html/ars.usda.gov/vendor/bin/drush migrate:import aris_people_update
+
+    echo "Importing projects:"
+    /var/www/html/ars.usda.gov/vendor/bin/drush migrate:import aris_projects_update
+
+    echo "Importing publications:"
+    /var/www/html/ars.usda.gov/vendor/bin/drush migrate:import aris_pubs_update
+  fi
+}
+
+function migrate_uninstall() {
+  if [[ $1 == 'uninstall' ]]; then
+    sudo rm /etc/cron.d/migrate_incremental
+  fi
+}
+
+main "$@"
