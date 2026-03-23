@@ -12,10 +12,10 @@ function main() {
 }
 
 function migrate_help() {
-  if [[ -n $1 ]] || [[ $1 == '--help' ]] || [[ $1 == 'help' ]]; then
-    echo "Enter '$0 install' to install the incremental migration crontjob in '/etc/cron.d/migrate_incremental'." 
-    echo "Enter '$0 import' to execute the migration cron job."
-    echo "Enter '$0 uninstall' to remove the cronjob."
+  if [[ ! -n $1 ]] || [[ $1 == '--help' ]] || [[ $1 == 'help' ]]; then
+    echo "Enter command '$0 install' to install the incremental migration crontjob in '/etc/cron.d/migrate_incremental'." 
+    echo "Enter command '$0 import' to execute the migration cron job."
+    echo "Enter command '$0 uninstall' to remove the cronjob."
   fi
 }
 
