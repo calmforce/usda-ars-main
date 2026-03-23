@@ -13,17 +13,17 @@ function main() {
 
 function migrate_help() {
   if [[ ! -n $1 ]] || [[ $1 == '--help' ]] || [[ $1 == 'help' ]]; then
-    echo "Enter command '$0 install' to install the incremental migration crontjob in '/etc/cron.d/migrate_incrementals'." 
+    echo "Enter command '$0 install' to install the incremental migration cron job in '/etc/cron.d/migrate_incrementals'." 
     echo "Enter command '$0 import' to execute the migration cron job."
-    echo "Enter command '$0 uninstall' to remove the cronjob."
+    echo "Enter command '$0 uninstall' to remove the cron job."
   fi
 }
 
 function migrate_install() {
   if [[ $1 == 'install' ]]; then
     echo "Installing daily migrate cron job to /etc/cron.d/migrate_incremental:"
-    local cronjob='0 3 * * * root bash /app/ars.usda.gov/scripts/migrate_incrementals.sh import';
-    sudo printf "%s\n" "$cronjob" | sudo tee /etc/cron.d/migrate_incrementals
+    local cron_job='0 3 * * * root bash /app/ars.usda.gov/scripts/migrate_incrementals.sh import';
+    sudo printf "%s\n" "$cron_job" | sudo tee /etc/cron.d/migrate_incrementals
   fi
 }
 
