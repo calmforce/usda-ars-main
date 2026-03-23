@@ -21,7 +21,7 @@ function migrate_help() {
 
 function migrate_install() {
   if [[ $1 == 'install' ]]; then
-    echo "Installing daily migrate cron job to /etc/cron.d/migrate_incremental"
+    echo "Installing daily migrate cron job to /etc/cron.d/migrate_incremental:"
     local cronjob='0 3 * * * root bash /app/ars.usda.gov/scripts/migrate_incrementals.sh import';
     sudo printf "%s\n" "$cronjob" | sudo tee /etc/cron.d/migrate_incrementals
   fi
@@ -42,7 +42,8 @@ function migrate_import() {
 
 function migrate_uninstall() {
   if [[ $1 == 'uninstall' ]]; then
-    sudo rm /etc/cron.d/migrate_incrementals
+    echo "Uninstalling migrate_increments cron job:"
+    sudo rm -v /etc/cron.d/migrate_incrementals
   fi
 }
 
