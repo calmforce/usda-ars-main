@@ -22,7 +22,7 @@ function migrate_help() {
 function migrate_install() {
   if [[ $1 == 'install' ]]; then
     echo "Installing daily migrate cron job to /etc/cron.d/migrate_incremental"
-    local cronjob='0 3 * * * root bash /var/www/html/ars.usda.gov/scripts/migrate_incremental.sh';
+    local cronjob='0 3 * * * root bash /app/ars.usda.gov/scripts/migrate_incremental.sh';
     sudo printf "%s\n" "$cronjob" | sudo tee /etc/cron.d/migrate_incremental
   fi
 }
@@ -30,13 +30,13 @@ function migrate_install() {
 function migrate_import() {
   if [[ $1 == 'import' ]]; then
     echo "Importing people:"
-    /var/www/html/ars.usda.gov/vendor/bin/drush migrate:import aris_people_update
+    /app/ars.usda.gov/vendor/bin/drush migrate:import aris_people_update
 
     echo "Importing projects:"
-    /var/www/html/ars.usda.gov/vendor/bin/drush migrate:import aris_projects_update
+    /app/html/ars.usda.gov/vendor/bin/drush migrate:import aris_projects_update
 
     echo "Importing publications:"
-    /var/www/html/ars.usda.gov/vendor/bin/drush migrate:import aris_pubs_update
+    /app/html/ars.usda.gov/vendor/bin/drush migrate:import aris_pubs_update
   fi
 }
 
