@@ -13,7 +13,7 @@ function main() {
 
 function migrate_help() {
   if [[ ! -n $1 ]] || [[ $1 == '--help' ]] || [[ $1 == 'help' ]]; then
-    echo "Enter command '$0 install' to install the incremental migration crontjob in '/etc/cron.d/migrate_incremental'." 
+    echo "Enter command '$0 install' to install the incremental migration crontjob in '/etc/cron.d/migrate_incrementals'." 
     echo "Enter command '$0 import' to execute the migration cron job."
     echo "Enter command '$0 uninstall' to remove the cronjob."
   fi
@@ -22,8 +22,8 @@ function migrate_help() {
 function migrate_install() {
   if [[ $1 == 'install' ]]; then
     echo "Installing daily migrate cron job to /etc/cron.d/migrate_incremental"
-    local cronjob='0 3 * * * root bash /app/ars.usda.gov/scripts/migrate_incremental.sh';
-    sudo printf "%s\n" "$cronjob" | sudo tee /etc/cron.d/migrate_incremental
+    local cronjob='0 3 * * * root bash /app/ars.usda.gov/scripts/migrate_incrementals.sh import';
+    sudo printf "%s\n" "$cronjob" | sudo tee /etc/cron.d/migrate_incrementals
   fi
 }
 
@@ -33,16 +33,16 @@ function migrate_import() {
     /app/ars.usda.gov/vendor/bin/drush migrate:import aris_people_update
 
     echo "Importing projects:"
-    /app/html/ars.usda.gov/vendor/bin/drush migrate:import aris_projects_update
+    /app/ars.usda.gov/vendor/bin/drush migrate:import aris_projects_update
 
     echo "Importing publications:"
-    /app/html/ars.usda.gov/vendor/bin/drush migrate:import aris_pubs_update
+    /app/ars.usda.gov/vendor/bin/drush migrate:import aris_pubs_update
   fi
 }
 
 function migrate_uninstall() {
   if [[ $1 == 'uninstall' ]]; then
-    sudo rm /etc/cron.d/migrate_incremental
+    sudo rm /etc/cron.d/migrate_incrementals
   fi
 }
 
