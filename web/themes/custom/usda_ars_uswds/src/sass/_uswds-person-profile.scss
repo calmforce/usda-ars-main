@@ -82,7 +82,7 @@
        display: flex;
        gap: 10px;
        align-items: center;
-
+      font-size:0px;
        &::after {
          content: '';
          background-image: url(../../img/staffing/svg/email.svg);
@@ -93,12 +93,12 @@
      }
    }
 
-   &.views-field-people-phone-area-code {
+   &.views-field-people-phone-area-code, &.views-field-people-phone{
      a {
        display: flex;
        gap: 10px;
        align-items: center;
-
+      font-size:0px;
        &::after {
          content: '';
          background-image: url(../../img/staffing/svg/phone.svg);
@@ -107,17 +107,17 @@
          display: inline-flex;
        }
      }
-     
-  + .views-field-nothing {
+    }
+ &.views-field-nothing {
      a {
        display: flex;
        
        align-items: center;
        font-size: 0px;       
        &::after {
-         content: 'Teams  ';
+         content: '';
          background-image: url(../../img/staffing/svg/teams.svg);
-         width: 80px;
+         width: 30px;
          height: 20px;
          display: inline-flex;
          font-size: 1.1rem;;
@@ -128,5 +128,3 @@
    }
 
    }
-
- }
