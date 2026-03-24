@@ -16,9 +16,7 @@ module:
   openid_connect: 0
   openid_connect_windows_aad: 0
 theme: {  }
-complete_list: {  }
+complete_list:
+  - search_api.server.aris_public_data
 partial_list:
   - config_split.config_split.staging
-  - search_api.index.aris_public_data
-  - search_api.server.aris_public_data
-  - search_api.server.usda_ars_solr

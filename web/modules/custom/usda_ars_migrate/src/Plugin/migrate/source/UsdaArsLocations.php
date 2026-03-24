@@ -85,17 +85,18 @@ class UsdaArsLocations extends UsdaArsSource {
       $datetime = $row->getSourceProperty('updateDate');
       $timestamp = strtotime($datetime);
       $row->setSourceProperty('datetime', $timestamp);
-/*      $location_type = strtolower($row->getSourceProperty('location_type'));
-      $location_type = $location_type == 'researchunit' ? 'research_unit' : $location_type;
-      $row->setSourceProperty('location_type', $location_type);*/
       $properties = $this->umbracoDbQueryService->getNodeProperties($row->getSourceProperty('nodeId'));
-      $left_custom_content = $properties['leftCustomContent']->dataNtext;
-      $right_custom_content = $properties['rightCustomContent']->dataNtext;
-      if (!empty($left_custom_content)) {
-        $row->setSourceProperty('leftCustomContent', $left_custom_content);
+      if (!empty($properties['leftCustomContent'])) {
+        $left_custom_content = $properties['leftCustomContent']->dataNtext;
+        if (!empty($left_custom_content)) {
+          $row->setSourceProperty('leftCustomContent', $left_custom_content);
+        }
       }
-      if (!empty($right_custom_content)) {
-        $row->setSourceProperty('rightCustomContent', $right_custom_content);
+      if (!empty($properties['rightCustomContent'])) {
+        $right_custom_content = $properties['rightCustomContent']->dataNtext;
+        if (!empty($right_custom_content)) {
+          $row->setSourceProperty('rightCustomContent', $right_custom_content);
+        }
       }
       // Node URL, if set.
       $node_url = $properties['umbracoUrlName']->dataNvarchar;
@@ -104,7 +105,10 @@ class UsdaArsLocations extends UsdaArsSource {
       }
       // SEO fields.
       $this->addSeoProperties($properties, $row);
-      $mode_code = $properties['modeCode']->dataNvarchar;
+
+      if (!empty($properties['modeCode'])) {
+        $mode_code = $properties['modeCode']->dataNvarchar;
+      }
       if (!empty($mode_code)) {
         $row->setSourceProperty('modeCode', $mode_code);
         // Data from ARIS DB.

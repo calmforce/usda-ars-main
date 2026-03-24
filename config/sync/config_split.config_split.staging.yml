@@ -19,8 +19,5 @@ module:
 theme: {  }
 complete_list:
   - search_api.server.aris_public_data
-  - search_api.server.usda_ars_solr
 partial_list:
   - config_split.config_split.staging
-  - search_api.server.aris_public_data
-  - search_api.server.usda_ars_solr
