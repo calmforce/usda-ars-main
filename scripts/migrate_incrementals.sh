@@ -30,13 +30,23 @@ function migrate_install() {
 function migrate_import() {
   if [[ $1 == 'import' ]]; then
     echo "Importing people:"
-    /app/ars.usda.gov/vendor/bin/drush migrate:import aris_people_update
+    # shellcheck disable=all
+    /app/ars.usda.gov/vendor/bin/drush php:eval \
+    '$import = shell_exec("/app/ars.usda.gov/vendor/bin/drush migrate:import aris_people_update 2>&1");
+    $log = sprintf("Incremental migration of People: %s", $import);
+    \Drupal::logger("usda_ars_migrate")->info($log);' || true
 
     echo "Importing projects:"
-    /app/ars.usda.gov/vendor/bin/drush migrate:import aris_projects_update
+    /app/ars.usda.gov/vendor/bin/drush php:eval \
+    '$import = shell_exec("/app/ars.usda.gov/vendor/bin/drush migrate:import aris_projects_update 2>&1");
+    $log = sprintf("Incremental migration of Projects: %s", $import);
+    \Drupal::logger("usda_ars_migrate")->info($log);' || true
 
     echo "Importing publications:"
-    /app/ars.usda.gov/vendor/bin/drush migrate:import aris_pubs_update
+    /app/ars.usda.gov/vendor/bin/drush php:eval \
+    '$import = shell_exec("/app/ars.usda.gov/vendor/bin/drush migrate:import aris_pubs_update 2>&1");
+    $log = sprintf("Incremental migration of Publications: %s", $import);
+    \Drupal::logger("usda_ars_migrate")->info($log);' || true
   fi
 }
 
