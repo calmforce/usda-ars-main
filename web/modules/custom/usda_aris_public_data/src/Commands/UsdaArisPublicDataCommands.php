@@ -421,7 +421,7 @@ class UsdaArisPublicDataCommands extends DrushCommands {
     }
     $this->io()->writeln(
       "Indexed {$indexed_in_batch} item(s); cumulative {$total_indexed}; " .
-      "{$pct}% of total"
+      "{$pct}% of total indexed"
     );
   }
 
