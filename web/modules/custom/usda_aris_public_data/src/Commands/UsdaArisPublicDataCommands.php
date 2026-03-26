@@ -217,17 +217,18 @@ class UsdaArisPublicDataCommands extends DrushCommands {
       $this->io()->writeln("Limit: <info>{$limit}</info>");
     }
     $this->io()->writeln('Commit cadence: <info>backend/UI defaults</info>');
-    // Informational note: actual deletion is performed via the backend's
-    // deleteAllIndexItems(), which builds a safe query including index and
-    // site hash. The following string is illustrative only.
-    $this->io()->writeln(
-      "Solr delete (illustrative query): <comment>{$delete_query}</comment>"
-    );
-
     if ($no_reset) {
       $this->io()->writeln(
         '<comment>--no-reset:</comment> Will skip Solr delete and DB ' .
         'status reset; will index only rows with status = 1.'
+      );
+    }
+    else {
+      // Informational note: actual deletion is performed via the backend's
+      // deleteAllIndexItems(), which builds a safe query including index and
+      // site hash. The following string is illustrative only.
+      $this->io()->writeln(
+        "Solr delete (illustrative query): <comment>{$delete_query}</comment>"
       );
     }
 
@@ -241,6 +242,18 @@ class UsdaArisPublicDataCommands extends DrushCommands {
         $this->io()->warning('Aborted by user.');
         return 1;
       }
+    }
+
+    // If --no-reset is used and there are no pending rows (status = 1),
+    // then all items have already been indexed. Emit a clear message and
+    // exit early without running Solr or DB steps.
+    if ($no_reset && $pending_count === 0) {
+      $prefix = $dry_run ? '[DRY-RUN] ' : '';
+      $this->io()->success(
+        $prefix . "Index '{$index_id}', datasource '{$datasource}': " .
+        'all items already indexed; nothing to do.'
+      );
+      return 0;
     }
 
     // Step A: Optionally delete Solr docs for this datasource via backend.
@@ -298,7 +311,12 @@ class UsdaArisPublicDataCommands extends DrushCommands {
     // pending rows are indexed; otherwise we reset statuses first so
     // this still selects all.
     $total_indexed = 0; // Items indexed in this run.
-    $already_indexed_before = max($count - $pending_count, 0);
+    // Baseline for percent reporting:
+    // - With --no-reset, start from items already indexed before this run.
+    // - Without --no-reset, start from 0 so percent begins at 0%.
+    $already_indexed_before = $no_reset
+      ? max($count - $pending_count, 0)
+      : 0;
     $total_indexed_overall = $already_indexed_before;
     if ($dry_run) {
       $this->io()->writeln('[DRY-RUN] Skipping indexing.');
