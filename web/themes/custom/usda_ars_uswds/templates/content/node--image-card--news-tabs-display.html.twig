@@ -13,16 +13,9 @@
 
 <div class="grid-col display-flex flex-column flex-align-center">
   <div class="custom-image-card-wrapper">
-    <a href="{{ node.field_link.uri }}" target="_blank">
-      {% if node.field_featured_image.entity %}
-        {% set media = node.field_featured_image.entity %}
-        {% if media.field_media_image.entity %}
-          {% set image = media.field_media_image.entity %}
-          <img src="{{ file_url(image.uri.value) }}" alt="{{ media.field_media_image.alt }}" class="usa-card__img custom-image">
-        {% endif %}
-      {% endif %}
-    </a>
-
+    {% if node.field_link.0.url %}<a href="{{ node.field_link.0.url }}">{% endif %}
+      {{ content.field_featured_image }}
+    {% if node.field_link.0.url %}</a>{% endif %}
     {% if node.body.value %}
       <div class="custom-card-body">
         {{ node.body.value|raw }}
@@ -30,3 +23,4 @@
     {% endif %}
   </div>
 </div>
+{# 410 x 230 #}
