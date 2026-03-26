@@ -13,7 +13,7 @@
 
 <div class="grid-col display-flex flex-column flex-align-center">
   <div class="custom-image-card-wrapper">
-    {% if node.field_link.0.url %}<a href="{{ node.field_link.0.url }}">{% endif %}
+    {% if node.field_link.0.url %}<a href="{{ node.field_link.0.url }}" title="{{ node.field_link.0.title }}">{% endif %}
       {{ content.field_featured_image }}
     {% if node.field_link.0.url %}</a>{% endif %}
     {% if node.body.value %}
@@ -23,4 +23,3 @@
     {% endif %}
   </div>
 </div>
-{# 410 x 230 #}
