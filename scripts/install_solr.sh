@@ -107,6 +107,9 @@ function create_solr_core() {
 
   sudo -u solr /opt/solr/bin/solr create -c "$core_name"
   set_solr_file_permissions
+
+  echo "Restart Solr using systemctl:"
+  sudo systemctl restart solr.service
 }
 
 function create_drupal_solr_core() {
@@ -141,6 +144,9 @@ function create_drupal_solr_core() {
     echo "Copy configuration directory to $HOME/solr_9.x_config and run $0 create-drupal-solr-core $core_name."
     exit 1
   fi
+
+  echo "Restart Solr using systemctl:"
+  sudo systemctl restart solr.service
 }
 
 function delete_core() {
@@ -152,6 +158,9 @@ function delete_core() {
   fi
   echo "Remove $core_name Solr Core:"
   sudo --user="solr" /opt/solr/bin/solr delete --name="$core_name"
+
+  echo "Restart Solr using systemctl:"
+  sudo systemctl restart solr.service
 }
 
 function uninstall_solr() {
