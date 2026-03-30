@@ -49,6 +49,7 @@ function main() {
 
 function install_java() {
   echo "Install OpenJDK 17 JRE as required by Solr 9:"
+  sudo apt-get update
   sudo apt-get -y install openjdk-17-jre
 }
 
