@@ -18,7 +18,7 @@ function main() {
   if [[ -z $1 ]] || [[ $1 == 'help' ]]; then
     echo "Usage options:"
     echo "Enter: '$0 install-solr' to install Apache Solr. "
-    echo "Enter: '$0 install-solr create-drupal-solr-core solr_core_name' to install Solr and create a Solr core with a name of solr_core_name."
+    echo "Enter: '$0 install-solr create-drupal-solr-core solr_core_name' to install Solr and create a Solr core with a name of solr_core_name, and import Drupal Search API configuration."
     echo "Enter: '$0 install-solr create-solr-core solr_core_name' to install Solr and create a Solr core with a name of solr_core_name."
     echo "Enter: '$0 create-drupal-solr-core solr_core_name' to create a Solr core with the name of solr_core_name, import Drupal Search API configuration and skip the Solr installation."
     echo "Enter: '$0 create-solr-core solr_core_name' to create a Solr core with the name of solr_core_name and skip the Solr installation."
