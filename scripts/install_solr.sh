@@ -74,6 +74,7 @@ function download_solr() {
 }
 
 function install_solr() {
+  uninstall_solr
   install_java "$@"
   make_solr_tmp "$@"
   download_solr "$@"
