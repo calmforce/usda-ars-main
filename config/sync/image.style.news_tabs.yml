@@ -1,0 +1,21 @@
+uuid: bb5e252e-2cf3-4f81-a8b4-9641ab910798
+langcode: en
+status: true
+dependencies: {  }
+name: news_tabs
+label: 'News Tabs 410x230'
+effects:
+  0ea238e9-d835-441f-8ae3-7988a3ccf7f4:
+    uuid: 0ea238e9-d835-441f-8ae3-7988a3ccf7f4
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 410
+      height: 230
+      anchor: center-center
+  b63f9f24-b6b7-4bec-afcf-1e4240e784a3:
+    uuid: b63f9f24-b6b7-4bec-afcf-1e4240e784a3
+    id: image_convert
+    weight: 2
+    data:
+      extension: webp

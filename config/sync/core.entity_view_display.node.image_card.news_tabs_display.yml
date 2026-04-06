@@ -8,10 +8,12 @@ dependencies:
     - field.field.node.image_card.field_category
     - field.field.node.image_card.field_featured_image
     - field.field.node.image_card.field_link
+    - image.style.news_tabs
     - node.type.image_card
   module:
     - layout_builder
     - link
+    - media
     - text
     - user
 third_party_settings:
@@ -40,16 +42,18 @@ content:
     weight: 104
     region: content
   field_featured_image:
-    type: entity_reference_entity_view
+    type: media_thumbnail
     label: hidden
     settings:
-      view_mode: default
-      link: true
+      image_link: ''
+      image_style: news_tabs
+      image_loading:
+        attribute: lazy
     third_party_settings: {  }
     weight: 105
     region: content
   field_link:
-    type: link
+    type: link_separate
     label: hidden
     settings:
       trim_length: 80
