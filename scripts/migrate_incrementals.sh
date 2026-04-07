@@ -22,6 +22,8 @@ function migrate_help() {
 }
 
 function migrate_install() {
+  migrate_check_app_path
+  
   if [[ $1 == 'install' ]] && [[ -d $app_root ]]; then
     echo "Installing daily migrate cron job to /etc/cron.d/migrate_incremental:"
     local cron_job="0 19 * * * root bash $app_root/ars.usda.gov/scripts/migrate_incrementals.sh import $app_root";
@@ -30,6 +32,8 @@ function migrate_install() {
 }
 
 function migrate_import() {
+  migrate_check_app_path
+  
   if [[ $1 == 'import' ]] && [[ -d $app_root ]]; then
     echo "Importing people:"
     # shellcheck disable=all
@@ -67,6 +71,14 @@ function migrate_uninstall() {
     echo "Uninstalling migrate_increments cron job:"
     sudo rm -v /etc/cron.d/migrate_incrementals
   fi
+}
+
+function migrate_check_app_path() {
+  if [[ ! -d $app_root ]]; then
+    echo "The application document root path $app_root does not exist."
+    echo "Enter a valid application path as the second argument and try again. For example: /var/www/html"
+    exit 1;
+  fi  
 }
 
 main "$@"
