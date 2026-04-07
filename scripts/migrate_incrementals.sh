@@ -37,6 +37,7 @@ function migrate_import() {
     '$app_root = getenv("app_root");
     $import = shell_exec("$app_root/ars.usda.gov/vendor/bin/drush migrate:import aris_people_update 2>&1");
     $log = sprintf("Incremental migration of People: %s", $import);
+    print $log;
     \Drupal::logger("usda_ars_migrate")->info($log);' || true
 
     echo "Importing projects:"
@@ -45,6 +46,7 @@ function migrate_import() {
     '$app_root = getenv("app_root");
     $import = shell_exec("$app_root/ars.usda.gov/vendor/bin/drush migrate:import aris_projects_update 2>&1");
     $log = sprintf("Incremental migration of Projects: %s", $import);
+    print $log;
     \Drupal::logger("usda_ars_migrate")->info($log);' || true
 
     echo "Importing publications:"
@@ -53,7 +55,10 @@ function migrate_import() {
     '$app_root = getenv("app_root");
     $import = shell_exec("$app_root/ars.usda.gov/vendor/bin/drush migrate:import aris_pubs_update 2>&1");
     $log = sprintf("Incremental migration of Publications: %s", $import);
+    print $log;
     \Drupal::logger("usda_ars_migrate")->info($log);' || true
+
+    echo "Drupal Watchdog (Recent Logs) have been created."
   fi
 }
 
