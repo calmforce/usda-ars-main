@@ -3,8 +3,7 @@ assets:
   css:
     theme:
       assets/css/styles.css: {}
-      assets/css/usda_ars_uswds.css: {}
-      assets/css/main.css: {}
+      
   js:
     assets/js/uswds.js: {}
     assets/js/custom.js: {}
