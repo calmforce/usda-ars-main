@@ -31,7 +31,8 @@ function migrate_select() {
     read -erp "Enter selection 1, 2, or 3: " select
 
     if [[ $select == '1' ]] || [[ $select == '2' ]]; then
-      read -erp "Enter web application path or press enter to use the default path: /var/www/html/ars.usda.gov: " app_root
+      echo "Enter web application path or press enter "
+      read -erp "to use the default path: /var/www/html/ars.usda.gov: " app_root
       if [[ -z $app_root ]]; then
         app_root='/var/www/html/ars.usda.gov'
         echo "Using default value: $app_root"
