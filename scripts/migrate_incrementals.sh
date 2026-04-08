@@ -28,10 +28,10 @@ function migrate_selection() {
     echo "Enter 2 to execute the incremental migration imports:"
     echo "Enter 3 to uninstall the incremental migration cron job."
 
-    read -p "Enter selection 1, 2, or 3: " selection
+    read -erp "Enter selection 1, 2, or 3: " selection
 
     if [[ $selection == '1' ]] || [[ $selection == '2' ]]; then
-      read -p "Enter web application path or press enter to use the default path: /var/www/html/ars.usda.gov: " app_root
+      read -erp "Enter web application path or press enter to use the default path: /var/www/html/ars.usda.gov: " app_root
       if [[ -z $app_root ]]; then
         app_root='/var/www/html/ars.usda.gov'
         echo "Using default value: $app_root"
