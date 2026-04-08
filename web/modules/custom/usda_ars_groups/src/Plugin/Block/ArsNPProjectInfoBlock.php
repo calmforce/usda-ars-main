@@ -117,6 +117,8 @@ class ArsNPProjectInfoBlock extends BlockBase implements ContainerFactoryPluginI
           'tablet:grid-col-6',
           'mobile-lg:grid-col-12',
         ],
+        'onclick' => "window.location.href='". $url->toString(). "'",
+        'style' => 'cursor:pointer;',
       ],
     ];
 
@@ -135,6 +137,8 @@ class ArsNPProjectInfoBlock extends BlockBase implements ContainerFactoryPluginI
           'tablet:grid-col-6',
           'mobile-lg:grid-col-12',
         ],
+        'onclick' => "window.location.href='". $url->toString(). "'",
+        'style' => 'cursor:pointer;',
       ],
     ];
 
@@ -153,6 +157,8 @@ class ArsNPProjectInfoBlock extends BlockBase implements ContainerFactoryPluginI
           'tablet:grid-col-6',
           'mobile-lg:grid-col-12',
         ],
+        'onclick' => "window.location.href='". $url->toString(). "'",
+        'style' => 'cursor:pointer;',
       ],
     ];
 
@@ -171,6 +177,8 @@ class ArsNPProjectInfoBlock extends BlockBase implements ContainerFactoryPluginI
           'tablet:grid-col-6',
           'mobile-lg:grid-col-12',
         ],
+        'onclick' => "window.location.href='". $url->toString(). "'",
+        'style' => 'cursor:pointer;',
       ],
     ];
 
