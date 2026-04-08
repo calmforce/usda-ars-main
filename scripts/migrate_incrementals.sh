@@ -47,6 +47,7 @@ function migrate_install() {
     echo "Installing daily migrate cron job to /etc/cron.d/migrate_incremental:"
     local cron_job="0 19 * * * root bash $app_root/scripts/migrate_incrementals.sh import $app_root";
     sudo printf "%s\n" "$cron_job" | sudo tee /etc/cron.d/migrate_incrementals
+    echo "Cron job created."
   fi
 }
 
