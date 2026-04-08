@@ -8,7 +8,7 @@ export app_root=${2}
 
 function main() {
   migrate_help "$@"
-  migrate_selection "$@"
+  migrate_select "$@"
   migrate_install "$@"
   migrate_import "$@"
   migrate_uninstall "$@"
@@ -22,15 +22,15 @@ function migrate_help() {
   fi
 }
 
-function migrate_selection() {
+function migrate_select() {
   if [[ -z $1 ]]; then
     echo "Enter 1 to install the incremental migration cron job in '/etc/cron.d/migrate_incrementals'"
     echo "Enter 2 to execute the incremental migration imports:"
     echo "Enter 3 to uninstall the incremental migration cron job."
 
-    read -erp "Enter selection 1, 2, or 3: " selection
+    read -erp "Enter selection 1, 2, or 3: " select
 
-    if [[ $selection == '1' ]] || [[ $selection == '2' ]]; then
+    if [[ $select == '1' ]] || [[ $select == '2' ]]; then
       read -erp "Enter web application path or press enter to use the default path: /var/www/html/ars.usda.gov: " app_root
       if [[ -z $app_root ]]; then
         app_root='/var/www/html/ars.usda.gov'
@@ -41,7 +41,7 @@ function migrate_selection() {
 }
 
 function migrate_install() {
-  if [[ $selection == '1' ]] || [[ $1 == 'install' ]]; then
+  if [[ $select == '1' ]] || [[ $1 == 'install' ]]; then
     migrate_check_app_path
     
     echo "Installing daily migrate cron job to /etc/cron.d/migrate_incremental:"
@@ -51,7 +51,7 @@ function migrate_install() {
 }
 
 function migrate_import() {
-  if [[ $selection == '2' ]] || [[ $1 == 'import' ]]; then
+  if [[ $select == '2' ]] || [[ $1 == 'import' ]]; then
     migrate_check_app_path
     
     echo "Importing people:"
@@ -86,7 +86,7 @@ function migrate_import() {
 }
 
 function migrate_uninstall() {
-  if [[ $selection == '3' ]] || [[ $1 == 'uninstall' ]]; then
+  if [[ $select == '3' ]] || [[ $1 == 'uninstall' ]]; then
     echo "Uninstalling migrate_increments cron job:"
     sudo rm -v /etc/cron.d/migrate_incrementals
   fi
