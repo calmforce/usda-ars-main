@@ -2,7 +2,7 @@ assets:
   version: VERSION
   css:
     theme:
-      assets/css/styles.css: {}
+      assets/css/styles.css: {}      
   js:
     assets/js/uswds.js: {}
     assets/js/custom.js: {}
