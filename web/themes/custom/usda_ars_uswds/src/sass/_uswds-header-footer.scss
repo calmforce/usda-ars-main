@@ -2,8 +2,9 @@ $bg-gray: #dfe1e2;
 
 .usa-header {
 	background-color: #ecf3ec;
+
 	input[type=search] {
-    height: 48px;
+		height: 48px;
 	}
 }
 
@@ -178,13 +179,14 @@ $bg-gray: #dfe1e2;
 		}
 
 		.usa-social-link {
-			padding: 0px;			
+			padding: 0px;
 			background: transparent;
 			width: 32px;
 			height: 32px;
-			&.usa-social-link--twitter{
+
+			&.usa-social-link--twitter {
 				background: #ddd;
-    			padding: 5px;
+				padding: 5px;
 			}
 		}
 
@@ -469,7 +471,7 @@ ul.menu--footer-secondary {
 			font-size: 0;
 			border-radius: 0;
 			width: 40px;
-   			height: 48px;
+			height: 48px;
 		}
 	}
 
@@ -621,13 +623,14 @@ ul.menu--footer-secondary {
 	.search-top-mobile {
 		display: none;
 	}
-	
-	
+
+
 
 	@media (max-width: 1023px) {
 		.search-top-mobile {
 			display: block;
-			.simple-search-form{
+
+			.simple-search-form {
 				display: flex;
 			}
 		}
@@ -638,6 +641,7 @@ ul.menu--footer-secondary {
 	}
 
 }
-.usa-navbar .hamburger--slider{
+
+.usa-navbar .hamburger--slider {
 	display: none;
 }

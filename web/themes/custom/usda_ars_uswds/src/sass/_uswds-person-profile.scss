@@ -75,57 +75,64 @@
    }
 
  }
-.location-staff-block-container{
- .views-field {
-   &.views-field-people-email {
-     a {
-       display: flex;
-       gap: 10px;
-       align-items: center;
-      font-size:0px;
-       &::after {
-         content: '';
-         background-image: url(../../img/staffing/svg/email.svg);
-         width: 20px;
-         height: 20px;
-         display: inline-flex;
+
+ .location-staff-block-container {
+   .views-field {
+     &.views-field-people-email {
+       a {
+         display: flex;
+         gap: 10px;
+         align-items: center;
+         font-size: 0px;
+
+         &::after {
+           content: '';
+           background-image: url(../../img/staffing/svg/email.svg);
+           width: 20px;
+           height: 20px;
+           display: inline-flex;
+         }
+       }
+     }
+
+     &.views-field-people-phone-area-code,
+     &.views-field-people-phone {
+       a {
+         display: flex;
+         gap: 10px;
+         align-items: center;
+         font-size: 0px;
+
+         &::after {
+           content: '';
+           background-image: url(../../img/staffing/svg/phone.svg);
+           width: 20px;
+           height: 20px;
+           display: inline-flex;
+         }
+       }
+     }
+
+     &.views-field-nothing {
+       a {
+         display: flex;
+
+         align-items: center;
+         font-size: 0px;
+
+         &::after {
+           content: '';
+           background-image: url(../../img/staffing/svg/teams.svg);
+           width: 30px;
+           height: 20px;
+           display: inline-flex;
+           font-size: 1.1rem;
+           ;
+           background-repeat: no-repeat;
+           background-position: 100%;
+         }
        }
      }
    }
 
-   &.views-field-people-phone-area-code, &.views-field-people-phone{
-     a {
-       display: flex;
-       gap: 10px;
-       align-items: center;
-      font-size:0px;
-       &::after {
-         content: '';
-         background-image: url(../../img/staffing/svg/phone.svg);
-         width: 20px;
-         height: 20px;
-         display: inline-flex;
-       }
-     }
-    }
- &.views-field-nothing {
-     a {
-       display: flex;
-       
-       align-items: center;
-       font-size: 0px;       
-       &::after {
-         content: '';
-         background-image: url(../../img/staffing/svg/teams.svg);
-         width: 30px;
-         height: 20px;
-         display: inline-flex;
-         font-size: 1.1rem;;
-         background-repeat: no-repeat;
-         background-position: 100%;
-       }
-     }
-   }
-  }
-
-   }
+ }
