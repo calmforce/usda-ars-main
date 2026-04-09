@@ -879,6 +879,9 @@ $settings['file_temp_path'] = '/tmp';
 $settings['config_sync_directory'] = '../config/sync';
 $settings['file_assets_path'] = 'sites/default/files';
 
+// Removing version and build for hardening.
+header('server: Apache2');
+
 /**
  * Load local development override configuration, if available.
  *
