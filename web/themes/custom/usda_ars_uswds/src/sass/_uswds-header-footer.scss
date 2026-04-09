@@ -2,6 +2,9 @@ $bg-gray: #dfe1e2;
 
 .usa-header {
 	background-color: #ecf3ec;
+	input[type=search] {
+    height: 48px;
+	}
 }
 
 .usa-nav__secondary {
@@ -175,15 +178,19 @@ $bg-gray: #dfe1e2;
 		}
 
 		.usa-social-link {
-			padding: 0px;
-			height: auto;
-			width: auto;
+			padding: 0px;			
 			background: transparent;
+			width: 32px;
+			height: 32px;
+			&.usa-social-link--twitter{
+				background: #ddd;
+    			padding: 5px;
+			}
 		}
 
 		.grid-col-auto {
 			padding: 0px;
-			background: #ddd;
+			background: transparent;
 			margin-right: 2px;
 		}
 
@@ -461,8 +468,8 @@ ul.menu--footer-secondary {
 				10px;
 			font-size: 0;
 			border-radius: 0;
-			height: 32px;
-			width: 33px;
+			width: 40px;
+   			height: 48px;
 		}
 	}
 
@@ -472,8 +479,8 @@ ul.menu--footer-secondary {
 		width: 25px;
 		z-index: 999;
 		position: absolute;
-		left: 5px;
-		top: 3px;
+		left: 10px;
+		top: 12px;
 		cursor: pointer;
 	}
 
@@ -614,10 +621,15 @@ ul.menu--footer-secondary {
 	.search-top-mobile {
 		display: none;
 	}
+	
+	
 
 	@media (max-width: 1023px) {
 		.search-top-mobile {
 			display: block;
+			.simple-search-form{
+				display: flex;
+			}
 		}
 
 		.search-top {

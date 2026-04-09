@@ -49,7 +49,7 @@
 
  /* Adjust font size for other paragraph text */
  #block-usda-ars-uswds-content p {
-   font-size: 1.4rem;
+   font-size: inherit;
    line-height: 1.6;
 
  }
@@ -75,7 +75,7 @@
    }
 
  }
-
+.location-staff-block-container{
  .views-field {
    &.views-field-people-email {
      a {
@@ -126,5 +126,6 @@
        }
      }
    }
+  }
 
    }
