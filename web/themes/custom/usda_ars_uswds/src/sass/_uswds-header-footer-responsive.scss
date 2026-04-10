@@ -1,7 +1,6 @@
 @media screen and (max-width:915px) and (min-width: 414px) {
   .usa-header {
     .usa-nav__secondary {
-
       .usa-nav__secondary-links {
         li {
           a {
@@ -11,7 +10,6 @@
       }
     }
   }
-
 }
 
 @media screen and (min-width: 768px) and (max-width: 1024px) {
@@ -23,7 +21,6 @@
     }
   }
 
-
   .usa-nav.is-visible {
     .usa-nav__secondary-links {
       li {
@@ -31,7 +28,6 @@
       }
     }
   }
-
 
   .usa-nav.is-visible {
     .usa-nav__secondary {
@@ -45,14 +41,11 @@
         }
       }
     }
-
   }
 
   .usa-nav__secondary-item:nth-child(2) {
     border-left: 0px solid #063076;
   }
-
-
 }
 
 
@@ -61,8 +54,6 @@
     .desktop-view {
       display: block;
 
-
-
       .search-top {
         display: block;
 
@@ -70,16 +61,12 @@
           display: flex;
         }
       }
-
-
     }
 
     .ars-responsive-menu {
       display: none;
     }
   }
-
-
 }
 
 @media screen and (max-width:1020px) {
@@ -99,9 +86,6 @@
       display: none;
     }
   }
-
-
-
 }
 
 @media screen and (max-width:768px) {
@@ -115,7 +99,6 @@
     }
   }
 }
-
 
 @media screen and (max-width:639px) {
   .usa-footer-logo {
@@ -137,7 +120,6 @@
       margin: 0;
       border: 1px solid #ddd;
       margin-left: 0rem;
-
     }
   }
 
@@ -148,13 +130,11 @@
   }
 }
 
-
 @media screen and (min-width: 320px) and (max-width: 667px) {
   .footer {
     .secondary {
       .footer-search {
         h3 {
-          /*display: none;*/
           text-align: left;
         }
 
@@ -163,7 +143,6 @@
           width: 100%;
           margin-left: 0rem;
         }
-
       }
     }
   }
@@ -173,7 +152,6 @@
   }
 
   .usa-nav.is-visible {
-
     .usa-accordion .usa-nav__primary-item {
       border-top: 0px;
     }

@@ -8,13 +8,8 @@ $bg-gray: #dfe1e2;
   }
 }
 
-.usa-nav__secondary {
-  /*bottom: 95px !important;*/
-}
-
 .user-logged-in {
   .usa-header {
-
     .usa-nav__secondary {
       .usa-search {
         position: absolute;
@@ -124,7 +119,6 @@ $bg-gray: #dfe1e2;
             font-size: 18px;
           }
         }
-
       }
 
       .usa-footer__social-links {
@@ -143,14 +137,9 @@ $bg-gray: #dfe1e2;
           margin-left: 12px;
         }
       }
-
     }
   }
-
-
-
 }
-
 
 .footer {
   .secondary {
@@ -164,8 +153,7 @@ $bg-gray: #dfe1e2;
     }
 
     .usa-footer__social-links {
-      justify-content:
-        flex-start;
+      justify-content: flex-start;
       padding: 0px;
       margin-right: 3px;
       height: auto;
@@ -199,9 +187,6 @@ $bg-gray: #dfe1e2;
     a {
       background-color: transparent;
     }
-
-
-
   }
 }
 
@@ -233,16 +218,11 @@ $bg-gray: #dfe1e2;
     display: block;
     margin-right: 125px;
   }
-
-
 }
-
-
 
 .usa-footer {
   width: auto
 }
-
 
 .footer-search {
   h3 {
@@ -264,28 +244,21 @@ $bg-gray: #dfe1e2;
     padding: 11px;
     border: 0px;
   }
-
 }
 
 .footer-logo {
   margin-top: 5px;
 }
 
-
 ul.menu--footer-secondary {
-
   display: flex;
   flex-wrap: wrap;
   width: 100%;
 
-
   a.expanded.dropdown-toggle {
     display: none;
   }
-
 }
-
-
 
 .footer-search {
   display: flex;
@@ -314,8 +287,6 @@ ul.menu--footer-secondary {
   padding: 8px 16px;
   cursor: pointer;
 }
-
-
 
 .footer-search-form {
   display: flex;
@@ -384,7 +355,6 @@ ul.menu--footer-secondary {
 }
 
 .usa-header {
-
   .usa-nav__secondary {
     .usa-search {
       position: absolute;
@@ -409,8 +379,7 @@ ul.menu--footer-secondary {
       }
     }
   }
-
-
+  
   .secondary {
     padding: 10px 0;
   }
@@ -450,8 +419,7 @@ ul.menu--footer-secondary {
   .form-type-search.js-form-type-search {
     position: relative;
     float: left;
-    width:
-      85%;
+    width: 85%;
   }
 
   .form-actions {
@@ -501,7 +469,6 @@ ul.menu--footer-secondary {
   width: 75px;
 }
 
-
 .form-actions.js-form-wrapper.form-wrapper {
   position: relative;
   float: left;
@@ -519,7 +486,6 @@ ul.menu--footer-secondary {
   @media (max-width: 1023px) {
     padding-left: 0px;
   }
-
 }
 
 .menu-responsive {
@@ -562,7 +528,6 @@ ul.menu--footer-secondary {
   display: flex;
   position: relative;
   top: 15px;
-
 }
 
 .primary-menu-right ul li {
@@ -573,10 +538,9 @@ ul.menu--footer-secondary {
   text-decoration: none;
   color: #face00;
   font-weight: bold;
-
 }
 
-/* Tablet and mobile (general rule) */
+// Tablet and mobile (general rule)
 @media (max-width: 768px) {
   .primary-menu-right {
     float: left;
@@ -624,8 +588,6 @@ ul.menu--footer-secondary {
     display: none;
   }
 
-
-
   @media (max-width: 1023px) {
     .search-top-mobile {
       display: block;
@@ -639,7 +601,6 @@ ul.menu--footer-secondary {
       display: block;
     }
   }
-
 }
 
 .usa-navbar .hamburger--slider {

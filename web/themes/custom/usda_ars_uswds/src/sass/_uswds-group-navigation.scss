@@ -23,10 +23,7 @@ ul.group-menu-links {
       }
     }
   }
-
 }
-
-
 
 li {
   &.dropbutton-toggle {
@@ -52,8 +49,6 @@ ul.group-menu-links {
   }
 }
 
-
-
 .dropbutton-wrapper.dropbutton-multiple.open {
   ul.group-menu-links {
     float: left;
@@ -67,7 +62,6 @@ ul.group-menu-links {
       .dropbutton-arrow {
         border-top-color: transparent;
         border-bottom-color: #FFF;
-
       }
 
       a {
@@ -79,12 +73,9 @@ ul.group-menu-links {
       }
 
       :hover {
-        color: #fcd840;
-        ;
+        color: #fcd840;       
       }
-
     }
-
   }
 }
 
@@ -151,7 +142,6 @@ ul.group-menu-links {
   }
 
   .usa-header--extended {
-
     .usa-navbar {
       padding-left: 2rem;
       padding-right: 2rem;
@@ -181,7 +171,6 @@ ul.group-menu-links {
 }
 
 @media (max-width:932px) {
-
   .usa-nav__secondary {
     .usa-search--small {
       float: left;
@@ -190,7 +179,6 @@ ul.group-menu-links {
   }
 
   .usa-header--extended {
-
     .usa-navbar {
       padding-left: 2rem;
       padding-right: 2rem;
@@ -250,7 +238,6 @@ ul.group-menu-links {
     }
   }
 
-
   .usa-header--extended .usa-nav li.dropbutton-toggle {
     height: 2px;
   }
@@ -260,21 +247,17 @@ ul.group-menu-links {
   }
 }
 
-
 .block-group-operations li.dropbutton-toggle {
   width: 100%;
   height: 15px;
 }
 
-
 @media (max-width:667px) {
-
   .block-group-operations li.dropbutton-toggle button {
     top: -27px;
     z-index: 999999999;
     width: 40px;
   }
-
 
   body.alias-group-1075 {
     .usa-nav {
@@ -360,7 +343,6 @@ ul.group-menu-links {
       top: 44px;
 
       ul.usa-nav__primary.usa-accordion.research-menu.flex-justify-end {
-
         li {
           a {
             font-size: 19px;
@@ -378,7 +360,6 @@ ul.group-menu-links {
             margin-right: 0px;
 
           }
-
         }
 
         .usa-nav__submenu {
@@ -395,7 +376,6 @@ ul.group-menu-links {
         flex-direction: column;
 
         li.usa-nav__primary-item {
-
           button.usa-accordion__button,
           button.usa-accordion__button[aria-expanded=false] {
             padding-bottom: 0px;
@@ -433,7 +413,6 @@ ul.group-menu-links {
             }
           }
         }
-
       }
 
       .usa-nav {
