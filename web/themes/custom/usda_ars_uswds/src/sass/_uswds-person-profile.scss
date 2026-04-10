@@ -1,135 +1,128 @@
- .block-field-blocknodepersonbody {
-   img {
-     display: block;
-     margin-left: auto;
-     margin-right: 20px;
-     max-height: 350px;
-     float: right;
-   }
- }
+.block-field-blocknodepersonbody {
+  img {
+    display: block;
+    margin-left: auto;
+    margin-right: 20px;
+    max-height: 350px;
+    float: right;
+  }
+}
 
  /* Base styles for larger screens */
- .block-field-blocknodepersonbody .grid-row {
-   display: flex;
-   flex-wrap: wrap;
-   font-size: 1.4rem;
- }
+.block-field-blocknodepersonbody .grid-row {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 1.4rem;
+}
 
- .block-field-blocknodepersonbody .grid-col-6 {
-   flex: 1;
-   padding: 10px;
- }
+.block-field-blocknodepersonbody .grid-col-6 {
+  flex: 1;
+  padding: 10px;
+}
 
- .block-field-blocknodepersonbody .grid-col-12 {
-   flex-basis: 100%;
- }
+.block-field-blocknodepersonbody .grid-col-12 {
+  flex-basis: 100%;
+}
 
  /* Responsive styles for smaller screens */
- @media (max-width: 768px) {
-   .block-field-blocknodepersonbody .grid-row {
-     flex-direction: column;
-   }
+@media (max-width: 768px) {
+  .block-field-blocknodepersonbody .grid-row {
+    flex-direction: column;
+  }
 
-   .block-field-blocknodepersonbody .grid-col-6 {
-     flex-basis: 100%;
-     width: 100%;
-   }
- }
+.block-field-blocknodepersonbody .grid-col-6 {
+  flex-basis: 100%;
+  width: 100%;
+}
 
  /* Center align the title, add bottom border, and set line height */
- #block-usda-ars-uswds-content .field__item>p strong {
-   font-size: 1.5rem;
-   text-align: center;
-   display: block;
-   border-bottom: 4px solid green;
-   line-height: 1.5;
-   padding-bottom: 5px;
- }
+#block-usda-ars-uswds-content .field__item>p strong {
+  font-size: 1.5rem;
+  text-align: center;
+  display: block;
+  border-bottom: 4px solid green;
+  line-height: 1.5;
+  padding-bottom: 5px;
+}
 
  /* Adjust font size for other paragraph text */
- #block-usda-ars-uswds-content p {
-   font-size: inherit;
-   line-height: 1.6;
+#block-usda-ars-uswds-content p {
+  font-size: inherit;
+  line-height: 1.6;
+}
 
- }
+.profile-address {
+  line-height: 26px;
+  .profile-email,
+  .profile-phone,
+  .d-flex {
+    display: flex;
+    align-items: center;
+    a {
+      display: flex;
+      align-items: center;
+      svg {
+        width: 20px;
+        margin: 0px 10px;
+      }
+    }
+  }
+}
 
- .profile-address {
-   line-height: 26px;
+.location-staff-block-container {
+  .views-field {
+    &.views-field-people-email {
+      a {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        font-size: 0px;
 
-   .profile-email,
-   .profile-phone,
-   .d-flex {
-     display: flex;
-     align-items: center;
+        &::after {
+          content: '';
+          background-image: url(../../img/staffing/svg/email.svg);
+          width: 20px;
+          height: 20px;
+          display: inline-flex;
+        }
+      }
+    }
 
-     a {
-       display: flex;
-       align-items: center;
+    &.views-field-people-phone-area-code,
+    &.views-field-people-phone {
+      a {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        font-size: 0px;
 
-       svg {
-         width: 20px;
-         margin: 0px 10px;
-       }
-     }
-   }
- }
+        &::after {
+          content: '';
+          background-image: url(../../img/staffing/svg/phone.svg);
+          width: 20px;
+          height: 20px;
+          display: inline-flex;
+        }
+      }
+    }
 
- .location-staff-block-container {
-   .views-field {
-     &.views-field-people-email {
-       a {
-         display: flex;
-         gap: 10px;
-         align-items: center;
-         font-size: 0px;
+    &.views-field-nothing {
+      a {
+        display: flex;
+        align-items: center;
+        font-size: 0px;
 
-         &::after {
-           content: '';
-           background-image: url(../../img/staffing/svg/email.svg);
-           width: 20px;
-           height: 20px;
-           display: inline-flex;
-         }
-       }
-     }
-
-     &.views-field-people-phone-area-code,
-     &.views-field-people-phone {
-       a {
-         display: flex;
-         gap: 10px;
-         align-items: center;
-         font-size: 0px;
-
-         &::after {
-           content: '';
-           background-image: url(../../img/staffing/svg/phone.svg);
-           width: 20px;
-           height: 20px;
-           display: inline-flex;
-         }
-       }
-     }
-
-     &.views-field-nothing {
-       a {
-         display: flex;
-
-         align-items: center;
-         font-size: 0px;
-
-         &::after {
-           content: '';
-           background-image: url(../../img/staffing/svg/teams.svg);
-           width: 30px;
-           height: 20px;
-           display: inline-flex;
-           font-size: 1.1rem;
-           ;
-           background-repeat: no-repeat;
-           background-position: 100%;
-         }
-       }
-     }
-   }
- }
+        &::after {
+          content: '';
+          background-image: url(../../img/staffing/svg/teams.svg);
+          width: 30px;
+          height: 20px;
+          display: inline-flex;
+          font-size: 1.1rem;
+          background-repeat: no-repeat;
+          background-position: 100%;
+        }
+      }
+    }
+  }
+}
