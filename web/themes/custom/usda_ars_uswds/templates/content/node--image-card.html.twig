@@ -11,20 +11,19 @@
 ] %}
 
 <div class="grid-col display-flex flex-column flex-align-center">
-  <a href="{{ node.field_link.uri }}" target="_blank">
-    {% if node.field_featured_image.entity %}
-        {% set media = node.field_featured_image.entity %}
-        {% if media.field_media_image.entity %}
-          {% set image = media.field_media_image.entity %}
-          <img src="{{ file_url(image.uri.value) }}" alt="{{ media.field_media_image.alt }}" class="usa-card__img">
-        {% endif %}
+  <a href="{{ content.link }}">
+  {% if node.field_featured_image.entity %}
+    {% set media = node.field_featured_image.entity %}
+    {% if media.field_media_image.entity %}
+      {% set image = media.field_media_image.entity %}
+      <img src="{{ file_url(image.uri.value) }}" alt="{{ media.field_media_image.alt }}" class="usa-card__img">
+    {% endif %}
+  {% endif %}
   </a>
-    {% endif %}
 
-    {% if node.field_link.uri %}
-      <div class="text-align-center">
-        <a href="{{ node.field_link.uri }}" class="font-body-lg  green-text-link ">{{ node.label }}</a>
-      </div>
-    {% endif %}
-
+  <div class="text-align-center">
+    {% if content.link %}<a href="{{ content.link }}" class="font-body-lg  green-text-link ">{% endif %}
+      {{ node.label }}
+    {% if content.link %} </a>{% endif %}
+  </div>
 </div>
