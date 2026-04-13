@@ -384,11 +384,27 @@ function usda_ars_uswds_preprocess_page_title(array &$variables) {
  * Implements template_preprocess().
  */
 function usda_ars_uswds_preprocess_node__image_card(&$vars) {
+    // Create image card link.
   /** @var \Drupal\node\Entity\Node $vars['node'] */
-  $link = str_replace('entity:', '/', $vars['node']->get('field_link')->getValue()[0]['uri']);
+  $link_field = $vars['node']->get('field_link')->getValue();
+  $link = str_replace('entity:', '/', $link_field[0]['uri']);
   
   if ($link === 'route:<nolink>') {
     $link = $vars['url'];
   }
   $vars['content']['link'] = $link;
+
+  // Create image card icon edit link for administrators.
+  if (\Drupal::currentUser()->hasRole('content_editor') || \Drupal::currentUser()->hasRole('administrator')) {
+    $nid = str_replace('/node/', '', $vars['url']);
+    $url = Url::fromRoute('entity.node.canonical', ['node' => $nid]);
+    $vars['edit_link'] = [
+      '#type' => 'link',
+      '#title' => t('edit'),
+      '#url' => $url,
+      '#attributes' => [
+        'class' => ['button', 'button--primary'],
+      ],
+    ];
+  }
 }
