@@ -379,3 +379,16 @@ function usda_ars_uswds_preprocess_page_title(array &$variables) {
   
   }
 }
+
+/**
+ * Implements template_preprocess().
+ */
+function usda_ars_uswds_preprocess_node__image_card(&$vars) {
+  /** @var \Drupal\node\Entity\Node $vars['node'] */
+  $link = str_replace('entity:', '/', $vars['node']->get('field_link')->getValue()[0]['uri']);
+  
+  if ($link === 'route:<nolink>') {
+    $link = $vars['url'];
+  }
+  $vars['content']['link'] = $link;
+}
