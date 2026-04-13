@@ -370,13 +370,11 @@ function usda_ars_uswds_preprocess_page_title(array &$variables) {
   // Proceed if this is a Basic Page (content type machine name: 'page').
   if (($node instanceof NodeInterface && $node->bundle() === 'page') || 
   ($node instanceof NodeInterface && $node->bundle() === 'news_article') ||
-  ($node instanceof NodeInterface && $node->bundle() === 'person'))
-   {
+  ($node instanceof NodeInterface && $node->bundle() === 'person')) {
     // Boolean field returns 1 or 0 as string in value.
     $variables['hide_page_title'] = (bool) $node->get('field_hide_page_title')->value;
     $variables['custom_breadcrumb_label'] = $node->get('field_breadcrumb_label')->value ?? NULL;
     $variables['node_title'] = $node->label();
-  
   }
 }
 
@@ -394,9 +392,9 @@ function usda_ars_uswds_preprocess_node__image_card(&$vars) {
   }
   $vars['content']['link'] = $link;
 
-  // Create image card icon edit link for administrators.
+  // Create image card edit link for administrators.
   if (\Drupal::currentUser()->hasRole('content_editor') || \Drupal::currentUser()->hasRole('administrator')) {
-    $nid = $vars['node']->id();    
+    $nid = $vars['node']->id();
     $url = Url::fromRoute('entity.node.edit_form', ['node' => $nid]);
     $vars['edit_link'] = [
       '#type' => 'link',
