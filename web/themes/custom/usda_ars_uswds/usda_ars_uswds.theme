@@ -402,7 +402,7 @@ function usda_ars_uswds_preprocess_node__image_card(&$vars) {
       '#url' => $url,
       '#attributes' => [
         'class' => ['button', 'button--primary'],
-        'title' => t('Edit media image'),
+        'title' => t('Edit Image Card'),
       ],
     ];
   }
