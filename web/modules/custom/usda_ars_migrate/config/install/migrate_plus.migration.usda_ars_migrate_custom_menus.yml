@@ -1,0 +1,37 @@
+id: usda_ars_migrate_custom_menus
+label: USDA ARS Locations' Custom Menus.
+migration_group: usda_ars_migrate
+
+source:
+  plugin: ars_custom_menus
+
+process:
+  nodeId: nodeId
+  locationType: locationType
+  locationName: locationName
+  menuLabel: menuLabel
+
+destination:
+  plugin: table
+  # Key for the database connection to use for inserting records.
+  database_key: default
+  # DB table for storage.
+  table_name: ars_custom_menus
+  # Maximum number of rows to insert in one query.
+  batch_size: 3
+  # Fields used by migrate to identify table rows uniquely. At least one
+  # field is required.
+  id_fields:
+    nodeId:
+      type: integer
+  # Mapping of column names to values set in migrate process, as column:value.
+  fields:
+    nodeId: nodeId
+    locationType: locationType
+    locationName: locationName
+    menuLabel: menuLabel
+
+dependencies:
+  enforced:
+    module:
+      - usda_ars_migrate
