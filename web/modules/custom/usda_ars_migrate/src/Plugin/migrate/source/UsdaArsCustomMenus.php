@@ -184,9 +184,12 @@ class UsdaArsCustomMenus extends SqlBase {
         $links = json_decode($data[12386]['text'], TRUE);
         if (!empty($links) && is_array($links)) {
           foreach ($links as $link) {
+            if (empty($link['url'])) {
+              continue;
+            }
             $menu1['links'][] = [
-              'title' => $link['name'] ?? '',
-              'uri' => $link['url'] ?? '',
+              'title' => $link['name'] ?? $link['url'],
+              'uri' => $link['url'],
             ];
           }
         }
@@ -212,7 +215,7 @@ class UsdaArsCustomMenus extends SqlBase {
                 }
               }
             }
-            if (!empty($label) || !empty($url)) {
+            if (!empty($label) && !empty($url)) {
               $menu1['links'][] = [
                 'title' => $label,
                 'uri' => $url,
@@ -246,9 +249,12 @@ class UsdaArsCustomMenus extends SqlBase {
         $links = json_decode($data[12389]['text'], TRUE);
         if (!empty($links) && is_array($links)) {
           foreach ($links as $link) {
+            if (empty($link['url'])) {
+              continue;
+            }
             $menu2['links'][] = [
-              'title' => $link['name'] ?? '',
-              'uri' => $link['url'] ?? '',
+              'title' => $link['name'] ?? $link['url'],
+              'uri' => $link['url'],
             ];
           }
         }
@@ -274,7 +280,7 @@ class UsdaArsCustomMenus extends SqlBase {
                 }
               }
             }
-            if (!empty($label) || !empty($url)) {
+            if (!empty($label) && !empty($url)) {
               $menu2['links'][] = [
                 'title' => $label,
                 'uri' => $url,
