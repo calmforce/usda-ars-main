@@ -1,0 +1,54 @@
+id: usda_ars_migrate_custom_menus_links
+label: USDA ARS Locations' Custom Menus Links
+migration_group: usda_ars_migrate
+
+source:
+  plugin: ars_custom_menus
+  mode: link
+
+destination:
+  plugin: entity:menu_link_content
+
+process:
+  bundle:
+    plugin: default_value
+    default_value: menu_link_content
+  menu_name:
+    - plugin: migration_lookup
+      migration: usda_ars_migrate_custom_menus
+      source: nodeId
+    - plugin: skip_on_empty
+      method: row
+    - plugin: concat
+      source:
+        - source_constants/prefix
+        - '@menu_name'
+      delimiter: ''
+  title: title
+  link:
+    plugin: skip_on_empty
+    method: process
+    source: uri
+  parent:
+    - plugin: skip_on_empty
+      method: process
+      source: parent
+    - plugin: migration_lookup
+      migration: usda_ars_migrate_custom_menus_links
+  # Weights to keep order: menu_index * 100 + link_index
+  weight:
+    plugin: callback
+    callable: 'Drupal\usda_ars_migrate\Plugin\migrate\source\UsdaArsCustomMenus::calculateWeight'
+    source:
+      - menu_index
+      - link_index
+
+source_constants:
+  prefix: 'group_menu_link_content-'
+
+dependencies:
+  enforced:
+    module:
+      - usda_ars_migrate
+  required:
+    - usda_ars_migrate_custom_menus

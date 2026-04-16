@@ -25,40 +25,18 @@ class UsdaArsCustomMenus extends SqlBase {
    * {@inheritdoc}
    */
   public function query() {
-
-    $query = $this->select('cmsPropertyData', 'pd');
-    $query->innerJoin('cmsDocument', 'doc', 'doc.nodeId = pd.contentNodeId AND doc.versionId = pd.versionId');
-    $query->innerJoin('cmsContent', 'c', 'c.nodeId = pd.contentNodeId');
+    $query = $this->select('umbracoNode', 'n');
+    $query->innerJoin('cmsContent', 'c', 'c.nodeId = n.id');
     $query->innerJoin('cmsContentType', 'ct', 'c.contentType = ct.nodeId');
-    $query->innerJoin('umbracoNode', 'n', 'pd.contentNodeId =  n.id');
-    $query->addField('c','nodeId', 'nodeId');
-    $query->addField('ct','alias', 'locationType');
-    $query->addField('n','text', 'locationName');
-    $query->addField('pd','dataNvarchar', 'menuLabel');
-    $query->addField('pd','dataNtext', 'menuLinks');
+    $query->innerJoin('cmsDocument', 'doc', 'doc.nodeId = n.id');
+    $query->addField('n', 'id', 'nodeId');
+    $query->addField('n', 'text', 'locationName');
+    $query->addField('ct', 'alias', 'locationType');
     $query->condition('doc.published', 1);
     $query->condition('ct.alias', ['Area', 'City', 'ResearchUnit'], 'IN');
-    // Custom Menu 1 Label.
-    $query->condition('pd.propertytypeid', 12385);
-    $query->isNotNull('pd.dataNvarchar');
-    $query->orderBy('c.nodeId', 'DESC');
+    $query->orderBy('n.id', 'DESC');
 
     return $query;
-  }
-
-  /**
-   * {@inheritdoc}
-   */
-  /**
-   * {@inheritdoc}
-   */
-  public function getIds() {
-    return [
-      'nodeId' => [
-        'type' => 'integer',
-        'alias' => 'nid',
-      ],
-    ];
   }
 
   /**
@@ -67,14 +45,35 @@ class UsdaArsCustomMenus extends SqlBase {
   public function fields() {
     $fields = [
       'nodeId' => $this->t('Node ID'),
-      'menuLabel' => $this->t('Menu Label'),
+      'locationType' => $this->t('Location Type'),
+      'locationName' => $this->t('Location Name'),
+      'menus' => $this->t('Menu Data'),
     ];
     return $fields;
   }
 
   /**
    * {@inheritdoc}
-   * @throws \Drupal\migrate\MigrateException
+   */
+  public function getIds() {
+    $mode = $this->configuration['mode'] ?? 'menu';
+    if ($mode === 'link') {
+      return [
+        'link_id' => [
+          'type' => 'string',
+        ],
+      ];
+    }
+    return [
+      'nodeId' => [
+        'type' => 'integer',
+        'alias' => 'n',
+      ],
+    ];
+  }
+
+  /**
+   * {@inheritdoc}
    */
   public function initializeIterator() {
     $it = parent::initializeIterator();
@@ -83,65 +82,214 @@ class UsdaArsCustomMenus extends SqlBase {
 
   /**
    * {@inheritdoc}
-   * Gets the source rows count using Iterator.
    */
   protected function doCount() {
     return iterator_count($this->initializeIterator());
   }
 
   /**
-   * Prepares one row per ncVideoMediaItem JSON row in the source SQL row.
-   *
-   * @param \Iterator $it
-   *   The source Iterator object.
-   *
-   * @codingStandardsIgnoreStart
-   *
-   * @return \Generator
-   *   A new row, one for each 'image with link' row in the source JSON data.
-   *
-   * @codingStandardsIgnoreEnd
+   * Yields rows for migrations.
    */
   public function getYield($it) {
-    foreach ($it as $row) {
-      $menuItems = $this->extractMenu($row['nodeId']);
-      foreach ($menuItems as $index => $menuItem) {
-        $new_row = $row;
-        /**
-         * Filling the new row with the extracted data.
-         */
-        $new_row['nodeId'] = $menuItem['nodeId'];
-        //$new_row['menuLinks'] = $menuItem['menuLinks'];
+    $mode = $this->configuration['mode'] ?? 'menu';
 
-        yield ($new_row);
+    foreach ($it as $row) {
+      $menus = $this->extractMenu($row['nodeId']);
+      if (empty($menus)) {
+        continue;
+      }
+
+      if ($mode === 'menu') {
+        $row['menus'] = $menus;
+        yield $row;
+      }
+      elseif ($mode === 'link') {
+        foreach ($menus as $menu_index => $menu) {
+          // Top level item
+          $top_level_row = $row;
+          $top_level_row['menu_index'] = $menu_index;
+          $top_level_row['link_index'] = 0;
+          $top_level_row['title'] = $menu['label'];
+          $top_level_row['uri'] = $menu['is_dropdown'] ? 'route:<nolink>' : ($menu['links'][0]['uri'] ?? 'route:<nolink>');
+          $top_level_row['parent'] = NULL;
+          // Generate a unique ID for the top level item
+          $top_level_row['link_id'] = $row['nodeId'] . '_' . $menu_index . '_0';
+          yield $top_level_row;
+
+          // If it's a dropdown, add children
+          if ($menu['is_dropdown']) {
+            foreach ($menu['links'] as $child_index => $link) {
+              $child_row = $row;
+              $child_row['menu_index'] = $menu_index;
+              $child_row['link_index'] = $child_index + 1;
+              $child_row['title'] = $link['title'];
+              $child_row['uri'] = $link['uri'];
+              $child_row['parent'] = $top_level_row['link_id'];
+              $child_row['link_id'] = $row['nodeId'] . '_' . $menu_index . '_' . ($child_index + 1);
+              yield $child_row;
+            }
+          }
+        }
       }
     }
   }
 
   /**
+   * Helper to calculate weight.
+   */
+  public static function calculateWeight($args) {
+    return $args[0] * 100 + $args[1];
+  }
+
+  /**
    * Extracts the menu items names and URLs.
-   *
-   * @param int $nodeId
-   *  The node.
-   *
-   * @return array
-   *    The array of menu items.
    */
   protected function extractMenu($nodeId): array {
+    $menus = [];
 
-    $menu_items[] = ['nodeId' => $nodeId];
-  /**
-   * All menu items for $nodeId are in the table [cmsPropertyData].
-   * There are up to 2 menus total. If Custom Menu 1 Label is not empty (extracted by the query() function) - we have at least one menu.
-   * Custom Menu 1 can be a single link or a list of links. If it is a single link, it is stored in a row with propertytypeid = 12386 in the dataNtext field as JSON data.
-   * If it has multiple links, they are stored in a row with propertytypeid = 12387 in the dataNtext field as JSON data.
-   * Custom Menu 2 existence is indicated by the presence of a row with propertytypeid = 12388 and non-empty dataNvarchar field. The dataNvarchar field contains the Menu 2 label.
-   * Custom Menu 2 can be a single link or a list of links. If it is a single link, it is stored in a row with propertytypeid = 12389 in the dataNtext field as JSON data.
-   * If it has multiple links, they are stored in a row with propertytypeid = 12390 in the dataNtext field as JSON data.
-   *
-   *
-   */
-    return $menu_items;
+    // Property IDs:
+    // 12385: Custom Menu 1 Label (dataNvarchar)
+    // 12386: Custom Menu 1 Single Link (dataNtext - JSON)
+    // 12387: Custom Menu 1 Dropdown Links (dataNtext - JSON)
+    // 12388: Custom Menu 2 Label (dataNvarchar)
+    // 12389: Custom Menu 2 Single Link (dataNtext - JSON)
+    // 12390: Custom Menu 2 Dropdown Links (dataNtext - JSON)
+
+    $query = $this->select('cmsPropertyData', 'pd');
+    $query->innerJoin('cmsDocument', 'doc', 'doc.nodeId = pd.contentNodeId AND doc.versionId = pd.versionId');
+    $query->fields('pd', ['propertytypeid', 'dataNvarchar', 'dataNtext']);
+    $query->condition('pd.contentNodeId', $nodeId);
+    $query->condition('pd.propertytypeid', [12385, 12386, 12387, 12388, 12389, 12390], 'IN');
+    $query->condition('doc.published', 1);
+    $results = $query->execute()->fetchAll();
+
+    $data = [];
+    foreach ($results as $result) {
+      $data[$result['propertytypeid']] = [
+        'varchar' => $result['dataNvarchar'],
+        'text' => $result['dataNtext'],
+      ];
+    }
+
+    // Process Menu 1
+    if (!empty($data[12385]['varchar'])) {
+      $menu1 = [
+        'label' => $data[12385]['varchar'],
+        'links' => [],
+        'is_dropdown' => FALSE,
+      ];
+
+      // Single Link
+      if (!empty($data[12386]['text'])) {
+        $links = json_decode($data[12386]['text'], TRUE);
+        if (!empty($links) && is_array($links)) {
+          foreach ($links as $link) {
+            $menu1['links'][] = [
+              'title' => $link['name'] ?? '',
+              'uri' => $link['url'] ?? '',
+            ];
+          }
+        }
+      }
+
+      // Dropdown Links (if single link is empty or as an alternative)
+      if (empty($menu1['links']) && !empty($data[12387]['text'])) {
+        $dropdown = json_decode($data[12387]['text'], TRUE);
+        if (!empty($dropdown['fieldsets'])) {
+          $menu1['is_dropdown'] = TRUE;
+          foreach ($dropdown['fieldsets'] as $fieldset) {
+            $label = '';
+            $url = '';
+            foreach ($fieldset['properties'] as $prop) {
+              if ($prop['alias'] == 'label') {
+                $label = $prop['value'];
+              }
+              if ($prop['alias'] == 'link') {
+                $link_data = json_decode($prop['value'] ?? '[]', TRUE);
+                $url = $link_data[0]['url'] ?? '';
+                if (empty($label)) {
+                  $label = $link_data[0]['name'] ?? '';
+                }
+              }
+            }
+            if (!empty($label) || !empty($url)) {
+              $menu1['links'][] = [
+                'title' => $label,
+                'uri' => $url,
+              ];
+            }
+          }
+        }
+      }
+
+      if (!empty($menu1['links'])) {
+        $menus[1] = $menu1;
+      }
+      elseif (!empty($menu1['label'])) {
+        // Even if no links, maybe it's just a label? The task says it will be either pulldown or single link.
+        // If it's a label but no links found in 12386/12387, we might still want it?
+        // Actually, if it's a single link, sometimes the label is the link text.
+        $menus[1] = $menu1;
+      }
+    }
+
+    // Process Menu 2
+    if (!empty($data[12388]['varchar'])) {
+      $menu2 = [
+        'label' => $data[12388]['varchar'],
+        'links' => [],
+        'is_dropdown' => FALSE,
+      ];
+
+      // Single Link
+      if (!empty($data[12389]['text'])) {
+        $links = json_decode($data[12389]['text'], TRUE);
+        if (!empty($links) && is_array($links)) {
+          foreach ($links as $link) {
+            $menu2['links'][] = [
+              'title' => $link['name'] ?? '',
+              'uri' => $link['url'] ?? '',
+            ];
+          }
+        }
+      }
+
+      // Dropdown Links
+      if (empty($menu2['links']) && !empty($data[12390]['text'])) {
+        $dropdown = json_decode($data[12390]['text'], TRUE);
+        if (!empty($dropdown['fieldsets'])) {
+          $menu2['is_dropdown'] = TRUE;
+          foreach ($dropdown['fieldsets'] as $fieldset) {
+            $label = '';
+            $url = '';
+            foreach ($fieldset['properties'] as $prop) {
+              if ($prop['alias'] == 'label') {
+                $label = $prop['value'];
+              }
+              if ($prop['alias'] == 'link') {
+                $link_data = json_decode($prop['value'] ?? '[]', TRUE);
+                $url = $link_data[0]['url'] ?? '';
+                if (empty($label)) {
+                  $label = $link_data[0]['name'] ?? '';
+                }
+              }
+            }
+            if (!empty($label) || !empty($url)) {
+              $menu2['links'][] = [
+                'title' => $label,
+                'uri' => $url,
+              ];
+            }
+          }
+        }
+      }
+
+      if (!empty($menu2['links']) || !empty($menu2['label'])) {
+        $menus[2] = $menu2;
+      }
+    }
+
+    return $menus;
   }
 
 }

@@ -1,0 +1,39 @@
+id: usda_ars_migrate_custom_menus_rel
+label: USDA ARS Locations' Custom Menus Group Relationship
+migration_group: usda_ars_migrate
+
+source:
+  plugin: ars_custom_menus
+
+destination:
+  plugin: entity:group_relationship
+
+process:
+  gid: nodeId
+  entity_id:
+    plugin: migration_lookup
+    migration: usda_ars_migrate_custom_menus
+    source: nodeId
+  group_type:
+    plugin: usda_ars_group_type
+    source: locationType
+  plugin_id:
+    plugin: default_value
+    default_value: 'group_content_menu:research_group_menu'
+  # The 'type' field in group_relationship is usually {group_type}-{plugin_id} but often hashed or mapped.
+  # Based on usda_ars_migrate_content_groups.yml, it uses usda_relationship_type_lookup.
+  type:
+    - plugin: concat
+      source:
+        - '@group_type'
+        - plugin_id
+      delimiter: '-'
+    - plugin: usda_ars_group_relationship_type_lookup
+
+dependencies:
+  enforced:
+    module:
+      - usda_ars_migrate
+  required:
+    - usda_ars_migrate_custom_menus
+    - usda_ars_migrate_locations
