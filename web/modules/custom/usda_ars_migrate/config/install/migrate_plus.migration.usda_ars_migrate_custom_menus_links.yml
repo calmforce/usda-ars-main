@@ -1,5 +1,5 @@
 id: usda_ars_migrate_custom_menus_links
-label: USDA ARS Locations' Custom Menus Links
+label: 24 - USDA ARS Locations' Custom Menus Links
 migration_group: usda_ars_migrate
 
 source:
@@ -50,5 +50,6 @@ dependencies:
   enforced:
     module:
       - usda_ars_migrate
+migration_dependencies:
   required:
     - usda_ars_migrate_custom_menus
