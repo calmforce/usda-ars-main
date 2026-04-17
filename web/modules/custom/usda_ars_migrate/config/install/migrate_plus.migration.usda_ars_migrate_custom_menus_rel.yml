@@ -26,9 +26,9 @@ process:
     - plugin: concat
       source:
         - '@group_type'
-        - plugin_id
+        - '@plugin_id'
       delimiter: '-'
-    - plugin: usda_ars_group_relationship_type_lookup
+    - plugin: usda_relationship_type_lookup
 
 dependencies:
   enforced:

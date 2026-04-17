@@ -9,6 +9,7 @@ destination:
   plugin: entity:group_content_menu
 
 process:
+  id: nodeId
   bundle:
     plugin: default_value
     default_value: research_group_menu
