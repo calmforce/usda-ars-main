@@ -27,13 +27,17 @@ class UsdaArsCustomMenus extends SqlBase {
   public function query() {
     $query = $this->select('umbracoNode', 'n');
     $query->innerJoin('cmsContent', 'c', 'c.nodeId = n.id');
+    $query->innerJoin('cmsPropertyData', 'pd', 'c.nodeId = pd.contentNodeId');
     $query->innerJoin('cmsContentType', 'ct', 'c.contentType = ct.nodeId');
-    $query->innerJoin('cmsDocument', 'doc', 'doc.nodeId = n.id');
+    $query->innerJoin('cmsDocument', 'doc', 'doc.nodeId = pd.contentNodeId AND doc.versionId = pd.versionId');
     $query->addField('n', 'id', 'nodeId');
     $query->addField('n', 'text', 'locationName');
     $query->addField('ct', 'alias', 'locationType');
     $query->condition('doc.published', 1);
     $query->condition('ct.alias', ['Area', 'City', 'ResearchUnit'], 'IN');
+    // Custom Menu 1 Label MUST be non-empty.
+    $query->condition('pd.propertytypeid', 12385);
+    $query->isNotNull('pd.dataNvarchar');
     $query->orderBy('n.id', 'DESC');
 
     return $query;
