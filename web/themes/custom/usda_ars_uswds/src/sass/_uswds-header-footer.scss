@@ -172,9 +172,10 @@ $bg-gray: #dfe1e2;
       width: 32px;
       height: 32px;
 
-      &.usa-social-link--twitter {
+      &.usa-social-link--twitter img{
         background: #ddd;
         padding: 5px;
+        height: 32px;
       }
     }
 
@@ -186,6 +187,7 @@ $bg-gray: #dfe1e2;
 
     a {
       background-color: transparent;
+      display: contents;
     }
   }
 }
@@ -379,7 +381,7 @@ ul.menu--footer-secondary {
       }
     }
   }
-  
+
   .secondary {
     padding: 10px 0;
   }
@@ -469,7 +471,7 @@ ul.menu--footer-secondary {
   width: 75px;
 }
 
-.form-actions.js-form-wrapper.form-wrapper {
+.simple-search-form .form-actions.js-form-wrapper.form-wrapper {
   position: relative;
   float: left;
   margin-top: -1px;
