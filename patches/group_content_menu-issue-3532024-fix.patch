@@ -1,0 +1,19 @@
+diff --git a/group_content_menu.module b/group_content_menu.module
+index 1b5903b..3a0335e 100644
+--- a/group_content_menu.module
++++ b/group_content_menu.module
+@@ -25,6 +25,15 @@ use Drupal\node\NodeInterface;
+ use Drupal\tmgmt\JobInterface;
+
+ /**
++ * Implements hook_ENTITY_TYPE_delete() for group_relationship.
++ */
++#[LegacyHook]
++function group_content_menu_group_relationship_delete(EntityInterface $entity): void {
++  \Drupal::service('group_content_menu.hooks')->groupRelationshipDelete($entity);
++}
++
++/**
+  * Implements hook_theme().
+  */
+ function group_content_menu_theme() {
