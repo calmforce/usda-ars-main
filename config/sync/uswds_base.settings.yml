@@ -1,13 +1,15 @@
 _core:
   default_config_hash: jGki-7nda0djsy9A00ndxpEbTN8pzG84cSmwT5JKIW0
+favicon:
+  mimetype: image/vnd.microsoft.icon
+  path: 'public://favicon_0.ico'
+  use_default: false
 features:
-  node_user_picture: true
   comment_user_picture: true
   comment_user_verification: true
   favicon: true
+  node_user_picture: true
 logo:
-  use_default: true
-favicon:
   use_default: true
 cdn_provider: custom
 cdn_custom_img: 'https://cdn.jsdelivr.net/npm/@uswds/uswds@3.4.1/dist/img'
