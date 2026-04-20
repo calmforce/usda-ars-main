@@ -1,11 +1,12 @@
 diff --git a/group_content_menu.module b/group_content_menu.module
-index 1b5903b..3a0335e 100644
+index f7fec9065ed5a65758ff6738bf9f844557669f83..4c293937aaedc503bf15a779e40447303d113b92 100644
 --- a/group_content_menu.module
 +++ b/group_content_menu.module
-@@ -25,6 +25,15 @@ use Drupal\node\NodeInterface;
- use Drupal\tmgmt\JobInterface;
+@@ -200,6 +200,14 @@ function group_content_menu_entity_predelete(EntityInterface $entity): void {
+   \Drupal::service('group_content_menu.hooks')->entityPredelete($entity);
+ }
 
- /**
++/**
 + * Implements hook_ENTITY_TYPE_delete() for group_relationship.
 + */
 +#[LegacyHook]
@@ -13,7 +14,314 @@ index 1b5903b..3a0335e 100644
 +  \Drupal::service('group_content_menu.hooks')->groupRelationshipDelete($entity);
 +}
 +
-+/**
-  * Implements hook_theme().
+ /**
+  * Implements hook_ENTITY_TYPE_delete().
   */
- function group_content_menu_theme() {
+diff --git a/src/Entity/GroupContentMenu.php b/src/Entity/GroupContentMenu.php
+index b821e67578a99292a710d51d34a6318bea87f5b9..0b58f7202dd6c533ea087cc1ab16365363982257 100644
+--- a/src/Entity/GroupContentMenu.php
++++ b/src/Entity/GroupContentMenu.php
+@@ -74,6 +74,13 @@ class GroupContentMenu extends ContentEntityBase implements GroupContentMenuInte
+
+   use EntityPublishedTrait;
+
++  /**
++   * Cached route parameters for URL generation during deletion.
++   *
++   * @var array
++   */
++  private array $cachedRouteParameters = [];
++
+   /**
+    * {@inheritdoc}
+    */
+@@ -102,6 +109,13 @@ class GroupContentMenu extends ContentEntityBase implements GroupContentMenuInte
+     return $fields;
+   }
+
++  /**
++   * {@inheritdoc}
++   */
++  public function setRouteParameters(array $parameters): void {
++    $this->cachedRouteParameters = $parameters;
++  }
++
+   /**
+    * {@inheritdoc}
+    */
+@@ -114,6 +128,9 @@ class GroupContentMenu extends ContentEntityBase implements GroupContentMenuInte
+       $uri_route_parameters['group'] = $group_relationship->getGroup()->id();
+       $uri_route_parameters['group_content_menu_type'] = $group_relationship->getEntity()->bundle();
+     }
++    elseif ($this->cachedRouteParameters) {
++      $uri_route_parameters += $this->cachedRouteParameters;
++    }
+     else {
+       throw new EntityMalformedException(sprintf('The "%s" entity with the ID "%s" cannot have a URI as it does not have a group relationship', $this->getEntityTypeId(), $this->id()));
+     }
+diff --git a/src/GroupContentMenuInterface.php b/src/GroupContentMenuInterface.php
+index 63b362e60a13f2f4a7afad426c1b84e39a093408..35a25ea3199e3539ed6a22c5a4e13cfd5bfcff9e 100644
+--- a/src/GroupContentMenuInterface.php
++++ b/src/GroupContentMenuInterface.php
+@@ -14,4 +14,17 @@ interface GroupContentMenuInterface extends ContentEntityInterface {
+    */
+   const MENU_PREFIX = 'group_menu_link_content-';
+
++  /**
++   * Caches route parameters for URL generation during entity deletion.
++   *
++   * When a group_content_menu is deleted after its group relationship has
++   * already been removed from the database, urlRouteParameters() can no longer
++   * look up the owning group. Call this method before deletion to provide the
++   * route parameters so that toUrl() still returns a valid URL.
++   *
++   * @param array $parameters
++   *   An associative array of route parameters, keyed by parameter name.
++   */
++  public function setRouteParameters(array $parameters): void;
++
+ }
+diff --git a/src/Hook/GroupContentMenuHooks.php b/src/Hook/GroupContentMenuHooks.php
+index d968b210ae1473dc8ccd410504344a44cae00180..af9aa4a039f1a41883e557d159d8b36619520072 100644
+--- a/src/Hook/GroupContentMenuHooks.php
++++ b/src/Hook/GroupContentMenuHooks.php
+@@ -10,6 +10,7 @@ use Drupal\Core\Hook\Order\OrderAfter;
+ use Drupal\Core\Menu\MenuLinkManagerInterface;
+ use Drupal\Core\StringTranslation\StringTranslationTrait;
+ use Drupal\group\Entity\GroupRelationship;
++use Drupal\group\Entity\GroupRelationshipInterface;
+ use Drupal\group_content_menu\GroupContentMenuInterface;
+ use Drupal\Core\Hook\Attribute\Hook;
+
+@@ -20,6 +21,13 @@ final class GroupContentMenuHooks {
+
+   use StringTranslationTrait;
+
++  /**
++   * Tracks menus currently being deleted to prevent re-entry.
++   *
++   * @var list<int>
++   */
++  private static array $deletingMenus = [];
++
+   public function __construct(
+     private readonly MenuLinkManagerInterface $menuLinkManager,
+   ) {}
+@@ -30,6 +38,17 @@ final class GroupContentMenuHooks {
+   #[Hook(hook: 'entity_predelete', order: new OrderAfter(['menu_link_content', 'redirect']))]
+   public function entityPredelete(EntityInterface $entity): void {
+     if ($entity instanceof GroupContentMenuInterface) {
++      self::$deletingMenus[] = (int) $entity->id();
++      // Cache group route parameters before relationships are deleted, so that
++      // urlRouteParameters() can still generate valid URLs when modules like
++      // redirect call toUrl() in entity_delete hooks.
++      $group_relationships = GroupRelationship::loadByEntity($entity);
++      if ($group_relationship = reset($group_relationships)) {
++        $entity->setRouteParameters([
++          'group' => $group_relationship->getGroup()->id(),
++          'group_content_menu_type' => $entity->bundle(),
++        ]);
++      }
+       $this->menuLinkManager->deleteLinksInMenu(GroupContentMenuInterface::MENU_PREFIX . $entity->id());
+     }
+     // Remove any group contents related to this menu before removing the menu.
+@@ -42,4 +61,33 @@ final class GroupContentMenuHooks {
+     }
+   }
+
++  /**
++   * Implements hook_ENTITY_TYPE_delete() for group_relationship.
++   *
++   * Deletes the group content menu if its last group relationship is removed.
++   */
++  #[Hook(hook: 'group_relationship_delete')]
++  public function groupRelationshipDelete(EntityInterface $entity): void {
++    assert($entity instanceof GroupRelationshipInterface);
++    $menu = $entity->getEntity();
++    if (!$menu instanceof GroupContentMenuInterface) {
++      return;
++    }
++    // Do not re-delete a menu that is already being deleted.
++    if (in_array((int) $menu->id(), self::$deletingMenus, TRUE)) {
++      return;
++    }
++    // Delete the menu if this was its only group relationship.
++    if (empty(GroupRelationship::loadByEntity($menu))) {
++      // Cache the group route parameters from the relationship being deleted,
++      // so that urlRouteParameters() can still generate valid URLs during
++      // the menu's deletion (other modules call toUrl() in delete hooks).
++      $menu->setRouteParameters([
++        'group' => $entity->getGroup()->id(),
++        'group_content_menu_type' => $menu->bundle(),
++      ]);
++      $menu->delete();
++    }
++  }
++
+ }
+diff --git a/tests/src/Kernel/GroupContentMenuEntityTest.php b/tests/src/Kernel/GroupContentMenuEntityTest.php
+index c2b9a91696615775cd76c19e6a1da8be6b26f5c9..92c2232477b9aebb9a0b82e03997f7df99ef69b5 100644
+--- a/tests/src/Kernel/GroupContentMenuEntityTest.php
++++ b/tests/src/Kernel/GroupContentMenuEntityTest.php
+@@ -105,4 +105,25 @@ class GroupContentMenuEntityTest extends KernelTestBase {
+     $menu1->toUrl();
+   }
+
++  /**
++   * Tests that toUrl() works with cached route parameters.
++   */
++  public function testToUrlWithCachedRouteParameters(): void {
++    $menu1 = GroupContentMenu::create([
++      'bundle' => 'nav',
++      'label' => 'Menu1',
++    ]);
++    $menu1->save();
++
++    // Simulate the deletion scenario: the group relationship is gone but
++    // route parameters were cached before deletion.
++    $menu1->setRouteParameters([
++      'group' => 42,
++      'group_content_menu_type' => 'nav',
++    ]);
++
++    $url = $menu1->toUrl();
++    static::assertEquals(42, $url->getRouteParameters()['group']);
++  }
++
+ }
+diff --git a/tests/src/Kernel/GroupContentMenuHooksTest.php b/tests/src/Kernel/GroupContentMenuHooksTest.php
+new file mode 100644
+index 0000000000000000000000000000000000000000..ceb1d35bd7b6de7b795ef64d5b51c00b8f986bcf
+--- /dev/null
++++ b/tests/src/Kernel/GroupContentMenuHooksTest.php
+@@ -0,0 +1,130 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Drupal\Tests\group_content_menu\Kernel;
++
++use Drupal\group\Entity\GroupTypeInterface;
++use Drupal\group_content_menu\Entity\GroupContentMenu;
++use Drupal\group_content_menu\Entity\GroupContentMenuType;
++use Drupal\Tests\group\Kernel\GroupKernelTestBase;
++
++/**
++ * Tests the group_relationship_delete hook logic.
++ *
++ * @coversDefaultClass \Drupal\group_content_menu\Hook\GroupContentMenuHooks
++ * @group group_content_menu
++ */
++class GroupContentMenuHooksTest extends GroupKernelTestBase {
++
++  /**
++   * {@inheritdoc}
++   */
++  protected static $modules = [
++    'group_content_menu',
++    'entity',
++    'flexible_permissions',
++    'group',
++    'options',
++  ];
++
++  /**
++   * The group type used for testing.
++   */
++  private GroupTypeInterface $groupType;
++
++  /**
++   * {@inheritdoc}
++   */
++  protected function setUp(): void {
++    parent::setUp();
++    $this->installEntitySchema('group_content_menu');
++
++    GroupContentMenuType::create([
++      'id' => 'nav',
++      'label' => 'Navigation',
++    ])->save();
++
++    $this->groupType = $this->createGroupType();
++
++    /** @var \Drupal\group\Entity\Storage\GroupRelationshipTypeStorageInterface $storage */
++    $storage = $this->entityTypeManager()->getStorage('group_relationship_type');
++    $relationshipType = $storage->createFromPlugin(
++      $this->groupType,
++      'group_content_menu:nav',
++      ['entity_cardinality' => 0],
++    );
++    $storage->save($relationshipType);
++  }
++
++  /**
++   * Tests menu is deleted when its only relationship is removed.
++   *
++   * @covers ::groupRelationshipDelete
++   */
++  public function testMenuDeletedWhenOnlyRelationshipRemoved(): void {
++    $group = $this->createGroup(['type' => $this->groupType->id()]);
++    $menu = GroupContentMenu::create([
++      'bundle' => 'nav',
++      'label' => 'Test Menu',
++    ]);
++    $menu->save();
++    $menuId = $menu->id();
++
++    $relationship = $group->addRelationship($menu, 'group_content_menu:nav');
++    $relationship->delete();
++
++    static::assertNull(GroupContentMenu::load($menuId));
++  }
++
++  /**
++   * Tests menu is deleted cleanly when the menu itself is deleted directly.
++   *
++   * Verifies that the re-entry guard prevents infinite recursion when
++   * entityPredelete deletes relationships, which triggers
++   * groupRelationshipDelete, which would otherwise try to delete the menu again.
++   *
++   * @covers ::entityPredelete
++   * @covers ::groupRelationshipDelete
++   */
++  public function testMenuDeletedDirectlyWithRelationship(): void {
++    $group = $this->createGroup(['type' => $this->groupType->id()]);
++    $menu = GroupContentMenu::create([
++      'bundle' => 'nav',
++      'label' => 'Test Menu',
++    ]);
++    $menu->save();
++    $menuId = $menu->id();
++
++    $group->addRelationship($menu, 'group_content_menu:nav');
++    $menu->delete();
++
++    static::assertNull(GroupContentMenu::load($menuId));
++    // Verify the relationship was also cleaned up.
++    $relationships = \Drupal\group\Entity\GroupRelationship::loadByEntity($menu);
++    static::assertEmpty($relationships);
++  }
++
++  /**
++   * Tests menu is NOT deleted when other relationships remain.
++   *
++   * @covers ::groupRelationshipDelete
++   */
++  public function testMenuNotDeletedWhenOtherRelationshipsRemain(): void {
++    $group1 = $this->createGroup(['type' => $this->groupType->id()]);
++    $group2 = $this->createGroup(['type' => $this->groupType->id()]);
++    $menu = GroupContentMenu::create([
++      'bundle' => 'nav',
++      'label' => 'Test Menu',
++    ]);
++    $menu->save();
++    $menuId = $menu->id();
++
++    $relationship1 = $group1->addRelationship($menu, 'group_content_menu:nav');
++    $group2->addRelationship($menu, 'group_content_menu:nav');
++
++    $relationship1->delete();
++    static::assertNotNull(GroupContentMenu::load($menuId));
++  }
++
++}
