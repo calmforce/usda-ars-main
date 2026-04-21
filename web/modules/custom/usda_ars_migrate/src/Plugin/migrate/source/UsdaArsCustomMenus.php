@@ -37,6 +37,8 @@ class UsdaArsCustomMenus extends SqlBase {
     $query->condition('ct.alias', ['Area', 'City', 'ResearchUnit'], 'IN');
     // Custom Menu 1 Label MUST be non-empty.
     $query->condition('pd.propertytypeid', 12385);
+
+    $query->condition('n.id', 169239);
     $query->isNotNull('pd.dataNvarchar');
     $query->orderBy('n.id', 'DESC');
 
@@ -187,20 +189,19 @@ class UsdaArsCustomMenus extends SqlBase {
       if (!empty($data[12386]['text'])) {
         $links = json_decode($data[12386]['text'], TRUE);
         if (!empty($links) && is_array($links)) {
-          foreach ($links as $link) {
-            if (empty($link['url'])) {
-              continue;
+          $link = reset($links);
+            if ((empty($link['url']) || $link['url'] === '#') && (!empty($link['id']) && is_numeric($link['id']))) {
+              $link['nodeId'] = $link['id'];
             }
             $menu1['links'][] = [
-              'title' => $link['name'] ?? $link['url'],
-              'uri' => $link['url'],
+              'title' => $menu1['label'],
+              'uri' => empty($link['nodeId']) ? 'internal:' . $link['url'] : 'internal:/node/' . $link['nodeId'],
             ];
-          }
         }
       }
 
       // Dropdown Links (if single link is empty or as an alternative)
-      if (empty($menu1['links']) && !empty($data[12387]['text'])) {
+      if (empty($menu1['links']) && !empty($data[12387]['text']) && $data[12387]['text'] != '{"fieldsets":[]}') {
         $dropdown = json_decode($data[12387]['text'], TRUE);
         if (!empty($dropdown['fieldsets'])) {
           $menu1['is_dropdown'] = TRUE;
@@ -222,7 +223,7 @@ class UsdaArsCustomMenus extends SqlBase {
             if (!empty($label) && !empty($url)) {
               $menu1['links'][] = [
                 'title' => $label,
-                'uri' => $url,
+                'uri' => 'internal:' . $url,
               ];
             }
           }
@@ -233,8 +234,6 @@ class UsdaArsCustomMenus extends SqlBase {
         $menus[1] = $menu1;
       }
       elseif (!empty($menu1['label'])) {
-        // Even if no links, maybe it's just a label? The task says it will be either pulldown or single link.
-        // If it's a label but no links found in 12386/12387, we might still want it?
         // Actually, if it's a single link, sometimes the label is the link text.
         $menus[1] = $menu1;
       }
@@ -252,20 +251,19 @@ class UsdaArsCustomMenus extends SqlBase {
       if (!empty($data[12389]['text'])) {
         $links = json_decode($data[12389]['text'], TRUE);
         if (!empty($links) && is_array($links)) {
-          foreach ($links as $link) {
-            if (empty($link['url'])) {
-              continue;
-            }
-            $menu2['links'][] = [
-              'title' => $link['name'] ?? $link['url'],
-              'uri' => $link['url'],
-            ];
+          $link = reset($links);
+          if ((empty($link['url']) || $link['url'] === '#') && (!empty($link['id']) && is_numeric($link['id']))) {
+            $link['nodeId'] = $link['id'];
           }
+          $menu2['links'][] = [
+            'title' => $menu2['label'],
+            'uri' => empty($link['nodeId']) ? 'internal:' . $link['url'] : 'internal:/node/' . $link['nodeId'],
+          ];
         }
       }
 
       // Dropdown Links
-      if (empty($menu2['links']) && !empty($data[12390]['text'])) {
+      if (empty($menu2['links']) && !empty($data[12390]['text']) && $data[12390]['text'] != '{"fieldsets":[]}') {
         $dropdown = json_decode($data[12390]['text'], TRUE);
         if (!empty($dropdown['fieldsets'])) {
           $menu2['is_dropdown'] = TRUE;
@@ -287,7 +285,7 @@ class UsdaArsCustomMenus extends SqlBase {
             if (!empty($label) && !empty($url)) {
               $menu2['links'][] = [
                 'title' => $label,
-                'uri' => $url,
+                'uri' => 'internal:' . $url,
               ];
             }
           }

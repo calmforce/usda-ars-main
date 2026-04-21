@@ -5,6 +5,8 @@ migration_group: usda_ars_migrate
 source:
   plugin: ars_custom_menus
   mode: link
+  constants:
+    prefix: 'group_menu_link_content'
 
 destination:
   plugin: entity:menu_link_content
@@ -13,17 +15,18 @@ process:
   bundle:
     plugin: default_value
     default_value: menu_link_content
-  menu_name:
+  menu_id:
     - plugin: migration_lookup
       migration: usda_ars_migrate_custom_menus
       source: nodeId
     - plugin: skip_on_empty
       method: row
+  menu_name:
     - plugin: concat
       source:
-        - source_constants/prefix
-        - '@menu_name'
-      delimiter: ''
+        - 'constants/prefix'
+        - '@menu_id'
+      delimiter: '-'
   title: title
   link:
     plugin: skip_on_empty
@@ -42,9 +45,6 @@ process:
     source:
       - menu_index
       - link_index
-
-source_constants:
-  prefix: 'group_menu_link_content-'
 
 dependencies:
   enforced:
