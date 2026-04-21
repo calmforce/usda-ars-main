@@ -214,13 +214,17 @@ class UsdaArsCustomMenus extends SqlBase {
               }
               if ($prop['alias'] == 'link') {
                 $link_data = json_decode($prop['value'] ?? '[]', TRUE);
-                $url = $link_data[0]['url'] ?? '';
+                $link = $link_data[0] ?? [];
+                if ((empty($link['url']) || $link['url'] === '#') && (!empty($link['id']) && is_numeric($link['id']))) {
+                  $link['nodeId'] = $link['id'];
+                }
+                $url = empty($link['nodeId']) ? ($link['url'] ?? '') : '/node/' . $link['nodeId'];
                 if (empty($label)) {
-                  $label = $link_data[0]['name'] ?? '';
+                  $label = $link['name'] ?? '';
                 }
               }
             }
-            if (!empty($label) && !empty($url)) {
+            if (!empty($label) && ($url !== '' || !empty($link['nodeId']))) {
               $menu1['links'][] = [
                 'title' => $label,
                 'uri' => 'internal:' . $url,
@@ -276,13 +280,17 @@ class UsdaArsCustomMenus extends SqlBase {
               }
               if ($prop['alias'] == 'link') {
                 $link_data = json_decode($prop['value'] ?? '[]', TRUE);
-                $url = $link_data[0]['url'] ?? '';
+                $link = $link_data[0] ?? [];
+                if ((empty($link['url']) || $link['url'] === '#') && (!empty($link['id']) && is_numeric($link['id']))) {
+                  $link['nodeId'] = $link['id'];
+                }
+                $url = empty($link['nodeId']) ? ($link['url'] ?? '') : '/node/' . $link['nodeId'];
                 if (empty($label)) {
-                  $label = $link_data[0]['name'] ?? '';
+                  $label = $link['name'] ?? '';
                 }
               }
             }
-            if (!empty($label) && !empty($url)) {
+            if (!empty($label) && ($url !== '' || !empty($link['nodeId']))) {
               $menu2['links'][] = [
                 'title' => $label,
                 'uri' => 'internal:' . $url,
