@@ -192,13 +192,13 @@ class UsdaArsCustomMenus extends SqlBase {
         $links = json_decode($data[12386]['text'], TRUE);
         if (!empty($links) && is_array($links)) {
           $link = reset($links);
-            if ((empty($link['url']) || $link['url'] === '#') && (!empty($link['id']) && is_numeric($link['id']))) {
-              $link['nodeId'] = $link['id'];
-            }
-            $menu1['links'][] = [
-              'title' => $menu1['label'],
-              'uri' => empty($link['nodeId']) ? 'internal:' . $link['url'] : 'internal:/node/' . $link['nodeId'],
-            ];
+          if (!empty($link['id']) && is_numeric($link['id'])) {
+            $link['nodeId'] = $link['id'];
+          }
+          $menu1['links'][] = [
+            'title' => $menu1['label'],
+            'uri' => empty($link['nodeId']) ? 'internal:' . ($link['url'] ?? '') : 'internal:/node/' . $link['nodeId'],
+          ];
         }
       }
 
@@ -217,7 +217,7 @@ class UsdaArsCustomMenus extends SqlBase {
               if ($prop['alias'] == 'link') {
                 $link_data = json_decode($prop['value'] ?? '[]', TRUE);
                 $link = $link_data[0] ?? [];
-                if ((empty($link['url']) || $link['url'] === '#') && (!empty($link['id']) && is_numeric($link['id']))) {
+                if (!empty($link['id']) && is_numeric($link['id'])) {
                   $link['nodeId'] = $link['id'];
                 }
                 $url = empty($link['nodeId']) ? ($link['url'] ?? '') : '/node/' . $link['nodeId'];
@@ -258,12 +258,12 @@ class UsdaArsCustomMenus extends SqlBase {
         $links = json_decode($data[12389]['text'], TRUE);
         if (!empty($links) && is_array($links)) {
           $link = reset($links);
-          if ((empty($link['url']) || $link['url'] === '#') && (!empty($link['id']) && is_numeric($link['id']))) {
+          if (!empty($link['id']) && is_numeric($link['id'])) {
             $link['nodeId'] = $link['id'];
           }
           $menu2['links'][] = [
             'title' => $menu2['label'],
-            'uri' => empty($link['nodeId']) ? 'internal:' . $link['url'] : 'internal:/node/' . $link['nodeId'],
+            'uri' => empty($link['nodeId']) ? 'internal:' . ($link['url'] ?? '') : 'internal:/node/' . $link['nodeId'],
           ];
         }
       }
@@ -283,7 +283,7 @@ class UsdaArsCustomMenus extends SqlBase {
               if ($prop['alias'] == 'link') {
                 $link_data = json_decode($prop['value'] ?? '[]', TRUE);
                 $link = $link_data[0] ?? [];
-                if ((empty($link['url']) || $link['url'] === '#') && (!empty($link['id']) && is_numeric($link['id']))) {
+                if (!empty($link['id']) && is_numeric($link['id'])) {
                   $link['nodeId'] = $link['id'];
                 }
                 $url = empty($link['nodeId']) ? ($link['url'] ?? '') : '/node/' . $link['nodeId'];
