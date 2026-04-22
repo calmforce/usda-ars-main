@@ -38,7 +38,7 @@ class UsdaArsCustomMenus extends SqlBase {
     // Custom Menu 1 Label MUST be non-empty.
     $query->condition('pd.propertytypeid', 12385);
 
-    $query->condition('n.id', 169239);
+    $query->condition('n.id', [169239, 167633], 'IN');
     $query->isNotNull('pd.dataNvarchar');
     $query->orderBy('n.id', 'DESC');
 
@@ -118,6 +118,7 @@ class UsdaArsCustomMenus extends SqlBase {
           $top_level_row['title'] = $menu['label'];
           $top_level_row['uri'] = $menu['is_dropdown'] ? 'route:<nolink>' : ($menu['links'][0]['uri'] ?? 'route:<nolink>');
           $top_level_row['parent'] = NULL;
+          $top_level_row['expanded'] = 1;
           // Generate a unique ID for the top level item
           $top_level_row['link_id'] = $row['nodeId'] . '_' . $menu_index . '_0';
           yield $top_level_row;
@@ -131,6 +132,7 @@ class UsdaArsCustomMenus extends SqlBase {
               $child_row['title'] = $link['title'];
               $child_row['uri'] = $link['uri'];
               $child_row['parent'] = $top_level_row['link_id'];
+              $child_row['expanded'] = 0;
               $child_row['link_id'] = $row['nodeId'] . '_' . $menu_index . '_' . ($child_index + 1);
               yield $child_row;
             }
