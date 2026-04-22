@@ -34,6 +34,7 @@ visibility:
     context_mapping:
       group: '@group.group_route_context:group'
     group_types:
+      area: area
       headquarters: headquarters
       resrch_unit: resrch_unit
       rsch_center: rsch_center
