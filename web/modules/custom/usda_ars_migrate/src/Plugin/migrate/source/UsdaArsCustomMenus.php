@@ -37,8 +37,8 @@ class UsdaArsCustomMenus extends SqlBase {
     $query->condition('ct.alias', ['Area', 'City', 'ResearchUnit'], 'IN');
     // Custom Menu 1 Label MUST be non-empty.
     $query->condition('pd.propertytypeid', 12385);
-
-    $query->condition('n.id', [169239, 167633], 'IN');
+   // $query->condition('n.id', 165817);
+      //$query->condition('n.id', [169239, 167633], 'IN');
     $query->isNotNull('pd.dataNvarchar');
     $query->orderBy('n.id', 'DESC');
 
@@ -195,10 +195,16 @@ class UsdaArsCustomMenus extends SqlBase {
           if (!empty($link['id']) && is_numeric($link['id'])) {
             $link['nodeId'] = $link['id'];
           }
-          $menu1['links'][] = [
-            'title' => $menu1['label'],
-            'uri' => empty($link['nodeId']) ? 'internal:' . ($link['url'] ?? '') : 'internal:/node/' . $link['nodeId'],
-          ];
+          $url = empty($link['nodeId']) ? ($link['url'] ?? '') : '/node/' . $link['nodeId'];
+          if (!empty($url)) {
+            if (!str_starts_with($url, 'http') && !str_starts_with($url, 'https')) {
+              $url = 'internal:' . $url;
+            }
+            $menu1['links'][] = [
+              'title' => $menu1['label'],
+              'uri' => $url,
+            ];
+          }
         }
       }
 
@@ -221,15 +227,21 @@ class UsdaArsCustomMenus extends SqlBase {
                   $link['nodeId'] = $link['id'];
                 }
                 $url = empty($link['nodeId']) ? ($link['url'] ?? '') : '/node/' . $link['nodeId'];
+                if (empty($url)) {
+                  continue;
+                }
+                if (!str_starts_with($url, 'http') && !str_starts_with($url, 'https')) {
+                  $url = 'internal:' . $url;
+                }
                 if (empty($label)) {
                   $label = $link['name'] ?? '';
                 }
               }
             }
-            if (!empty($label) && ($url !== '' || !empty($link['nodeId']))) {
+            if (!empty($label) && ($url !== '')) {
               $menu1['links'][] = [
                 'title' => $label,
-                'uri' => 'internal:' . $url,
+                'uri' => $url,
               ];
             }
           }
@@ -261,10 +273,16 @@ class UsdaArsCustomMenus extends SqlBase {
           if (!empty($link['id']) && is_numeric($link['id'])) {
             $link['nodeId'] = $link['id'];
           }
-          $menu2['links'][] = [
-            'title' => $menu2['label'],
-            'uri' => empty($link['nodeId']) ? 'internal:' . ($link['url'] ?? '') : 'internal:/node/' . $link['nodeId'],
-          ];
+          $url = empty($link['nodeId']) ? ($link['url'] ?? '') : '/node/' . $link['nodeId'];
+          if (!empty($url)) {
+            if (!str_starts_with($url, 'http') && !str_starts_with($url, 'https')) {
+              $url = 'internal:' . $url;
+            }
+            $menu2['links'][] = [
+              'title' => $menu2['label'],
+              'uri' => $url,
+            ];
+          }
         }
       }
 
@@ -287,15 +305,21 @@ class UsdaArsCustomMenus extends SqlBase {
                   $link['nodeId'] = $link['id'];
                 }
                 $url = empty($link['nodeId']) ? ($link['url'] ?? '') : '/node/' . $link['nodeId'];
+                if (empty($url)) {
+                  continue;
+                }
+                if (!str_starts_with($url, 'http') && !str_starts_with($url, 'https')) {
+                  $url = 'internal:' . $url;
+                }
                 if (empty($label)) {
                   $label = $link['name'] ?? '';
                 }
               }
             }
-            if (!empty($label) && ($url !== '' || !empty($link['nodeId']))) {
+            if (!empty($label) && ($url !== '')) {
               $menu2['links'][] = [
                 'title' => $label,
-                'uri' => 'internal:' . $url,
+                'uri' => $url,
               ];
             }
           }
