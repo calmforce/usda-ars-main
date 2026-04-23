@@ -1,0 +1,31 @@
+uuid: 0c169339-4a8e-4b8e-abd7-8f417445e1d4
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - usda_ars_migrate
+id: usda_ars_migrate_custom_menus
+class: null
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags: null
+migration_group: usda_ars_migrate
+label: "23 - USDA ARS Locations' Custom Menus."
+source:
+  plugin: ars_custom_menus
+process:
+  id: nodeId
+  bundle:
+    plugin: default_value
+    default_value: research_group_menu
+  label:
+    plugin: default_value
+    default_value: 'Custom Menu Items'
+  status:
+    plugin: default_value
+    default_value: 1
+destination:
+  plugin: 'entity:group_content_menu'
+migration_dependencies: null
+include: null

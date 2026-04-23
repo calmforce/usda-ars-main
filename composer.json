@@ -133,6 +133,9 @@
             "drupal/core": "-p2"
         },
         "patches": {
+            "drupal/group_content_menu": {
+                "Fix fatal error on group_content_menu deletion by adding hook_group_relationship_delete": "patches/group_content_menu-issue-3532024-fix.patch"
+            },
             "drupal/facets": {
                 "Fixing session error while rendering facets with ajax search": "https://www.drupal.org/files/issues/2024-11-21/3466281-7.patch",
                 "Error: Call to a member function supportsFeature() on null": "https://www.drupal.org/files/issues/2024-12-10/supportsfeature_error_3492866_1.patch"
