@@ -1,6 +1,18 @@
 {
-    "_hash": "9509d617f466e6b2e30dc98fd2aa33d681d68711d1ad770b2467875f4794aacc",
+    "_hash": "7534dd1c86a11190aacd6b5aa629c50ccf56f54f5b7dda5e1ea94463ed7ca9f7",
     "patches": {
+        "drupal/group_content_menu": [
+            {
+                "package": "drupal/group_content_menu",
+                "description": "Fix fatal error on group_content_menu deletion by adding hook_group_relationship_delete",
+                "url": "patches/group_content_menu-issue-3532024-fix.patch",
+                "sha256": "94b2e63fa2df20a7e918d3014e29b14c849a84366e57f4b5954dd92e909f854c",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ],
         "drupal/facets": [
             {
                 "package": "drupal/facets",
