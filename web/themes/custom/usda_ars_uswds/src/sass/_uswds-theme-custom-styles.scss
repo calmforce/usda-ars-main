@@ -1114,3 +1114,11 @@
             }
         }
     }
+
+.node-type-article {
+  .main-wrapper article {
+    .field--name-field-image img {
+    display: none;
+    }
+  }
+}
