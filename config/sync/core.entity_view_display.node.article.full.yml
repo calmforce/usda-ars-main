@@ -13,6 +13,7 @@ dependencies:
     - field_layout
     - image
     - layout_builder
+    - layout_library
     - text
     - user
 third_party_settings:
@@ -21,8 +22,77 @@ third_party_settings:
     settings:
       label: ''
   layout_builder:
-    enabled: false
+    enabled: true
     allow_custom: false
+    sections:
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: ''
+        components:
+          15c4ff85-5b4b-4be5-9ede-d27d56f7fc49:
+            uuid: 15c4ff85-5b4b-4be5-9ede-d27d56f7fc49
+            region: content
+            configuration:
+              id: 'field_block:node:article:field_image'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: image
+                label: hidden
+                settings:
+                  image_link: ''
+                  image_style: wide
+                  image_loading:
+                    attribute: eager
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
+          e44b5fa5-219b-4c5c-9a32-f761d7ebf1cb:
+            uuid: e44b5fa5-219b-4c5c-9a32-f761d7ebf1cb
+            region: content
+            configuration:
+              id: 'field_block:node:article:body'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: text_default
+                label: hidden
+                settings: {  }
+                third_party_settings: {  }
+            weight: 1
+            additional: {  }
+          5520cd6e-c2cc-44e1-8797-4d01ccde9fdc:
+            uuid: 5520cd6e-c2cc-44e1-8797-4d01ccde9fdc
+            region: content
+            configuration:
+              id: 'field_block:node:article:field_tags'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: entity_reference_label
+                label: above
+                settings:
+                  link: true
+                third_party_settings: {  }
+            weight: 2
+            additional: {  }
+          9e4667eb-34e9-4a35-b5e4-940938639db0:
+            uuid: 9e4667eb-34e9-4a35-b5e4-940938639db0
+            region: content
+            configuration:
+              id: 'extra_field_block:node:article:links'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+            weight: 3
+            additional: {  }
+        third_party_settings: {  }
+  layout_library:
+    enable: false
 _core:
   default_config_hash: br6izr-iGEu--JvNbCJNtOBpRnxpFLXfoV5y61U9Nqc
 id: node.article.full
