@@ -1,0 +1,71 @@
+uuid: 52d45d94-2d01-4fa1-a719-3e34dc09c46f
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - usda_ars_migrate
+id: usda_ars_migrate_custom_menus_links
+class: null
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags: null
+migration_group: usda_ars_migrate
+label: "24 - USDA ARS Locations' Custom Menus Links"
+source:
+  plugin: ars_custom_menus
+  mode: link
+  constants:
+    prefix: group_menu_link_content
+process:
+  bundle:
+    plugin: default_value
+    default_value: menu_link_content
+  menu_id:
+    -
+      plugin: migration_lookup
+      migration: usda_ars_migrate_custom_menus
+      no_stub: true
+      source: nodeId
+    -
+      plugin: skip_on_empty
+      method: row
+  menu_name:
+    -
+      plugin: concat
+      source:
+        - constants/prefix
+        - '@menu_id'
+      delimiter: '-'
+  title: title
+  link:
+    -
+      plugin: skip_on_empty
+      method: process
+      source: uri
+    -
+      plugin: usda_ars_link_uri_cleanup
+  parent:
+    -
+      plugin: skip_on_empty
+      method: process
+      source: parent
+    -
+      plugin: migration_lookup
+      migration: usda_ars_migrate_custom_menus_links
+      no_stub: true
+    -
+      plugin: usda_ars_menu_link_parent
+  expanded: expanded
+  weight:
+    plugin: callback
+    callable: 'Drupal\usda_ars_migrate\Plugin\migrate\source\UsdaArsCustomMenus::calculateWeight'
+    source:
+      - menu_index
+      - link_index
+destination:
+  plugin: 'entity:menu_link_content'
+migration_dependencies:
+  required:
+    - usda_ars_migrate_custom_menus
+include: null

@@ -1,0 +1,26 @@
+id: usda_ars_migrate_custom_menus
+label: 23 - USDA ARS Locations' Custom Menus.
+migration_group: usda_ars_migrate
+
+source:
+  plugin: ars_custom_menus
+
+destination:
+  plugin: entity:group_content_menu
+
+process:
+  id: nodeId
+  bundle:
+    plugin: default_value
+    default_value: research_group_menu
+  label:
+    plugin: default_value
+    default_value: 'Custom Menu Items'
+  status:
+    plugin: default_value
+    default_value: 1
+
+dependencies:
+  enforced:
+    module:
+      - usda_ars_migrate
