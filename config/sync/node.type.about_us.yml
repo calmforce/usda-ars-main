@@ -12,6 +12,6 @@ name: 'About Us'
 type: about_us
 description: 'Location About Us page'
 help: null
-new_revision: false
+new_revision: true
 preview_mode: 1
 display_submitted: false
