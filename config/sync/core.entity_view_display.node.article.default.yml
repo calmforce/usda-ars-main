@@ -90,23 +90,6 @@ third_party_settings:
                 entity: layout_builder.entity
             weight: 3
             additional: {  }
-          de307734-f151-42c7-a57a-0021a8f6d079:
-            uuid: de307734-f151-42c7-a57a-0021a8f6d079
-            region: content
-            configuration:
-              id: 'field_block:node:article:comment'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: comment_default
-                label: above
-                settings:
-                  view_mode: default
-                  pager_id: 0
-                third_party_settings: {  }
-            weight: 4
-            additional: {  }
         third_party_settings: {  }
   layout_library:
     enable: false
@@ -123,15 +106,6 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: 0
-    region: content
-  comment:
-    type: comment_default
-    label: above
-    settings:
-      view_mode: default
-      pager_id: 0
-    third_party_settings: {  }
-    weight: 110
     region: content
   field_image:
     type: image
