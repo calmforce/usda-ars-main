@@ -102,7 +102,7 @@ class ArsBreadcrumbBuilder extends EasyBreadcrumbBuilder implements BreadcrumbBu
         $page_breadcrumb_label = $labels[$node->bundle()];
       }
       else {
-        $page_breadcrumb_label = $node->field_breadcrumb_label->value;
+        $page_breadcrumb_label = $node->field_breadcrumb_label->value ?? '';
       }
     }
     elseif (str_contains($route_name, 'page_manager') && !empty($this->group_path)) {
