@@ -867,7 +867,7 @@ processor_settings:
       preprocess_index: 0
 tracker_settings:
   default:
-    indexing_order: fifo
+    indexing_order: lifo
 options:
   cron_limit: 50
   delete_on_fail: false
