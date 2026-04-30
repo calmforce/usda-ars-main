@@ -268,8 +268,8 @@ class ArisEntity extends DatasourcePluginBase { //implements PluginFormInterface
     if (empty($items)) {
       // Nothing loaded, recording a warning.
       $e = new SearchApiException("The datasource aris unable to load these items.");
-      $this->logException($e, 'Items not loaded: @first -> @last', [
-        '@first' => $raw_item_ids[0], '@last' => $raw_item_ids[count($raw_item_ids) - 1]
+      $this->logException($e, 'Source plugin: @source; Items not loaded: @first -> @last', [
+        '@source' => $aris_source_plugin_id, '@first' => $raw_item_ids[0], '@last' => $raw_item_ids[count($raw_item_ids) - 1]
       ], RfcLogLevel::WARNING);
     }
     return $items;
