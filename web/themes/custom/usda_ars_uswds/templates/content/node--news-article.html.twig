@@ -70,13 +70,10 @@
  *   in different view modes.
  */
 #}
-{# Check if the field_archived field is true #}
 
-{% if node.field_hide_page_title.value != '1' %}
 <div class="node-type-page">
   <h1{{ title_attributes.addClass('margin-0') }}>{{ label }}</h1>
 </div>
-{% endif %}
-  <div{{ content_attributes }}>
-    {{ content }}
-  </div>
+<div{{ content_attributes }}>
+  {{ content }}
+</div>
