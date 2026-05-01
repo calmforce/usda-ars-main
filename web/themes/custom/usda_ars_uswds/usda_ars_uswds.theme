@@ -28,6 +28,7 @@ function usda_ars_uswds_preprocess_node(&$vars) {
         $vars['custom_breadcrumb_label'] = $node->get('field_breadcrumb_label')->getString();
         $vars['node_title'] = $node->label();
         $vars['type'] = $node->getType();
+        $vars['label'] = '';
       }
   }
 }
@@ -256,7 +257,7 @@ function usda_ars_uswds_preprocess_page(&$variables) {
   $site_name = $site_config->get('name');
   $site_slogan = $site_config->get('slogan');
 
-  if($site_name !== ""){
+  if ($site_name !== "") {
     $variables['site_name'] = $site_name;
   }
   $variables['site_slogan'] = $site_config->get('slogan');
@@ -385,7 +386,7 @@ function usda_ars_uswds_preprocess_page_title(array &$vars) {
 }
 
 /**
- * Implements template_preprocess().
+ * Implements template_preprocess_node().
  */
 function usda_ars_uswds_preprocess_node__image_card(&$vars) {
   /** @var \Drupal\node\Entity\Node $vars['node'] */
