@@ -42,7 +42,7 @@ class UsdaArsContentPages extends UsdaArsSource {
     $query->addField('ct', 'alias', 'node_type');
     $query->addField('pct', 'alias', 'parent_type');
     $query->fields('n', ['nodeUser', 'sortOrder', 'createDate', 'parentID', 'level', 'path']);
-    $query->condition('ct.alias', ['SiteStandardWebpage', 'StandardWebpage', 'Standardcolumnedwebpage', 'NPProgramInputs', 'NPProgramPlanning', 'NPProgramReports', 'Research'], 'IN');
+    $query->condition('ct.alias', ['SiteStandardWebpage', 'StandardWebpage', 'Standardcolumnedwebpage', 'NPProgramInputs', 'NPProgramPlanning', 'NPProgramReports', 'Research', 'NewsHome'], 'IN');
     // Add parent condition.
     $query->condition('pct.alias', 'PersonSite', '<>' );
     $query->condition('d.published', 1);
