@@ -19,7 +19,7 @@ use Drupal\node\NodeInterface;
 function usda_ars_uswds_preprocess_node(&$vars) {
   /** @var \Drupal\node\Entity\Node $node */
   $node = $vars['node'];
- 
+
   switch ($node->getType()) {
     case 'page':
     case 'news_article':
@@ -28,7 +28,7 @@ function usda_ars_uswds_preprocess_node(&$vars) {
         $vars['custom_breadcrumb_label'] = $node->get('field_breadcrumb_label')->getString();
         $vars['node_title'] = $node->label();
         $vars['type'] = $node->getType();
-        $vars['label'] = '';
+        $vars['label'] = '';        
       }
   }
 }
