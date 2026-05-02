@@ -12,6 +12,7 @@ use Drupal\Core\Url;
 use Drupal\Core\Path\AliasManagerInterface;
 use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\node\NodeInterface;
+use Drupal\Core\Entity\EntityInterface;
 
 /**
  * Implements hook_preprocess_node().
@@ -414,4 +415,13 @@ function usda_ars_uswds_preprocess_node__image_card(&$vars) {
       ],
     ];
   }
+}
+
+/**
+ * template_preprocess_page().
+ */
+function usda_ars_uswds_preprocess_page__lab_locations(&$vars) {
+  /** @var Drupal\Core\StringTranslation\TranslatableMarkup $title */
+  $title = $vars['page']['#title'];
+  $vars['page']['title'] = $title->render();
 }
