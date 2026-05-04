@@ -24,6 +24,7 @@ function usda_ars_uswds_preprocess_node(&$vars) {
     case 'page':
     case 'news_article':
     case 'person':
+    case 'article':
       if ($node->get('field_hide_page_title')->getString() == TRUE) {
         $vars['custom_breadcrumb_label'] = $node->get('field_breadcrumb_label')->getString();
         $vars['node_title'] = $node->label();
@@ -377,6 +378,7 @@ function usda_ars_uswds_preprocess_page_title(array &$vars) {
       case 'page':
       case 'news_article':
       case 'person':
+      case 'article':
         if ($node->get('field_hide_page_title')->getString() == TRUE) {
           $vars['title'] = '';
         }
