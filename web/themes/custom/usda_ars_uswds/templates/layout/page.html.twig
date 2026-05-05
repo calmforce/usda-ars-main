@@ -148,12 +148,7 @@
           {{ page.sidebar_first }}
         </aside>{% endif %}
         <div class="usa-layout-docs__main desktop:grid-col-{% if page.sidebar_first or page.sidebar_second %}9{% else %}fill{% endif %}">
-        {% if page.title %}
-          <div class="node-type-page">
-            <h1>{{ page.title }}</h1>
-          </div>
-        {% endif %}
-        {{ page.content }}
+          {{ page.content }}
         </div>
         {% if page.sidebar_second %} <aside class="usa-layout-docs__sidenav desktop:grid-col-3 layout-sidebar-second" role="complementary">
           {{ page.sidebar_second }}

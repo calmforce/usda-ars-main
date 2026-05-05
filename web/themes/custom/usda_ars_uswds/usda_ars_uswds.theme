@@ -29,7 +29,7 @@ function usda_ars_uswds_preprocess_node(&$vars) {
         $vars['custom_breadcrumb_label'] = $node->get('field_breadcrumb_label')->getString();
         $vars['node_title'] = $node->label();
         $vars['type'] = $node->getType();
-        $vars['label'] = '';        
+        $vars['label'] = '';
       }
   }
 }
@@ -416,13 +416,4 @@ function usda_ars_uswds_preprocess_node__image_card(&$vars) {
       ],
     ];
   }
-}
-
-/**
- * template_preprocess_page().
- */
-function usda_ars_uswds_preprocess_page__lab_locations(&$vars) {
-  /** @var Drupal\Core\StringTranslation\TranslatableMarkup $title */
-  $title = $vars['page']['#title'];
-  $vars['page']['title'] = $title->render();
 }
