@@ -26,8 +26,6 @@ function usda_ars_uswds_preprocess_node(&$vars) {
     case 'person':
     case 'article':
       if ($node->get('field_hide_page_title')->getString() == TRUE) {
-        $vars['custom_breadcrumb_label'] = $node->get('field_breadcrumb_label')->getString();
-        $vars['node_title'] = $node->label();
         $vars['type'] = $node->getType();
         $vars['label'] = '';
       }
@@ -311,9 +309,6 @@ function usda_ars_uswds_theme_suggestions_views_view_alter(array &$suggestions, 
       $suggestions[] = 'views_view__' . $view_name . '__' . $display_id . '__arg__' . $arg;
     }
   }
-
-  // Debugging: Uncomment the following line to see all suggestions.
-  // dpm($suggestions);
 }
 
 
@@ -379,9 +374,7 @@ function usda_ars_uswds_preprocess_page_title(array &$vars) {
       case 'news_article':
       case 'person':
       case 'article':
-        if ($node->get('field_hide_page_title')->getString() == TRUE) {
-          $vars['title'] = '';
-        }
+        $vars['title'] = '';
     }
   }
   // @see usda_ars_uswds_preprocess_node() for related handling of title.

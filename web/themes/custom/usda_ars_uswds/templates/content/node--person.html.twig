@@ -71,9 +71,11 @@
  */
 #}
 
+{% if label %}
 <div class="node-type-page">
   <h1{{ title_attributes.addClass('margin-0') }}>{{ label }}</h1>
 </div>
+{% endif %}
 <div{{ content_attributes }}>
   {{ content }}
 </div>
