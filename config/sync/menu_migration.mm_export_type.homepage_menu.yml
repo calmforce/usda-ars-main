@@ -9,5 +9,16 @@ destination_config:
   format: yaml
   menus:
     homepage-menu: homepage-menu
-  export_path: ../config/sync/menu/homepage_menu
+    account: '0'
+    admin: '0'
+    footer: '0'
+    main: '0'
+    oc-products: '0'
+    popular-items: '0'
+    right-header-menu-nav: '0'
+    search: '0'
+    secondary-footer: '0'
+    tools: '0'
+    what-s-new: '0'
+  export_path: ../config/sync/menu
 weight: 0
