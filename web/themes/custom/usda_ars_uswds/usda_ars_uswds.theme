@@ -13,17 +13,24 @@ use Drupal\Core\Path\AliasManagerInterface;
 use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\node\NodeInterface;
 
-
-
 /**
  * Implements hook_preprocess_node().
  */
-function usda_ars_uswds_preprocess_node(&$variables) {
-  if ($variables['node']->getType() == 'person_profile') {
-    //TODO TBD: we'll probably need to unset the title element.
+function usda_ars_uswds_preprocess_node(&$vars) {
+  /** @var \Drupal\node\Entity\Node $node */
+  $node = $vars['node'];
+
+  switch ($node->getType()) {
+    case 'page':
+    case 'news_article':
+    case 'person':
+    case 'article':
+      if ($node->get('field_hide_page_title')->getString() == TRUE) {
+        $vars['type'] = $node->getType();
+        $vars['label'] = '';
+      }
   }
 }
-
 
 /**
  * Implements hook_theme().
@@ -249,15 +256,13 @@ function usda_ars_uswds_preprocess_page(&$variables) {
   $site_name = $site_config->get('name');
   $site_slogan = $site_config->get('slogan');
 
-  if($site_name !== ""){
+  if ($site_name !== "") {
     $variables['site_name'] = $site_name;
   }
   $variables['site_slogan'] = $site_config->get('slogan');
 
   // logo needs to be placed within specified folder
   $variables['logopath'] = \Drupal::service('file_url_generator')->generateString(theme_get_setting('logo.url'));
- 
- 
  }
 
 /**
@@ -304,9 +309,6 @@ function usda_ars_uswds_theme_suggestions_views_view_alter(array &$suggestions, 
       $suggestions[] = 'views_view__' . $view_name . '__' . $display_id . '__arg__' . $arg;
     }
   }
-
-  // Debugging: Uncomment the following line to see all suggestions.
-  // dpm($suggestions);
 }
 
 
@@ -328,7 +330,7 @@ function usda_ars_uswds_theme_suggestions_views_view_unformatted_alter(array &$s
  * Implements hook_preprocess_html() for html templates.
  */
 function usda_ars_uswds_preprocess_html(array &$variables) {
-// Get the current path alias.
+  // Get the current path alias.
   $current_path = \Drupal::service('path.current')->getPath();
   $alias_manager = \Drupal::service('path_alias.manager');
   $alias = $alias_manager->getAliasByPath($current_path);
@@ -355,35 +357,36 @@ function usda_ars_uswds_preprocess_html(array &$variables) {
   }
 }
 
-
 /**
  * Implements hook_preprocess_page_title().
  */
-function usda_ars_uswds_preprocess_page_title(array &$variables) {
-  $route_match = \Drupal::routeMatch();
-  $node = $route_match->getParameter('node');
+function usda_ars_uswds_preprocess_page_title(array &$vars) {
+  $node = \Drupal::routeMatch()->getParameter('node');
+
   // Support for both object and numeric ID.
   if (is_numeric($node)) {
-    $node = \Drupal\node\Entity\Node::load($node);
-   }
-
-  // Proceed if this is a Basic Page (content type machine name: 'page').
-  if (($node instanceof NodeInterface && $node->bundle() === 'page') || 
-  ($node instanceof NodeInterface && $node->bundle() === 'news_article') ||
-  ($node instanceof NodeInterface && $node->bundle() === 'person')) {
-    // Boolean field returns 1 or 0 as string in value.
-    $variables['hide_page_title'] = (bool) $node->get('field_hide_page_title')->value;
-    $variables['custom_breadcrumb_label'] = $node->get('field_breadcrumb_label')->value ?? NULL;
-    $variables['node_title'] = $node->label();
+    $node = Node::load($node);
   }
+
+  if ($node instanceof Node) {
+    switch ($node->getType()) {
+      case 'page':
+      case 'news_article':
+      case 'person':
+      case 'article':
+        $vars['title'] = '';
+    }
+  }
+  // @see usda_ars_uswds_preprocess_node() for related handling of title.
 }
 
 /**
- * Implements template_preprocess().
+ * Implements template_preprocess_node().
  */
 function usda_ars_uswds_preprocess_node__image_card(&$vars) {
-  // Create image card link uri.
   /** @var \Drupal\node\Entity\Node $vars['node'] */
+
+  // Create image card link uri.
   $link_field = $vars['node']->get('field_link')->getValue();
   $link = str_replace('entity:', '/', $link_field[0]['uri']);
 
