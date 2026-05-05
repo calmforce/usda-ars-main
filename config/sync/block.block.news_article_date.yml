@@ -11,7 +11,7 @@ dependencies:
 id: news_article_date
 theme: usda_ars_uswds
 region: sidebar_first
-weight: -10
+weight: -12
 provider: null
 plugin: 'facet_block:news_article_date'
 settings:

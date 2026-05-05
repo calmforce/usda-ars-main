@@ -1,0 +1,29 @@
+uuid: cc056d10-fa84-436a-902c-d3d7909f8b38
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.oc-products
+  module:
+    - system
+  theme:
+    - usda_ars_uswds
+id: usda_ars_uswds_oc_products
+theme: usda_ars_uswds
+region: sidebar_first
+weight: -5
+provider: null
+plugin: 'system_menu_block:oc-products'
+settings:
+  id: 'system_menu_block:oc-products'
+  label: 'OC Products'
+  label_display: visible
+  provider: system
+  level: 1
+  depth: 0
+  expand_all_items: false
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: "/news-events\r\n/news-events/*"

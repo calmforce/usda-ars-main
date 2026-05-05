@@ -1,0 +1,29 @@
+uuid: 608d2bb0-d529-49a4-97e8-f58668c825e2
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.what-s-new
+  module:
+    - system
+  theme:
+    - usda_ars_uswds
+id: usda_ars_uswds_whatsnew
+theme: usda_ars_uswds
+region: sidebar_first
+weight: -6
+provider: null
+plugin: 'system_menu_block:what-s-new'
+settings:
+  id: 'system_menu_block:what-s-new'
+  label: "What's New?"
+  label_display: visible
+  provider: system
+  level: 1
+  depth: 0
+  expand_all_items: false
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: "/news-events\r\n/news-events/*"

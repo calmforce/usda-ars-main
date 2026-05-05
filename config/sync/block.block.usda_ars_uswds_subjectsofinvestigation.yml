@@ -12,7 +12,7 @@ dependencies:
 id: usda_ars_uswds_subjectsofinvestigation
 theme: usda_ars_uswds
 region: sidebar_first
-weight: -12
+weight: -18
 provider: null
 plugin: 'facet_block:subjects_of_investigation'
 settings:
