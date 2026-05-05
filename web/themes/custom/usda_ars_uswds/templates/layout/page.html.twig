@@ -48,14 +48,20 @@
  * @see html.html.twig
  */
 #} {% if government_banner %} <section class="usa-banner"> {{ government_banner }} </section> {% endif %} <div class="usa-overlay"></div>
-<header class="{{ header_classes }}" id="header" role="banner"> {% if page.header_top %} <div class="usa-banner-inner"> {{ page.header_top }} </div> {% endif %} <div class="grid-container-fluid secondary desktop-view">
+<header class="{{ header_classes }}" id="header" role="banner">
+  {% if page.header_top %} <div class="usa-banner-inner">
+    {{ page.header_top }}
+  </div> {% endif %}
+  <div class="grid-container-fluid secondary desktop-view">
     <div class="grid-container">
       <div class="grid-row">
         <div class="desktop:grid-col-5 tablet:grid-col-5 mobile-lg:grid-col-12 grid-col-12">
           <div class="grid-container-fluid secondary top-logo-sec">
             <div class="grid-container">
               <div class="grid-row">
-                <div class="desktop:grid-col-3 tablet:grid-col-3 mobile-lg:grid-col-12 grid-col-12">  <a href="{{ path('<front>') }}"><img src="{{ logopath }}" /></a> </div>
+                <div class="desktop:grid-col-3 tablet:grid-col-3 mobile-lg:grid-col-12 grid-col-12">  
+                  <a href="{{ path('<front>') }}"><img src="{{ logopath }}" /></a>
+                </div>
                 <div class="desktop:grid-col-9 tablet:grid-col-9 mobile-lg:grid-col-12 grid-col-12">
                   <h3><a href="{{ path('<front>') }}">{{ site_name }}</a></h3>
                   <h3>{{ site_slogan }}</h3>
@@ -65,19 +71,20 @@
           </div>
         </div>
         <div class="desktop:grid-col-4 tablet:grid-col-4 mobile-lg:grid-col-12 grid-col-12">
-          <div class="social-links"> 
-		  {% if is_front %}
-		  {% if facebook or twitter or youtube or rss or linkedin %} <div class="usa-footer__social-links grid-row grid-gap-1"> {% if twitter %} <div class="grid-col-auto"> <a class="usa-social-link usa-social-link--twitter" href="{{ twitter }}"> <img src="/{{ directory }}/img/social-icons/twitter.png" alt="twitter"> </a> </div> {% endif %} {% if linkedin %} <div class="grid-col-auto"> <a class="usa-social-link usa-social-link--linkedin" href="{{ linkedin }}"> <img src="/{{ directory }}/img/social-icons/linkedin.png" alt="linkedin"> </a> </div> {% endif %} {% if youtube %} <div class="grid-col-auto"> <a class="usa-social-link usa-social-link--youtube" href="{{ youtube }}"> <img src="/{{ directory }}/img/social-icons/youtube.png" alt="youtube"> </a> </div> {% endif %} {% if facebook %} <div class="grid-col-auto"> <a class="usa-social-link usa-social-link--facebook" href="{{ facebook }}"> <img src="/{{ directory }}/img/social-icons/square-facebook-icon.jpg" alt="facebook"> </a> </div> {% endif %} </div> {% endif %} 
-		  {% endif %}
-		  </div>
+          <div class="social-links">
+            {% if is_front %}
+            {% if facebook or twitter or youtube or rss or linkedin %} <div class="usa-footer__social-links grid-row grid-gap-1"> {% if twitter %} <div class="grid-col-auto"> <a class="usa-social-link usa-social-link--twitter" href="{{ twitter }}"> <img src="/{{ directory }}/img/social-icons/twitter.png" alt="twitter"> </a> </div> {% endif %} {% if linkedin %} <div class="grid-col-auto"> <a class="usa-social-link usa-social-link--linkedin" href="{{ linkedin }}"> <img src="/{{ directory }}/img/social-icons/linkedin.png" alt="linkedin"> </a> </div> {% endif %} {% if youtube %} <div class="grid-col-auto"> <a class="usa-social-link usa-social-link--youtube" href="{{ youtube }}"> <img src="/{{ directory }}/img/social-icons/youtube.png" alt="youtube"> </a> </div> {% endif %} {% if facebook %} <div class="grid-col-auto"> <a class="usa-social-link usa-social-link--facebook" href="{{ facebook }}"> <img src="/{{ directory }}/img/social-icons/square-facebook-icon.jpg" alt="facebook"> </a> </div> {% endif %} </div> {% endif %}
+            {% endif %}
+          </div>
         </div>
-        <div class="desktop:grid-col-3 tablet:grid-col-3 mobile-lg:grid-col-12 grid-col-12"><button class="usa-menu-btn" type="button">{{ 'Menu'|t }}</button>          
-        {{ content.custom_block_output }}
-        {% if page.search_top %}
-        <div class="search-top">
-        {{ page.search_top }}
-        </div>
-        {% endif %}
+        <div class="desktop:grid-col-3 tablet:grid-col-3 mobile-lg:grid-col-12 grid-col-12">
+          <button class="usa-menu-btn" type="button">{{ 'Menu'|t }}</button>
+          {{ content.custom_block_output }}
+          {% if page.search_top %}
+            <div class="search-top">
+              {{ page.search_top }}
+            </div>
+          {% endif %}
         </div>
       </div>
     </div>
@@ -101,32 +108,59 @@
         <div class="mobile-lg:grid-col-3 grid-col-3 menu-responsive"> <button class="usa-menu-btn" type="button">{{ 'Menu'|t }}</button> </div>
       </div>
     </div>
-  </div> {% if header_basic %} <div class="usa-nav-container"> {% endif %} {{ page.header }}
-    <nav class="usa-nav" role="navigation"> {% if header_extended %} <div class="usa-nav__inner"> {% endif %} <button class="usa-nav__close"> <img src="{{ uswds_images }}close-white64.svg" alt="close" /> </button> {% if page.mobile_menu %} <div class="usa-nav-mobile"> {{ page.mobile_menu }} </div> {% endif %} {% if page.mobile_menu %} <div class="usa-nav-desktop"> {% endif %} {% if page.primary_menu %} {{ page.primary_menu }} {% endif %} {% if page.secondary_menu %} {{ page.secondary_menu }} {% endif %} {% if page.mobile_menu %} </div> {% endif %} {% if header_extended %} </div> {% endif %} 
-    
+  </div>
+  {% if header_basic %} <div class="usa-nav-container"> {% endif %} {{ page.header }}
+    <nav class="usa-nav" role="navigation">
+      {% if header_extended %} <div class="usa-nav__inner"> {% endif %}
+        <button class="usa-nav__close"> <img src="{{ uswds_images }}close-white64.svg" alt="close" /> </button>
+        {% if page.mobile_menu %} <div class="usa-nav-mobile"> {{ page.mobile_menu }} </div> {% endif %}
+        {% if page.mobile_menu %} <div class="usa-nav-desktop"> {% endif %}
+          {% if page.primary_menu %} {{ page.primary_menu }} {% endif %}
+          {% if page.secondary_menu %} {{ page.secondary_menu }} {% endif %}
+        {% if page.mobile_menu %} </div> {% endif %}
+      {% if header_extended %} </div> {% endif %}
     {% if page.search_top %}
-        <div class="search-top-mobile">
+      <div class="search-top-mobile">
         {{ page.search_top }}
-        </div>
-        {% endif %}
+      </div>
+      {% endif %}
     </nav> {% if header_basic %}
   </div> {% endif %}
-</header> 
+</header>
 
 {% if page.hero %}
   <section class="herogroup">
-       {{ page.hero }}
-   </section>
+    {{ page.hero }}
+  </section>
 {% endif %}
 
 <div class="main-wrapper">
-  <main class="main-content usa-layout-docs usa-section {{ main_classes }}" role="main" id="main-content"> <a id="main-content" tabindex="-1"></a>{# link is in html.html.twig #} <div class="grid-container"> {% if page.breadcrumb or page.highlighted or page.help %} <div class="grid-row"> {{ page.breadcrumb }} </div> {% if page.highlighted %} <div class=""> {{ page.highlighted }} </div> {% endif %} {# Help #} {% if page.help %} <div class="grid-row "> {{ page.help }} </div> {% endif %} {% endif %} <div class="grid-row grid-gap"> {% if page.sidebar_first %} <aside class="usa-layout-docs__sidenav desktop:grid-col-3 layout-sidebar-first" role="complementary"> {{ page.sidebar_first }} </aside> {% endif %} <div class="usa-layout-docs__main desktop:grid-col-{% if page.sidebar_first or page.sidebar_second %}9{% else %}fill{% endif %}"> {{ page.title }} {{ page.content }} </div>{# /.layout-content #} {% if page.sidebar_second %} <aside class="usa-layout-docs__sidenav desktop:grid-col-3 layout-sidebar-second" role="complementary"> {{ page.sidebar_second }} </aside> {% endif %} </div>
+  <main class="main-content usa-layout-docs usa-section {{ main_classes }}" role="main" id="main-content">    
+    <a id="main-content" tabindex="-1"></a>{# link is in html.html.twig #}
+    <div class="grid-container">
+      {% if page.breadcrumb or page.highlighted or page.help %}
+        <div class="grid-row"> {{ page.breadcrumb }} </div>
+        {% if page.highlighted %} <div class=""> {{ page.highlighted }} </div> {% endif %}
+        {% if page.help %} <div class="grid-row "> {{ page.help }} </div> {% endif %}
+      {% endif %}
+      <div class="grid-row grid-gap">
+        {% if page.sidebar_first %}<aside class="usa-layout-docs__sidenav desktop:grid-col-3 layout-sidebar-first" role="complementary">
+          {{ page.sidebar_first }}
+        </aside>{% endif %}
+        <div class="usa-layout-docs__main desktop:grid-col-{% if page.sidebar_first or page.sidebar_second %}9{% else %}fill{% endif %}">
+          {{ page.content }}
+        </div>
+        {% if page.sidebar_second %} <aside class="usa-layout-docs__sidenav desktop:grid-col-3 layout-sidebar-second" role="complementary">
+          {{ page.sidebar_second }}
+        </aside> {% endif %}
+      </div>
     </div>
   </main>
 </div>
 
 <footer class="{#{ footer_classes }#}" role="contentinfo">
-  <div class="grid-container usa-footer__return-to-top"> <a href="#">Return to top</a> </div> {#% if display_footer_secondary %#} <div class="footer footer-bgcolor">
+  <div class="grid-container usa-footer__return-to-top"> <a href="#">Return to top</a> </div> {#% if display_footer_secondary %#}
+  <div class="footer footer-bgcolor">
     <div class="grid-container-fluid primary">
       <div class="grid-container">
         <div class="grid-row">
@@ -141,25 +175,60 @@
             <div class="footer-social-wrap">
               <h3>Connect with ARS:</h3>
               <div class="footer-social">
-                <div class="social-links"> {% if facebook or twitter or youtube or rss or linkedin %} <div class="usa-footer__social-links grid-row grid-gap-1"> {% if twitter %} <div class="grid-col-auto"> <a class="usa-social-link usa-social-link--twitter" href="{{ twitter }}"> <img src="/{{ directory }}/img/social-icons/twitter.png" alt="twitter"> </a> </div> {% endif %} {% if linkedin %} <div class="grid-col-auto"> <a class="usa-social-link usa-social-link--linkedin" href="{{ linkedin }}"> <img src="/{{ directory }}/img/social-icons/linkedin.png" alt="linkedin"> </a> </div> {% endif %} {% if youtube %} <div class="grid-col-auto"> <a class="usa-social-link usa-social-link--youtube" href="{{ youtube }}"> <img src="/{{ directory }}/img/social-icons/youtube.png" alt="youtube"> </a> </div> {% endif %} {% if facebook %} <div class="grid-col-auto"> <a class="usa-social-link usa-social-link--facebook" href="{{ facebook }}"> <img src="/{{ directory }}/img/social-icons/square-facebook-icon.jpg" alt="facebook"> </a> </div> {% endif %} </div> {% endif %} </div>
+                <div class="social-links"> {% if facebook or twitter or youtube or rss or linkedin %} 
+                  <div class="usa-footer__social-links grid-row grid-gap-1">
+                    {% if twitter %}
+                    <div class="grid-col-auto">
+                      <a class="usa-social-link usa-social-link--twitter" href="{{ twitter }}">
+                        <img src="/{{ directory }}/img/social-icons/twitter.png" alt="twitter">
+                      </a>
+                    </div> 
+                    {% endif %}
+                    {% if linkedin %} <div class="grid-col-auto"> 
+                      <a class="usa-social-link usa-social-link--linkedin" href="{{ linkedin }}">
+                        <img src="/{{ directory }}/img/social-icons/linkedin.png" alt="linkedin">
+                      </a>
+                    </div>{% endif %}
+                    {% if youtube %}<div class="grid-col-auto">
+                      <a class="usa-social-link usa-social-link--youtube" href="{{ youtube }}">
+                        <img src="/{{ directory }}/img/social-icons/youtube.png" alt="youtube" />
+                      </a>
+                    </div> {% endif %} 
+                    {% if facebook %} <div class="grid-col-auto">
+                      <a class="usa-social-link usa-social-link--facebook" href="{{ facebook }}">
+                        <img src="/{{ directory }}/img/social-icons/square-facebook-icon.jpg" alt="facebook">
+                      </a>
+                    </div> {% endif %}
+                  </div> {% endif %}
+                </div>
               </div>
             </div>
           </div>
-          <div class="desktop:grid-col-3 tablet:grid-col-3 mobile-lg:grid-col-12 grid-col-12"><a href="https://scientificdiscoveries.ars.usda.gov/tellus"><img class="footer-logo" src="/{{ directory }}/img/social-icons/tellus-logo.png" alt="footer-logo"></a></div>
+          <div class="desktop:grid-col-3 tablet:grid-col-3 mobile-lg:grid-col-12 grid-col-12">
+            <a href="https://scientificdiscoveries.ars.usda.gov/tellus">
+              <img class="footer-logo" src="/{{ directory }}/img/social-icons/tellus-logo.png" alt="footer-logo" />
+            </a>
+          </div>
           <div class="desktop:grid-col-6 tablet:grid-col-5 mobile-lg:grid-col-12 grid-col-12 footer-search">
             <h3 class="usa-sign_up-header">Sign up</h3>
             <div class="grid-row footer-search-form">
-              <div class="desktop:grid-col-10 tablet:grid-col-5 mobile-lg:grid-col-12 grid-col-12"><input class="usa-input" name="input-type-text"></div>
-              <div class="desktop:grid-col-2 tablet:grid-col-5 mobile-lg:grid-col-12 grid-col-12"><button class="footer-signup" type="submit">Sign up</button></div>
+              <div class="desktop:grid-col-10 tablet:grid-col-5 mobile-lg:grid-col-12 grid-col-12">
+                <input class="usa-input" name="input-type-text">
+              </div>
+              <div class="desktop:grid-col-2 tablet:grid-col-5 mobile-lg:grid-col-12 grid-col-12">
+                <button class="footer-signup" type="submit">Sign up</button>
+              </div>
             </div>                  
           </div>
         </div>
         <div class="grid-row">
-          <div class="desktop:grid-col-12 tablet:grid-col-12 mobile-lg:grid-col-12 grid-col-12"> {% if page.footer_secondary %} <div class="grid-row grid-gap">
+          <div class="desktop:grid-col-12 tablet:grid-col-12 mobile-lg:grid-col-12 grid-col-12"> {% if page.footer_secondary %}
+            <div class="grid-row grid-gap">
               <div class="grid-col-fill footer-navigation"> {{ page.footer_secondary }} </div>
-            </div> {% endif %} </div>
+            </div> {% endif %}
+          </div>
         </div>
       </div>
     </div>
-  </div> {#% endif %#}
+  </div>
 </footer>
