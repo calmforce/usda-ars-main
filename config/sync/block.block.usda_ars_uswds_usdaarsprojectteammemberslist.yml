@@ -10,7 +10,7 @@ dependencies:
 id: usda_ars_uswds_usdaarsprojectteammemberslist
 theme: usda_ars_uswds
 region: sidebar_first
-weight: -7
+weight: -11
 provider: null
 plugin: usda_aris_team_members_list_block
 settings:

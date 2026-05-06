@@ -1,0 +1,8 @@
+uuid: fe4a42e4-ebf5-43ba-ae99-6df847bdadd6
+langcode: en
+status: true
+dependencies: {  }
+id: what-s-new
+label: "What's New?"
+description: 'OC News & Events menu: the links to newly added content'
+locked: false

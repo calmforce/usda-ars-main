@@ -1,0 +1,24 @@
+uuid: b3963183-2ec9-4068-b41d-c9c661d7a8e2
+langcode: en
+status: true
+dependencies: {  }
+name: oc_news_events_oc_products_menu
+label: 'OC News-Events OC Products Menu'
+destination: codebase
+destination_config:
+  format: yaml
+  menus:
+    oc-products: oc-products
+    account: '0'
+    admin: '0'
+    footer: '0'
+    homepage-menu: '0'
+    main: '0'
+    popular-items: '0'
+    right-header-menu-nav: '0'
+    search: '0'
+    secondary-footer: '0'
+    tools: '0'
+    what-s-new: '0'
+  export_path: ../config/sync/menu
+weight: 0

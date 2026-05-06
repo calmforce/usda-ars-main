@@ -12,7 +12,7 @@ dependencies:
 id: usda_ars_uswds_project_reports_years
 theme: usda_ars_uswds
 region: sidebar_first
-weight: -6
+weight: -10
 provider: null
 plugin: 'views_block:aris_solr_data-project_reports_years'
 settings:

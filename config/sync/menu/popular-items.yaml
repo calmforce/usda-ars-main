@@ -1,0 +1,150 @@
+-
+  url: 'https://agresearchmag.ars.usda.gov'
+  title: 'AgResearch magazine'
+  description: ''
+  options:
+    external: true
+  enabled: '1'
+  expanded: '0'
+  weight: '-50'
+  menu_name: popular-items
+  link:
+    uri: 'https://agresearchmag.ars.usda.gov'
+    title: ''
+    options: {  }
+  translations: {  }
+-
+  url: ''
+  title: 'ARS Memorial Lectures'
+  description: ''
+  options:
+    query: {  }
+  enabled: '1'
+  expanded: '0'
+  weight: '-49'
+  menu_name: popular-items
+  link:
+    uri: 'internal:/research/lectures/index'
+    title: ''
+    options: {  }
+  translations: {  }
+-
+  url: ''
+  title: 'ARS Science Hall of Fame'
+  description: ''
+  options:
+    query: {  }
+  enabled: '1'
+  expanded: '0'
+  weight: '-48'
+  menu_name: popular-items
+  link:
+    uri: 'internal:/oc/hall-of-fame/home'
+    title: ''
+    options: {  }
+  translations: {  }
+-
+  url: 'https://aglab.ars.usda.gov/learn-and-explore/citrus-greening-portal'
+  title: 'Citrus Disease (Huanglongbing)'
+  description: ''
+  options:
+    external: true
+  enabled: '1'
+  expanded: '0'
+  weight: '-47'
+  menu_name: popular-items
+  link:
+    uri: 'https://aglab.ars.usda.gov/learn-and-explore/citrus-greening-portal'
+    title: ''
+    options: {  }
+  translations: {  }
+-
+  url: ''
+  title: 'Contact Office of Communications'
+  description: ''
+  options:
+    query: {  }
+  enabled: '1'
+  expanded: '0'
+  weight: '-46'
+  menu_name: popular-items
+  link:
+    uri: 'internal:/oc'
+    title: ''
+    options: {  }
+  translations: {  }
+-
+  url: 'https://planthardiness.ars.usda.gov/'
+  title: 'Plant Hardiness Zone Map'
+  description: ''
+  options:
+    external: true
+  enabled: '1'
+  expanded: '0'
+  weight: '-45'
+  menu_name: popular-items
+  link:
+    uri: 'https://planthardiness.ars.usda.gov/'
+    title: ''
+    options: {  }
+  translations: {  }
+-
+  url: ''
+  title: 'Mobile Apps'
+  description: ''
+  options:
+    query: {  }
+  enabled: '1'
+  expanded: '0'
+  weight: '-44'
+  menu_name: popular-items
+  link:
+    uri: 'internal:/docs/mobile-apps'
+    title: ''
+    options: {  }
+  translations: {  }
+-
+  url: ''
+  title: 'Publications and Other Resources'
+  description: ''
+  options:
+    query: {  }
+  enabled: '1'
+  expanded: '0'
+  weight: '0'
+  menu_name: popular-items
+  link:
+    uri: 'internal:/oc/publications-and-other-resources'
+    title: ''
+    options: {  }
+  translations: {  }
+-
+  url: 'https://www.usda.gov/about-usda/news/blog?search_api_fulltext=ARS'
+  title: 'USDA Blog'
+  description: ''
+  options:
+    external: true
+  enabled: '1'
+  expanded: '0'
+  weight: '0'
+  menu_name: popular-items
+  link:
+    uri: 'https://www.usda.gov/about-usda/news/blog?search_api_fulltext=ARS'
+    title: ''
+    options: {  }
+  translations: {  }
+-
+  url: 'https://www.youtube.com/channel/UCbY4NfKJTwEO1rxTdNGjYbA'
+  title: Videos
+  description: ''
+  options:
+    external: true
+  enabled: '1'
+  expanded: '0'
+  weight: '0'
+  menu_name: popular-items
+  link:
+    uri: 'https://www.youtube.com/channel/UCbY4NfKJTwEO1rxTdNGjYbA'
+    title: ''
+    options: {  }
+  translations: {  }

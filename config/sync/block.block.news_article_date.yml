@@ -1,0 +1,24 @@
+uuid: 7b968d82-ff3e-4118-b4c0-c903539c40d7
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.news_article_date
+  module:
+    - facets
+  theme:
+    - usda_ars_uswds
+id: news_article_date
+theme: usda_ars_uswds
+region: sidebar_first
+weight: -12
+provider: null
+plugin: 'facet_block:news_article_date'
+settings:
+  id: 'facet_block:news_article_date'
+  label: Year
+  label_display: visible
+  provider: facets
+  context_mapping: {  }
+  block_id: news_article_date
+visibility: {  }

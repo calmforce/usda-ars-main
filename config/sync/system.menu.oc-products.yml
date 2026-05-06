@@ -1,0 +1,8 @@
+uuid: 6de8522c-e53a-4857-83f5-8ba88f7706f3
+langcode: en
+status: true
+dependencies: {  }
+id: oc-products
+label: 'OC Products'
+description: 'OC News & Events menu'
+locked: false
