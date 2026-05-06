@@ -1,0 +1,119 @@
+-
+  url: 'base:oc/images/photos/photos-featured-photo'
+  title: 'ARS Featured Photos'
+  description: ''
+  options: {  }
+  enabled: '1'
+  expanded: '0'
+  weight: '0'
+  menu_name: oc-products
+  link:
+    uri: 'internal:/oc/images/photos/photos-featured-photo'
+    title: ''
+    options: {  }
+  translations: {  }
+-
+  url: ''
+  title: 'Down on the Farm'
+  description: ''
+  options:
+    query: {  }
+  enabled: '1'
+  expanded: '0'
+  weight: '0'
+  menu_name: oc-products
+  link:
+    uri: 'internal:/oc/dof/archive'
+    title: ''
+    options: {  }
+  translations: {  }
+-
+  url: ''
+  title: 'Facebook Live Events'
+  description: ''
+  options:
+    query: {  }
+  enabled: '1'
+  expanded: '0'
+  weight: '0'
+  menu_name: oc-products
+  link:
+    uri: 'internal:/oc/facebook-events/archive'
+    title: ''
+    options: {  }
+  translations: {  }
+-
+  url: ''
+  title: 'Food and Nutrition Research Briefs'
+  description: ''
+  options:
+    query: {  }
+  enabled: '1'
+  expanded: '0'
+  weight: '0'
+  menu_name: oc-products
+  link:
+    uri: 'internal:/oc/fnrb/archive'
+    title: ''
+    options: {  }
+  translations: {  }
+-
+  url: ''
+  title: 'News Archive'
+  description: ''
+  options:
+    query: {  }
+  enabled: '1'
+  expanded: '0'
+  weight: '0'
+  menu_name: oc-products
+  link:
+    uri: 'internal:/search-news'
+    title: ''
+    options: {  }
+  translations: {  }
+-
+  url: ''
+  title: 'Science in Your Shopping Cart'
+  description: ''
+  options:
+    query: {  }
+  enabled: '1'
+  expanded: '0'
+  weight: '0'
+  menu_name: oc-products
+  link:
+    uri: 'internal:/oc/scienceinyourshoppingcart/siysc-factsheets'
+    title: ''
+    options: {  }
+  translations: {  }
+-
+  url: 'https://scientificdiscoveries.ars.usda.gov/stories'
+  title: 'Scientific Discoveries'
+  description: ''
+  options:
+    external: true
+  enabled: '1'
+  expanded: '0'
+  weight: '0'
+  menu_name: oc-products
+  link:
+    uri: 'https://scientificdiscoveries.ars.usda.gov/stories'
+    title: ''
+    options: {  }
+  translations: {  }
+-
+  url: ''
+  title: 'Under the Microscope'
+  description: ''
+  options:
+    query: {  }
+  enabled: '1'
+  expanded: '0'
+  weight: '0'
+  menu_name: oc-products
+  link:
+    uri: 'internal:/oc/utm/archive'
+    title: ''
+    options: {  }
+  translations: {  }

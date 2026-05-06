@@ -44,7 +44,7 @@ class UsdaArsGroupedContentPages extends UsdaArsSource {
     $query->addField('ct', 'alias', 'node_type');
     $query->addField('pct', 'alias', 'parent_type');
     $query->fields('n', ['createDate', 'parentID', 'level', 'path']);
-    $query->condition('ct.alias', ['PersonSite', 'NewsArticle', 'SiteStandardWebpage', 'StandardWebpage', 'Standardcolumnedwebpage', 'NPProgramInputs', 'NPProgramPlanning', 'NPProgramReports', 'SoftwareItem', 'Research'], 'IN');
+    $query->condition('ct.alias', ['PersonSite', 'NewsArticle', 'SiteStandardWebpage', 'StandardWebpage', 'Standardcolumnedwebpage', 'NPProgramInputs', 'NPProgramPlanning', 'NPProgramReports', 'SoftwareItem', 'Research', 'NewsHome'], 'IN');
     $query->condition('d.published', 1);
     // Parent has to be published as well.
     $query->condition('pd.published', 1);
@@ -102,7 +102,7 @@ class UsdaArsGroupedContentPages extends UsdaArsSource {
       $changed_timestamp = strtotime($changed);
       $row->setSourceProperty('changed', $changed_timestamp);
       $node_type = $row->getSourceProperty('node_type');
-      if ($node_type == 'NewsArticle') {
+      if ($node_type == 'NewsArticle' || $node_type == 'NewsHome') {
         $row->setSourceProperty('groupID', 8107);
       }
       else {

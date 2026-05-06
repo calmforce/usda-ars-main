@@ -1,0 +1,24 @@
+uuid: 979637e1-5210-4f2c-9e8d-92b600399300
+langcode: en
+status: true
+dependencies: {  }
+name: oc_news_events_whats_new_menu
+label: "OC News-Events What's New Menu"
+source: codebase
+source_config:
+  format: yaml
+  menus:
+    what-s-new: what-s-new
+    account: '0'
+    admin: '0'
+    footer: '0'
+    homepage-menu: '0'
+    main: '0'
+    oc-products: '0'
+    popular-items: '0'
+    right-header-menu-nav: '0'
+    search: '0'
+    secondary-footer: '0'
+    tools: '0'
+  import_path: ../config/sync/menu
+weight: 0

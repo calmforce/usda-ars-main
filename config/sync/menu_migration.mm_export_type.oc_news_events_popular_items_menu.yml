@@ -1,0 +1,24 @@
+uuid: ef3d8bf7-da44-466e-8241-4086ce4f89ba
+langcode: en
+status: true
+dependencies: {  }
+name: oc_news_events_popular_items_menu
+label: 'OC News-Events Popular Items Menu'
+destination: codebase
+destination_config:
+  format: yaml
+  menus:
+    popular-items: popular-items
+    account: '0'
+    admin: '0'
+    footer: '0'
+    homepage-menu: '0'
+    main: '0'
+    oc-products: '0'
+    right-header-menu-nav: '0'
+    search: '0'
+    secondary-footer: '0'
+    tools: '0'
+    what-s-new: '0'
+  export_path: ../config/sync/menu
+weight: 0

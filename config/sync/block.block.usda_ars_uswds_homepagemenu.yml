@@ -26,4 +26,4 @@ visibility:
   request_path:
     id: request_path
     negate: false
-    pages: "<front>\r\n/aboutUs\r\n/news-events/news-events\r\n/lab-locations\r\n/docs/*"
+    pages: "<front>\r\n/news-events\r\n/news-events/news-events\r\n/aboutUs\r\n/lab-locations\r\n/quicklinks"

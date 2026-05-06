@@ -1,0 +1,8 @@
+uuid: 311cc89e-e7fe-43ba-a2a9-1196e5ec5394
+langcode: en
+status: true
+dependencies: {  }
+id: popular-items
+label: 'Popular Items'
+description: 'OC News & Events menu'
+locked: false

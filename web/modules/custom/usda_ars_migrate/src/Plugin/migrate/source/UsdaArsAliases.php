@@ -36,7 +36,7 @@ class UsdaArsAliases extends UsdaArsSource {
     $query->addField('ct', 'alias', 'nodeType');
     $query->addField('u', 'Url', 'nodeAlias');
     $query->condition('ct.alias', ['ARSLocations', 'Area', 'City', 'ResearchUnit', 'Subsite', 'NationalProgramMain', 'NationalProgramGroup', 'NationalProgram', 'NPProgramInputs',
-                                   'NPProgramPlanning', 'NPProgramReports', 'PersonSite', 'NewsArticle', 'SiteStandardWebpage', 'StandardWebpage', 'Standardcolumnedwebpage', 'SoftwareItem', 'Research'], 'IN');
+                                   'NPProgramPlanning', 'NPProgramReports', 'PersonSite', 'NewsArticle', 'SiteStandardWebpage', 'StandardWebpage', 'Standardcolumnedwebpage', 'SoftwareItem', 'Research', 'NewsHome'], 'IN');
     $query->condition('d.published', 1);
     // Parent has to be published as well.
     $query->condition('pd.published', 1);

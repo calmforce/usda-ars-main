@@ -1,0 +1,30 @@
+-
+  url: ''
+  title: 'Thinking Big: How A Nationwide Approach Strengthens Agricultural Research'
+  description: ''
+  options:
+    query: {  }
+  enabled: '1'
+  expanded: '0'
+  weight: '-50'
+  menu_name: what-s-new
+  link:
+    uri: 'internal:/oc/utm/thinking-big-how-a-nationwide-approach-strengthens-agricultural-research'
+    title: ''
+    options: {  }
+  translations: {  }
+-
+  url: ''
+  title: 'Pass the Salt'
+  description: ''
+  options:
+    query: {  }
+  enabled: '1'
+  expanded: '0'
+  weight: '-49'
+  menu_name: what-s-new
+  link:
+    uri: 'internal:/oc/dof/pass-the-salt-a-new-breed-of-crop-survives-the-toughest-irrigation-challenge'
+    title: ''
+    options: {  }
+  translations: {  }

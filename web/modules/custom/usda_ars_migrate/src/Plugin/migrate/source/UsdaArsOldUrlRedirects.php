@@ -36,7 +36,7 @@ class UsdaArsOldUrlRedirects extends UsdaArsSource {
     $query->condition('pt.Alias', 'oldUrl');
     $query->condition('ct.alias', ['Subsite', 'NationalProgramMain', 'NationalProgramGroup', 'NationalProgram', 'NationalProgramsPage',
       'PersonSite', 'NewsArticle', 'SiteStandardWebpage', 'StandardWebpage', 'Standardcolumnedwebpage',
-      'NPProgramInputs', 'NPProgramPlanning', 'NPProgramReports', 'SoftwareItem', 'Area', 'City', 'ResearchUnit', 'Research'], 'IN');
+      'NPProgramInputs', 'NPProgramPlanning', 'NPProgramReports', 'SoftwareItem', 'Area', 'City', 'ResearchUnit', 'Research', 'NewsHome'], 'IN');
     $query->isNotNull('pd.dataNtext');
     $query->orderBy('c.nodeId', 'DESC');
     return $query;

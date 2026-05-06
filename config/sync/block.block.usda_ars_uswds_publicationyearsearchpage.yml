@@ -12,7 +12,7 @@ dependencies:
 id: usda_ars_uswds_publicationyearsearchpage
 theme: usda_ars_uswds
 region: sidebar_first
-weight: -10
+weight: -16
 provider: null
 plugin: 'facet_block:search_page_pub_year'
 settings:

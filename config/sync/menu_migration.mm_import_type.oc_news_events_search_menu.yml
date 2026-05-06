@@ -1,0 +1,24 @@
+uuid: 9e3c65b6-530b-4be1-b5ed-343f4ff0961c
+langcode: en
+status: true
+dependencies: {  }
+name: oc_news_events_search_menu
+label: 'OC News-Events Search Menu'
+source: codebase
+source_config:
+  format: yaml
+  menus:
+    search: search
+    account: '0'
+    admin: '0'
+    footer: '0'
+    homepage-menu: '0'
+    main: '0'
+    oc-products: '0'
+    popular-items: '0'
+    right-header-menu-nav: '0'
+    secondary-footer: '0'
+    tools: '0'
+    what-s-new: '0'
+  import_path: ../config/sync/menu
+weight: 0

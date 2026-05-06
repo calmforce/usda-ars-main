@@ -1,0 +1,15 @@
+-
+  url: ''
+  title: 'Search News & Events'
+  description: ''
+  options:
+    query: {  }
+  enabled: '1'
+  expanded: '0'
+  weight: '0'
+  menu_name: search
+  link:
+    uri: 'internal:/search-news'
+    title: ''
+    options: {  }
+  translations: {  }

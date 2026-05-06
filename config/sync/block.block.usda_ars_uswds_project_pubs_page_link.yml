@@ -10,7 +10,7 @@ dependencies:
 id: usda_ars_uswds_project_pubs_page_link
 theme: usda_ars_uswds
 region: sidebar_first
-weight: -5
+weight: -9
 provider: null
 plugin: usda_aris_project_pubs_link_block
 settings:
