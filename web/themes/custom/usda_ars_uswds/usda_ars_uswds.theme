@@ -419,5 +419,4 @@ function usda_ars_uswds_preprocess_menu__sidebar_first(array &$vars) {
   // Add the title to the menu.
   $menu = \Drupal::entityTypeManager()->getStorage('menu')->load($vars['menu_name']);
   $vars['menu_label'] = $menu->label();
-  $vars['menu_description'] = $menu->toArray()['description'];
 }
