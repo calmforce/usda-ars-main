@@ -410,3 +410,14 @@ function usda_ars_uswds_preprocess_node__image_card(&$vars) {
     ];
   }
 }
+
+/**
+ * Implements template_preprocess_menu().
+ */
+function usda_ars_uswds_preprocess_menu__sidebar_first(array &$vars) {
+  /** @vars \Drupal\system\Entity\Menu $menu **/
+  // Add the title to the menu.
+  $menu = \Drupal::entityTypeManager()->getStorage('menu')->load($vars['menu_name']);
+  $vars['menu_label'] = $menu->label();
+  $vars['menu_description'] = $menu->toArray()['description'];
+}
