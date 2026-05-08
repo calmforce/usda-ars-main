@@ -81,7 +81,8 @@ class ArsLocationAboutUsMenuBlock extends ArsDropdownMenuBlockBase implements Co
       $about_us_endpoints = [
         'about' => 'About Us',
         'about-us' => 'About Us',
-        'people' => 'People',
+        // Temporary removing link to the people page.
+        // 'people' => 'People',
         'careers' => 'Careers',
         'news' => 'News',
       ];
