@@ -4,11 +4,12 @@ status: true
 dependencies:
   module:
     - embedded_content
+    - slick
 _core:
   default_config_hash: WDYiYPe1uae4h__eoKFOU6pohsAx16y4iWRooSWU55s
 name: 'USWDS Ck5'
 format: uswds_ck5
-weight: -10
+weight: -9
 filters:
   embedded_content:
     id: embedded_content
@@ -38,3 +39,11 @@ filters:
     weight: 0
     settings:
       filter_url_length: 72
+  slick_filter:
+    id: slick_filter
+    provider: slick
+    status: false
+    weight: 4
+    settings:
+      optionset: default
+      media_switch: ''
