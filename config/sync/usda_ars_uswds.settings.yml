@@ -28,9 +28,9 @@ uswds_footer_agency_logo: logo.png
 uswds_contact_center: 'Agency Contact Center'
 uswds_email: info@agency.gov
 uswds_phone: '(800) CALL-GOVT'
-uswds_facebook: '#facebook'
-uswds_twitter: '#twitter'
-uswds_youtube: '#youtube'
+uswds_facebook: 'https://www.facebook.com/AgriculturalResearchService'
+uswds_twitter: 'https://x.com/usda_ars'
+uswds_youtube: 'https://www.youtube.com/channel/UCbY4NfKJTwEO1rxTdNGjYbA'
 uswds_rss: /rss.xml
 uswds_paragraphs_edge_to_edge: 0
 uswds_menu_accordion_duplicate_parent: 0
@@ -41,4 +41,4 @@ uswds_menu_bypass:
   sidebar_second: 0
   footer_menu: 0
 uswds_instagram: ''
-uswds_linkedin: '#Linkedin'
+uswds_linkedin: 'https://www.linkedin.com/company/usda-ars'
