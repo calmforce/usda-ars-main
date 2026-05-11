@@ -963,11 +963,18 @@
 
 
     .usa-nav__primary {
+      .usa-nav__primary-item {
+        span.usa-nav__link {
+          color: #FFF;
+          font-size: 19px;
+        }
+      }
+
       .usa-accordion__button::after {
         content: '';
         position: absolute;
         top: 55%;
-        right: 4%;
+        right: 20px;
         display: block;
         overflow: hidden;
         width: 0;
@@ -991,11 +998,15 @@
             border-top: 0px;
           }
 
+          &.has-dropdown>.usa-nav__link span::after {
+            display: none;
+          }
+
           &.has-dropdown>.usa-nav__link:hover::after {
             content: '';
             position: absolute;
             top: 55%;
-            right: 4%;
+            right: 20px;
             display: block;
             overflow: hidden;
             width: 0;
@@ -1138,6 +1149,7 @@
     }
 
     .field--name-body {
+
       .usa-table,
       .usa-table td,
       .usa-table th,
@@ -1146,4 +1158,8 @@
         border: 0px;
         background: transparent;
       }
+    }
+
+    .alias-news-events-news-events img {
+      margin: 10px 5px;
     }
