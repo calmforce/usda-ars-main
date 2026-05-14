@@ -419,6 +419,7 @@ function usda_ars_uswds_theme_suggestions_form_alter(array &$suggestions, array 
   if ($vars['element']['#id'] == 'openid-connect-login-form') {
     $suggestions[] = 'form__user_login_form';
   }
+}
 
 /*
  * Implements template_preprocess_menu().
