@@ -3,12 +3,13 @@ langcode: en
 status: true
 dependencies:
   module:
+    - slick
     - uswds_ckeditor_integration
 _core:
   default_config_hash: kyLvJlSZdaOcHwv8owdTvmexSZm5rXXzV5J6UEAasz8
 name: USWDS
 format: uswds
-weight: 0
+weight: -7
 filters:
   filter_html:
     id: filter_html
@@ -25,3 +26,11 @@ filters:
     status: true
     weight: 0
     settings: {  }
+  slick_filter:
+    id: slick_filter
+    provider: slick
+    status: false
+    weight: 4
+    settings:
+      optionset: default
+      media_switch: ''

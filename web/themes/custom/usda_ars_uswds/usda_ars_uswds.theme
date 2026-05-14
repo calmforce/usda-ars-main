@@ -419,4 +419,13 @@ function usda_ars_uswds_theme_suggestions_form_alter(array &$suggestions, array 
   if ($vars['element']['#id'] == 'openid-connect-login-form') {
     $suggestions[] = 'form__user_login_form';
   }
+
+/*
+ * Implements template_preprocess_menu().
+ */
+function usda_ars_uswds_preprocess_menu__sidebar_first(array &$vars) {
+  /** @vars \Drupal\system\Entity\Menu $menu **/
+  // Add the title to the menu.
+  $menu = \Drupal::entityTypeManager()->getStorage('menu')->load($vars['menu_name']);
+  $vars['menu_label'] = $menu->label();
 }
