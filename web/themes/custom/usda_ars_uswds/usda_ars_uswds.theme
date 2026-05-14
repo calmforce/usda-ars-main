@@ -416,13 +416,7 @@ function usda_ars_uswds_preprocess_node__image_card(&$vars) {
  */
 function usda_ars_uswds_theme_suggestions_form_alter(array &$suggestions, array $vars) {
   // Customize the user login form in order to add the warning messages.
-  
-  $login_forms = [
-    'openid-connect-login-form',
-    //'user-login-form',
-  ];
-  
-  if (in_array($vars['element']['#id'], $login_forms)) {
+  if ($vars['element']['#id'] == 'openid-connect-login-form') {
     $suggestions[] = 'form__user_login_form';
   }
 }
