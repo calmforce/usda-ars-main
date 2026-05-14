@@ -1,3 +1,8 @@
 services:
   usda_ars_groups.locations_hierarchy_provider:
     class: Drupal\usda_ars_groups\ArsLocationHierarchyProvider
+
+  usda_ars_groups.media_library_opener_decorator:
+    class: Drupal\usda_ars_groups\GroupMediaLibraryOpener
+    decorates: media_library.opener.field_widget
+    arguments: ['@usda_ars_groups.media_library_opener_decorator.inner', '@entity_type.manager', '@request_stack', '@router.route_provider', '@path.current']
