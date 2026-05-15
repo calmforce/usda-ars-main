@@ -484,6 +484,8 @@ ul.menu--footer-secondary {
 
 .usa-nav__primary a:not(.usa-button):not(.usa-current) {
   color: #ffffff;
+  font-size: 19px;
+  font-weight: 500;
 
   @media (max-width: 1023px) {
     padding-left: 0px;
@@ -531,7 +533,9 @@ ul.menu--footer-secondary {
   position: relative;
   top: 15px;
 }
-
+.primary-menu-right ul.contextual-links {
+    display: none;
+}
 .primary-menu-right ul li {
   margin-left: 1rem;
 }
