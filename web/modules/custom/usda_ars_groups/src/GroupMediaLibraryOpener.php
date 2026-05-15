@@ -91,8 +91,36 @@ class GroupMediaLibraryOpener implements MediaLibraryOpenerInterface {
     $entity_type_id = $parameters['entity_type_id'] ?? NULL;
     $entity_id = $parameters['entity_id'] ?? NULL;
     $bundle = $parameters['bundle'] ?? NULL;
+    $group_id_parameter = $parameters['group_id'] ?? NULL;
 
     if ($entity_type_id && $bundle) {
+      // If we have a group ID from the opener parameters, use it.
+      if ($group_id_parameter) {
+        $group = $this->entityTypeManager->getStorage('group')->load($group_id_parameter);
+        if ($group instanceof GroupInterface) {
+          // Check if the user can create/update this type of content in this group.
+          $plugin_id = "group_$entity_type_id:$bundle";
+          if ($group->hasPermission($entity_id ? "update any $plugin_id entity" : "create $plugin_id entity", $account)) {
+            return AccessResult::allowed()
+              ->cachePerPermissions()
+              ->addCacheContexts(['url.query_args'])
+              ->addCacheableDependency($group);
+          }
+          // Also check for 'own' permission if editing.
+          if ($entity_id) {
+            /** @var \Drupal\Core\Entity\ContentEntityInterface $entity */
+            $entity = $this->entityTypeManager->getStorage($entity_type_id)->load($entity_id);
+            if ($entity && $entity->getOwnerId() == $account->id() && $group->hasPermission("update own $plugin_id entity", $account)) {
+              return AccessResult::allowed()
+                ->cachePerPermissions()
+                ->addCacheContexts(['url.query_args'])
+                ->addCacheableDependency($group)
+                ->addCacheableDependency($entity);
+            }
+          }
+        }
+      }
+
       // If we are editing an existing entity, check group permissions on it.
       if ($entity_id) {
         /** @var \Drupal\Core\Entity\ContentEntityInterface $entity */
@@ -123,12 +151,14 @@ class GroupMediaLibraryOpener implements MediaLibraryOpenerInterface {
         $request = $this->requestStack->getCurrentRequest();
         $group = $request->attributes->get('group');
 
-        if (!$group instanceof \Drupal\group\Entity\GroupInterface && $request->attributes->has('group')) {
+        if (!$group instanceof GroupInterface && $request->attributes->has('group')) {
           $group_id = $request->attributes->get('group');
-          $group = $this->entityTypeManager->getStorage('group')->load($group_id);
+          if (is_scalar($group_id)) {
+            $group = $this->entityTypeManager->getStorage('group')->load($group_id);
+          }
         }
 
-        if (!$group instanceof \Drupal\group\Entity\GroupInterface) {
+        if (!$group instanceof GroupInterface) {
           // Check query parameters.
           $group_id = $request->query->get('group');
           if ($group_id) {

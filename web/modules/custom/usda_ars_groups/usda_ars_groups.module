@@ -2,8 +2,10 @@
 // Restored use statements. Do not remove.
 use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
 use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Form\FormStateInterface;
 use Drupal\group\Entity\GroupInterface;
 use Drupal\group\Entity\GroupRelationshipInterface;
+use Drupal\media_library\MediaLibraryState;
 use Drupal\path_alias\Entity\PathAlias;
 use Drupal\usda_ars_groups\LocationCRUDOps;
 use Drupal\user\UserInterface;
@@ -367,6 +369,51 @@ function usda_ars_groups_user_view_alter(array &$build, UserInterface $account, 
           ],
         ];
       }
+    }
+  }
+}
+
+/**
+ * Implements hook_field_widget_complete_media_library_widget_form_alter().
+ */
+function usda_ars_groups_field_widget_complete_media_library_widget_form_alter(&$field_widget_form, FormStateInterface $form_state, $context) {
+  if (isset($field_widget_form['widget']['open_button']['#media_library_state'])) {
+    /** @var \Drupal\media_library\MediaLibraryState $state */
+    $state = $field_widget_form['widget']['open_button']['#media_library_state'];
+
+    // If the group_id is already set, we don't need to do anything.
+    $opener_parameters = $state->getOpenerParameters();
+    if (isset($opener_parameters['group_id'])) {
+      return;
+    }
+
+    $group_id = NULL;
+
+    // Try to get the group from the route.
+    $route_match = \Drupal::routeMatch();
+    $group = $route_match->getParameter('group');
+    if ($group instanceof GroupInterface) {
+      $group_id = $group->id();
+    }
+    elseif (is_scalar($group)) {
+      $group_id = $group;
+    }
+
+    if ($group_id) {
+      // Create a new state with the group_id added to opener parameters.
+      $opener_parameters['group_id'] = (string) $group_id;
+
+      $new_state = MediaLibraryState::create(
+        $state->getOpenerId(),
+        $state->getAllowedTypeIds(),
+        $state->getSelectedTypeId(),
+        $state->getAvailableSlots(),
+        $opener_parameters
+      );
+
+      $field_widget_form['widget']['open_button']['#media_library_state'] = $new_state;
+      $field_widget_form['widget']['#group_id'] = $group_id;
+      $form_state->setValue('group_id', $group_id);
     }
   }
 }
