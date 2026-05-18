@@ -1,0 +1,72 @@
+uuid: 51c6b0c9-1955-4358-b705-3a1311b11c5f
+langcode: en
+status: true
+dependencies: {  }
+id: ars_backups
+label: 'ARS Backups'
+config:
+  namer:
+    filename: ars_backup
+    timestamp: true
+    timestamp_format: Y-m-d\TH-i-s
+  compressor:
+    compression: gzip
+  utils:
+    site_offline: false
+  metadata:
+    description: ''
+  db_exclude:
+    exclude_tables: {  }
+    nodata_tables:
+      cache_bootstrap: cache_bootstrap
+      cache_config: cache_config
+      cache_container: cache_container
+      cache_data: cache_data
+      cache_default: cache_default
+      cache_discovery: cache_discovery
+      cache_discovery_migration: cache_discovery_migration
+      cache_dynamic_page_cache: cache_dynamic_page_cache
+      cache_entity: cache_entity
+      cache_flexible_permissions: cache_flexible_permissions
+      cache_group_memberships: cache_group_memberships
+      cache_jsonapi_normalizations: cache_jsonapi_normalizations
+      cache_leaflet: cache_leaflet
+      cache_menu: cache_menu
+      cache_migrate: cache_migrate
+      cache_page: cache_page
+      cache_render: cache_render
+      cache_rest: cache_rest
+      cache_toolbar: cache_toolbar
+      cache_tweets: cache_tweets
+      old_57a032group_content_menu: old_57a032group_content_menu
+      old_57a032group_content_menu_field_data: old_57a032group_content_menu_field_data
+      old_8eed1dgroup_content_menu: old_8eed1dgroup_content_menu
+      old_8eed1dgroup_content_menu_field_data: old_8eed1dgroup_content_menu_field_data
+      old_d92d05group_content_menu: old_d92d05group_content_menu
+      old_d92d05group_content_menu_field_data: old_d92d05group_content_menu_field_data
+      sessions: sessions
+      tmp_012402group_content_menu_field_revision: tmp_012402group_content_menu_field_revision
+      tmp_012402group_content_menu_revision: tmp_012402group_content_menu_revision
+      tmp_652e62group_content_menu_field_revision: tmp_652e62group_content_menu_field_revision
+      tmp_652e62group_content_menu_revision: tmp_652e62group_content_menu_revision
+      tmp_705bf4group_content_menu_field_revision: tmp_705bf4group_content_menu_field_revision
+      tmp_705bf4group_content_menu_revision: tmp_705bf4group_content_menu_revision
+      tmp_927409group_content_menu_field_revision: tmp_927409group_content_menu_field_revision
+      tmp_927409group_content_menu_revision: tmp_927409group_content_menu_revision
+      tmp_ea3571group_content_menu_field_revision: tmp_ea3571group_content_menu_field_revision
+  private_files_exclude:
+    exclude_filepaths:
+      - backup_migrate
+  public_files_exclude:
+    exclude_filepaths:
+      - js
+      - css
+      - php
+      - styles
+      - 'config_*'
+      - .htaccess
+  notify:
+    notify_success_enable: 0
+    notify_success_email: webmaster@ars.usda.gov
+    notify_failure_enable: 1
+    notify_failure_email: webmaster@ars.usda.gov
