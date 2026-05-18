@@ -9,6 +9,8 @@ use Drupal\media_library\MediaLibraryState;
 use Drupal\path_alias\Entity\PathAlias;
 use Drupal\usda_ars_groups\LocationCRUDOps;
 use Drupal\user\UserInterface;
+use Drupal\Core\Session\AccountInterface;
+
 /**
  * Implements hook_module_implements_alter().
  */
@@ -371,6 +373,38 @@ function usda_ars_groups_user_view_alter(array &$build, UserInterface $account, 
       }
     }
   }
+}
+
+/**
+ * Implements hook_media_create_access().
+ */
+function usda_ars_groups_media_create_access(AccountInterface $account, array $context, $entity_bundle) {
+  if (isset($context['media_library_state'])) {
+    /** @var \Drupal\media_library\MediaLibraryState $state */
+    $state = $context['media_library_state'];
+    $opener_parameters = $state->getOpenerParameters();
+
+    if (isset($opener_parameters['group_id'])) {
+      $group_id = $opener_parameters['group_id'];
+      $entity_type_manager = \Drupal::entityTypeManager();
+      $group = $entity_type_manager->getStorage('group')->load($group_id);
+
+      if ($group instanceof \Drupal\group\Entity\GroupInterface) {
+        // Check if the user has permission to create media in this group.
+        // The permission name for media in groups depends on the group content plugin.
+        // Usually it is "create group_media:{bundle} entity".
+        $plugin_id = "group_media:$entity_bundle";
+        if ($group->hasPermission("create $plugin_id entity", $account)) {
+          return \Drupal\Core\Access\AccessResult::allowed()
+            ->cachePerPermissions()
+            ->addCacheableDependency($group)
+            ->addCacheContexts(['url.query_args']);
+        }
+      }
+    }
+  }
+
+  return \Drupal\Core\Access\AccessResult::neutral();
 }
 
 /**
