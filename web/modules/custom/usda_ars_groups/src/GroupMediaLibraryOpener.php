@@ -128,7 +128,7 @@ class GroupMediaLibraryOpener implements MediaLibraryOpenerInterface {
         if ($entity) {
           // Check if this entity belongs to any group.
           /** @var \Drupal\group\Entity\Storage\GroupRelationshipStorageInterface $group_relationship_storage */
-          $group_relationship_storage = $this->entityTypeManager->getStorage('group_content');
+          $group_relationship_storage = $this->entityTypeManager->getStorage('group_relationship');
           $group_relationships = $group_relationship_storage->loadByEntity($entity);
           foreach ($group_relationships as $group_relationship) {
             $group = $group_relationship->getGroup();
