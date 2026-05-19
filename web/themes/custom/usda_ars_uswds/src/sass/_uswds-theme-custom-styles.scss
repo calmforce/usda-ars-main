@@ -802,6 +802,7 @@ ul.research-menu.usa-nav__primary {
 }
 
 $border-color: #005a42;
+
 .block-views-blockwired-for-sharing-science-block-1 {
   background-color: #dfe1e2;
 }
@@ -1129,12 +1130,14 @@ table {
     >a {
       &.usa-current {
         color: #DDD;
+        font-size: 19px;
       }
     }
   }
 }
 
 .field--name-body {
+
   .usa-table,
   .usa-table td,
   .usa-table th,
@@ -1148,6 +1151,7 @@ table {
 .alias-news-events-news-events img {
   margin: 10px 15px 10px 5px;
 }
+
 ul.usa-nav__primary button:focus {
   outline: none;
 }
@@ -1159,4 +1163,36 @@ ul.usa-nav__primary button:focus {
   margin-bottom: 10px;
   margin-top: 10px;
   padding: 10px;
+}
+
+
+.USDA-Research-150-Years-of-Innovation-block {
+  background-color: #DFE1E2;
+  margin-top: 3EM;
+
+  .grid-container {
+    padding: 0px;
+  }
+
+  .block {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    flex-direction: column;
+
+    h2 {
+      font-size: 1.7em;
+      border-bottom: 2px solid #005a42;
+      padding-bottom: 10px;
+      padding-top: 10px;
+      font-weight: 400;
+      width: 100%;
+    }
+
+    .field--name-body {
+      width: 100%;
+    }
+  }
 }
