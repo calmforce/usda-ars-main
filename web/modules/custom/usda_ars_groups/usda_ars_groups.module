@@ -1,5 +1,8 @@
 <?php
 // Restored use statements. Do not remove.
+use Drupal\Core\Url;
+use Drupal\Core\Site\Settings;
+use Drupal\Component\Utility\Crypt;
 use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
 use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Form\FormStateInterface;
@@ -10,6 +13,9 @@ use Drupal\path_alias\Entity\PathAlias;
 use Drupal\usda_ars_groups\LocationCRUDOps;
 use Drupal\user\UserInterface;
 use Drupal\Core\Session\AccountInterface;
+use Drupal\Core\Field\FieldDefinitionInterface;
+use Drupal\Core\Field\FieldItemListInterface;
+use Drupal\Core\Access\AccessResult;
 
 /**
  * Implements hook_module_implements_alter().
@@ -237,7 +243,7 @@ function usda_ars_groups_form_alter(array &$form, \Drupal\Core\Form\FormStateInt
   // - group_relationship_hq_office-group_membership_delete_form
   // - group_relationship_<bundle>-group_membership_delete_form
   $is_membership_delete = (strpos($form_id, 'group_membership_delete_form') !== FALSE)
-    || $form_id === 'group_content_delete_form';
+    || $form_id === 'group_relationship_delete_form';
 
   if ($is_membership_delete) {
     /** @var \Drupal\group\Entity\GroupRelationshipInterface|null $rel */
@@ -265,7 +271,6 @@ function usda_ars_groups_form_alter(array &$form, \Drupal\Core\Form\FormStateInt
         $route_match = \Drupal::routeMatch();
         foreach ([
           'group_relationship',
-          'group_content',
           'relationship',
         ] as $param_name) {
           $param = $route_match->getParameter($param_name);
@@ -379,9 +384,45 @@ function usda_ars_groups_user_view_alter(array &$build, UserInterface $account, 
  * Implements hook_media_create_access().
  */
 function usda_ars_groups_media_create_access(AccountInterface $account, array $context, $entity_bundle) {
+  $state = NULL;
   if (isset($context['media_library_state'])) {
-    /** @var \Drupal\media_library\MediaLibraryState $state */
     $state = $context['media_library_state'];
+  }
+  else {
+    $request = \Drupal::request();
+    // Use a very strict check for Media Library context.
+    $opener_id = $request->get('media_library_opener_id');
+    if ($opener_id) {
+      try {
+        $route_match = \Drupal::routeMatch();
+        $route_name = $route_match->getRouteName();
+
+        // If we are not on a media library route and this is not a media library
+        // request, don't interfere.
+        if ($route_name && strpos($route_name, 'media_library') !== 0 && !$request->query->has('media_library_opener_id')) {
+          return AccessResult::neutral();
+        }
+
+        if ($request->query->has('hash') && $request->isMethod('GET')) {
+          $state = MediaLibraryState::fromRequest($request);
+        }
+        else {
+          $state = MediaLibraryState::create(
+            $opener_id,
+            $request->get('media_library_allowed_types', []),
+            $request->get('media_library_selected_type'),
+            $request->get('media_library_remaining'),
+            $request->get('media_library_opener_parameters', [])
+          );
+        }
+      }
+      catch (\Exception $e) {
+        $state = NULL;
+      }
+    }
+  }
+
+  if ($state) {
     $opener_parameters = $state->getOpenerParameters();
 
     if (isset($opener_parameters['group_id'])) {
@@ -391,11 +432,11 @@ function usda_ars_groups_media_create_access(AccountInterface $account, array $c
 
       if ($group instanceof \Drupal\group\Entity\GroupInterface) {
         // Check if the user has permission to create media in this group.
-        // The permission name for media in groups depends on the group content plugin.
-        // Usually it is "create group_media:{bundle} entity".
+        // The permission name for media in groups depends on the group content
+        // plugin. Usually it is "create group_media:{bundle} entity".
         $plugin_id = "group_media:$entity_bundle";
         if ($group->hasPermission("create $plugin_id entity", $account)) {
-          return \Drupal\Core\Access\AccessResult::allowed()
+          return AccessResult::allowed()
             ->cachePerPermissions()
             ->addCacheableDependency($group)
             ->addCacheContexts(['url.query_args']);
@@ -404,7 +445,144 @@ function usda_ars_groups_media_create_access(AccountInterface $account, array $c
     }
   }
 
-  return \Drupal\Core\Access\AccessResult::neutral();
+  return AccessResult::neutral();
+}
+
+/**
+ * Implements hook_entity_field_access().
+ */
+function usda_ars_groups_entity_field_access($operation, FieldDefinitionInterface $field_definition, AccountInterface $account, FieldItemListInterface $items = NULL) {
+  if ($operation === 'edit' && $field_definition->getTargetEntityTypeId() === 'media') {
+    $request = \Drupal::request();
+    $state = NULL;
+    $opener_id = $request->get('media_library_opener_id');
+    if ($opener_id) {
+      try {
+        $route_match = \Drupal::routeMatch();
+        $route_name = $route_match->getRouteName();
+        if ($route_name && strpos($route_name, 'media_library') !== 0 && !$request->query->has('media_library_opener_id')) {
+          return AccessResult::neutral();
+        }
+
+        if ($request->query->has('hash') && $request->isMethod('GET')) {
+          $state = MediaLibraryState::fromRequest($request);
+        }
+        else {
+          $state = MediaLibraryState::create(
+            $opener_id,
+            $request->get('media_library_allowed_types', []),
+            $request->get('media_library_selected_type'),
+            $request->get('media_library_remaining'),
+            $request->get('media_library_opener_parameters', [])
+          );
+        }
+      }
+      catch (\Exception $e) {
+        $state = NULL;
+      }
+    }
+
+    if ($state) {
+      $opener_parameters = $state->getOpenerParameters();
+      if (isset($opener_parameters['group_id'])) {
+        $group_id = $opener_parameters['group_id'];
+        $entity_type_manager = \Drupal::entityTypeManager();
+        $group = $entity_type_manager->getStorage('group')->load($group_id);
+
+        if ($group instanceof \Drupal\group\Entity\GroupInterface) {
+          $bundle = $field_definition->getTargetBundle();
+          $plugin_id = "group_media:$bundle";
+          // If the user can create media in the group, they should be able to
+          // edit fields during creation.
+          if ($group->hasPermission("create $plugin_id entity", $account)) {
+            return AccessResult::allowed()
+              ->cachePerPermissions()
+              ->addCacheableDependency($group)
+              ->addCacheContexts(['url.query_args']);
+          }
+          // Also allow if they can update any media of this type in the group.
+          if ($group->hasPermission("update any $plugin_id entity", $account)) {
+            return AccessResult::allowed()
+              ->cachePerPermissions()
+              ->addCacheableDependency($group)
+              ->addCacheContexts(['url.query_args']);
+          }
+        }
+      }
+    }
+  }
+  return AccessResult::neutral();
+}
+
+/**
+ * Implements hook_entity_access().
+ */
+function usda_ars_groups_entity_access(EntityInterface $entity, $operation, AccountInterface $account) {
+  if ($entity->getEntityTypeId() === 'media') {
+    $request = \Drupal::request();
+    $state = NULL;
+    $opener_id = $request->get('media_library_opener_id');
+    if ($opener_id) {
+      try {
+        $route_match = \Drupal::routeMatch();
+        $route_name = $route_match->getRouteName();
+        if ($route_name && strpos($route_name, 'media_library') !== 0 && !$request->query->has('media_library_opener_id')) {
+          return AccessResult::neutral();
+        }
+
+        if ($request->query->has('hash') && $request->isMethod('GET')) {
+          $state = MediaLibraryState::fromRequest($request);
+        }
+        else {
+          $state = MediaLibraryState::create(
+            $opener_id,
+            $request->get('media_library_allowed_types', []),
+            $request->get('media_library_selected_type'),
+            $request->get('media_library_remaining'),
+            $request->get('media_library_opener_parameters', [])
+          );
+        }
+      }
+      catch (\Exception $e) {
+        $state = NULL;
+      }
+    }
+
+    if ($state) {
+      $opener_parameters = $state->getOpenerParameters();
+      if (isset($opener_parameters['group_id'])) {
+        $group_id = $opener_parameters['group_id'];
+        $entity_type_manager = \Drupal::entityTypeManager();
+        $group = $entity_type_manager->getStorage('group')->load($group_id);
+
+        if ($group instanceof \Drupal\group\Entity\GroupInterface) {
+          $bundle = $entity->bundle();
+          $plugin_id = "group_media:$bundle";
+
+          if ($entity->isNew()) {
+            // If the user can create media in the group, they should be able to
+            // 'update' (edit fields) of the unsaved entity.
+            if ($group->hasPermission("create $plugin_id entity", $account)) {
+              return AccessResult::allowed()
+                ->cachePerPermissions()
+                ->addCacheableDependency($group)
+                ->addCacheContexts(['url.query_args']);
+            }
+          }
+          elseif ($operation === 'update') {
+            if ($group->hasPermission("update any $plugin_id entity", $account)) {
+              return AccessResult::allowed()
+                ->cachePerPermissions()
+                ->addCacheableDependency($group)
+                ->addCacheContexts(['url.query_args']);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  return AccessResult::neutral();
 }
 
 /**
@@ -433,6 +611,22 @@ function usda_ars_groups_field_widget_complete_media_library_widget_form_alter(&
       $group_id = $group;
     }
 
+    // If no group in route, check if we are on a node edit page and find the
+    // group.
+    if (!$group_id) {
+      $node = $route_match->getParameter('node');
+      if ($node instanceof \Drupal\node\NodeInterface) {
+        $group_relationship_storage = \Drupal::entityTypeManager()->getStorage('group_relationship');
+        $group_contents = $group_relationship_storage->loadByEntity($node);
+        foreach ($group_contents as $group_content) {
+          $group_id = $group_content->getGroupId();
+          if ($group_id) {
+            break;
+          }
+        }
+      }
+    }
+
     if ($group_id) {
       // Create a new state with the group_id added to opener parameters.
       $opener_parameters['group_id'] = (string) $group_id;
@@ -445,9 +639,15 @@ function usda_ars_groups_field_widget_complete_media_library_widget_form_alter(&
         $opener_parameters
       );
 
+      // The new state needs to have a valid hash in its parameters so that
+      // when MediaLibraryUiBuilder or core forms use $state->all() to build
+      // URLs, the hash is included and valid for the new parameters.
+      $new_state->set('hash', $new_state->getHash());
+
+      // Log the state for debugging.
+      // \Drupal::logger('usda_ars_groups')->debug('New MediaLibraryState hash: @hash', ['@hash' => $new_state->get('hash')]);
+
       $field_widget_form['widget']['open_button']['#media_library_state'] = $new_state;
-      $field_widget_form['widget']['#group_id'] = $group_id;
-      $form_state->setValue('group_id', $group_id);
     }
   }
 }
