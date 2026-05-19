@@ -1,0 +1,13 @@
+uuid: 04dff385-6086-4e1d-998d-05ad4b1a5e6c
+langcode: en
+status: true
+dependencies: {  }
+id: monthly_database
+label: 'Monthly Database'
+enabled: true
+keep: 12
+period: 2419200
+cron: null
+source_id: default_db
+destination_id: private_files
+settings_profile_id: ars_backups
