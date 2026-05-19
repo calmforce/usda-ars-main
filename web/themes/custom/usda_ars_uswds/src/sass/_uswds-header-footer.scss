@@ -172,7 +172,7 @@ $bg-gray: #dfe1e2;
       width: 32px;
       height: 32px;
 
-      &.usa-social-link--twitter img{
+      &.usa-social-link--twitter img {
         background: #ddd;
         padding: 5px;
         height: 32px;
@@ -533,9 +533,11 @@ ul.menu--footer-secondary {
   position: relative;
   top: 15px;
 }
+
 .primary-menu-right ul.contextual-links {
-    display: none;
+  display: none;
 }
+
 .primary-menu-right ul li {
   margin-left: 1rem;
 }
@@ -543,7 +545,8 @@ ul.menu--footer-secondary {
 .primary-menu-right ul li a {
   text-decoration: none;
   color: #face00;
-  font-weight: bold;
+  font-weight: 500;
+  font-size: 19px;
 }
 
 // Tablet and mobile (general rule)
