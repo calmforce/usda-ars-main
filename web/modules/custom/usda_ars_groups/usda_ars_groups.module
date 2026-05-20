@@ -2,8 +2,10 @@
 // Restored use statements. Do not remove.
 use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
 use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Form\FormStateInterface;
 use Drupal\group\Entity\GroupInterface;
 use Drupal\group\Entity\GroupRelationshipInterface;
+use Drupal\media_library\MediaLibraryState;
 use Drupal\path_alias\Entity\PathAlias;
 use Drupal\usda_ars_groups\LocationCRUDOps;
 use Drupal\user\UserInterface;
@@ -233,7 +235,7 @@ function usda_ars_groups_form_alter(array &$form, \Drupal\Core\Form\FormStateInt
   // - group_relationship_hq_office-group_membership_delete_form
   // - group_relationship_<bundle>-group_membership_delete_form
   $is_membership_delete = (strpos($form_id, 'group_membership_delete_form') !== FALSE)
-    || $form_id === 'group_content_delete_form';
+    || $form_id === 'group_relationship_delete_form';
 
   if ($is_membership_delete) {
     /** @var \Drupal\group\Entity\GroupRelationshipInterface|null $rel */
@@ -261,7 +263,6 @@ function usda_ars_groups_form_alter(array &$form, \Drupal\Core\Form\FormStateInt
         $route_match = \Drupal::routeMatch();
         foreach ([
           'group_relationship',
-          'group_content',
           'relationship',
         ] as $param_name) {
           $param = $route_match->getParameter($param_name);
@@ -367,6 +368,65 @@ function usda_ars_groups_user_view_alter(array &$build, UserInterface $account, 
           ],
         ];
       }
+    }
+  }
+}
+
+/**
+ * Implements hook_field_widget_complete_media_library_widget_form_alter().
+ */
+function usda_ars_groups_field_widget_complete_media_library_widget_form_alter(&$field_widget_form, FormStateInterface $form_state, $context) {
+  if (isset($field_widget_form['widget']['open_button']['#media_library_state'])) {
+    /** @var \Drupal\media_library\MediaLibraryState $state */
+    $state = $field_widget_form['widget']['open_button']['#media_library_state'];
+
+    // If the group_id is already set, we don't need to do anything.
+    $opener_parameters = $state->getOpenerParameters();
+    if (isset($opener_parameters['group_id'])) {
+      return;
+    }
+
+    $group_id = NULL;
+
+    // Try to get the group from the route.
+    $route_match = \Drupal::routeMatch();
+    $group = $route_match->getParameter('group');
+    if ($group instanceof GroupInterface) {
+      $group_id = $group->id();
+    }
+    elseif (is_scalar($group)) {
+      $group_id = $group;
+    }
+
+    // If no group in route, check if we are on a node edit page and find the
+    // group.
+    if (!$group_id) {
+      $node = $route_match->getParameter('node');
+      if ($node instanceof \Drupal\node\NodeInterface) {
+        $group_relationship_storage = \Drupal::entityTypeManager()->getStorage('group_relationship');
+        $group_contents = $group_relationship_storage->loadByEntity($node);
+        foreach ($group_contents as $group_content) {
+          $group_id = $group_content->getGroupId();
+          if ($group_id) {
+            break;
+          }
+        }
+      }
+    }
+
+    if ($group_id) {
+      // Create a new state with the group_id added to opener parameters.
+      $opener_parameters['group_id'] = (string) $group_id;
+
+      $new_state = MediaLibraryState::create(
+        $state->getOpenerId(),
+        $state->getAllowedTypeIds(),
+        $state->getSelectedTypeId(),
+        $state->getAvailableSlots(),
+        $opener_parameters
+      );
+
+      $field_widget_form['widget']['open_button']['#media_library_state'] = $new_state;
     }
   }
 }
