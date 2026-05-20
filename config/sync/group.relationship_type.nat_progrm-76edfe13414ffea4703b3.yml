@@ -1,0 +1,19 @@
+uuid: de43999a-6282-41be-821d-089ed6a110b1
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.nat_progrm
+    - group_content_menu.group_content_menu_type.research_group_menu
+  module:
+    - group_content_menu
+id: nat_progrm-76edfe13414ffea4703b3
+group_type: nat_progrm
+content_plugin: 'group_content_menu:research_group_menu'
+plugin_config:
+  group_cardinality: 1
+  entity_cardinality: 1
+  use_creation_wizard: false
+  auto_create_group_menu: false
+  auto_create_home_link: false
+  auto_create_home_link_title: Home
