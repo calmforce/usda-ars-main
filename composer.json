@@ -70,7 +70,7 @@
         "drupal/metatag": "^2.0",
         "drupal/migrate_plus": "^6.0",
         "drupal/migrate_tools": "^6.1",
-        "drupal/openid_connect": "^3.0@alpha",
+        "drupal/openid_connect": "3.0.0-alpha6",
         "drupal/openid_connect_windows_aad": "^2.0@beta",
         "drupal/page_manager": "^4.0@RC",
         "drupal/pathauto": "^1.14",
