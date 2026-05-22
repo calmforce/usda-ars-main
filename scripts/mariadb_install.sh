@@ -11,6 +11,7 @@ set -e
 # version="11.8"
 
 function main() {
+  # @ToDo create logic to select install or upgrade by entering a number.
   install_apt_repo
   install_mariadb
   configure_mariadb
