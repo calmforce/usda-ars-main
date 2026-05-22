@@ -14,7 +14,7 @@ function main() {
   install_apt_repo
   install_mariadb
   configure_mariadb
-  secure_installation
+  secure_install
 }
 
 function install_apt_repo() {
