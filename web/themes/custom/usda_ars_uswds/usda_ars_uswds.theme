@@ -20,6 +20,7 @@ function usda_ars_uswds_preprocess_node(&$vars) {
   /** @var \Drupal\node\Entity\Node $node */
   $node = $vars['node'];
 
+  // Toggle node title.
   switch ($node->getType()) {
     case 'page':
     case 'news_article':
@@ -53,6 +54,32 @@ function usda_ars_uswds_preprocess_block__layout_builder(&$vars) {
       }
     }
   }
+}
+
+/**
+ * Implements hook_preprocess_page_title().
+ */
+function usda_ars_uswds_preprocess_page_title(array &$vars) {
+  // Toggle page title.
+  $node = \Drupal::routeMatch()->getParameter('node');
+
+  // Support for both object and numeric ID.
+  if (is_numeric($node)) {
+    $node = Node::load($node);
+  }
+
+  if ($node instanceof Node) {
+    switch ($node->getType()) {
+      case 'page':
+      case 'news_article':
+      case 'person':
+      case 'article':
+        if ($node->get('field_hide_page_title')->getString() == TRUE) {
+          $vars['title'] = '';
+        }
+    }
+  }
+  // @see usda_ars_uswds_preprocess_node() for related handling of title.
 }
 
 /**
@@ -377,31 +404,6 @@ function usda_ars_uswds_preprocess_html(array &$variables) {
       $variables['attributes']['class'][] = 'node-id-' . $node_id;
     }
   }
-}
-
-/**
- * Implements hook_preprocess_page_title().
- */
-function usda_ars_uswds_preprocess_page_title(array &$vars) {
-  $node = \Drupal::routeMatch()->getParameter('node');
-
-  // Support for both object and numeric ID.
-  if (is_numeric($node)) {
-    $node = Node::load($node);
-  }
-
-  if ($node instanceof Node) {
-    switch ($node->getType()) {
-      case 'page':
-      case 'news_article':
-      case 'person':
-      case 'article':
-        if ($node->get('field_hide_page_title')->getString() == TRUE) {
-          $vars['title'] = '';
-        }
-    }
-  }
-  // @see usda_ars_uswds_preprocess_node() for related handling of title.
 }
 
 /**
