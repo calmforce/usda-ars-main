@@ -36,5 +36,8 @@ visibility:
     group_types:
       area: area
       headquarters: headquarters
+      hq_office: hq_office
+      nat_prog_grp: nat_prog_grp
+      nat_progrm: nat_progrm
       resrch_unit: resrch_unit
       rsch_center: rsch_center
