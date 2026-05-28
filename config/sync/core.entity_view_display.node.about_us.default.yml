@@ -5,6 +5,7 @@ dependencies:
   config:
     - field.field.node.about_us.body
     - field.field.node.about_us.field_admin_quote
+    - field.field.node.about_us.field_hide_page_title
     - field.field.node.about_us.field_image
     - field.field.node.about_us.field_learn_more
     - field.field.node.about_us.layout_builder__layout
@@ -245,6 +246,24 @@ third_party_settings:
                     delay: ''
                     mirror: 0
                     once: 0
+          9429eb94-814c-4469-b0eb-ee3f3ff52547:
+            uuid: 9429eb94-814c-4469-b0eb-ee3f3ff52547
+            region: content
+            configuration:
+              id: 'field_block:node:about_us:field_hide_page_title'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: boolean
+                label: above
+                settings:
+                  format: default
+                  format_custom_false: ''
+                  format_custom_true: ''
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
         third_party_settings: {  }
       -
         layout_id: 'uswds_blb_configuration:blb_col_2'
@@ -1484,6 +1503,16 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: 103
+    region: content
+  field_hide_page_title:
+    type: boolean
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 101
     region: content
   field_image:
     type: image

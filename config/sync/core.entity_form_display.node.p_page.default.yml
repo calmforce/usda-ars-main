@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.node.p_page.body
+    - field.field.node.p_page.field_hide_page_title
     - field.field.node.p_page.field_person
     - node.type.p_page
   module:
@@ -36,6 +37,13 @@ content:
     weight: 4
     region: content
     settings: {  }
+    third_party_settings: {  }
+  field_hide_page_title:
+    type: boolean_checkbox
+    weight: 1
+    region: content
+    settings:
+      display_label: true
     third_party_settings: {  }
   field_person:
     type: entity_reference_autocomplete
