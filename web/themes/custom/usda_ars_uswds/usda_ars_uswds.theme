@@ -22,12 +22,11 @@ function usda_ars_uswds_preprocess_node(&$vars) {
 
   // Toggle node title.
   switch ($node->getType()) {
-    case 'page':
-    case 'news_article':
-    case 'person':
     case 'article':
-    case 'about_us':
+    case 'page':
+    case 'person':
     case 'p_page':
+    case 'news_article':
       if ($node->get('field_hide_page_title')->getString() == TRUE) {
         $vars['type'] = $node->getType();
         $vars['label'] = '';
@@ -44,12 +43,11 @@ function usda_ars_uswds_preprocess_block__layout_builder(&$vars) {
   foreach ($content as $fields) {
     if (isset($fields['#bundle'])) {
       switch ($fields['#bundle']) {
-        case 'page':
-        case 'news_article':
-        case 'person':
         case 'article':
-        case 'about_us':
+        case 'page':
+        case 'person':        
         case 'p_page':
+        case 'news_article':
           if ($fields['#field_name'] == 'title') {
             $vars['content'] = [];
             // Removes the html class to remove the css border.
@@ -74,12 +72,11 @@ function usda_ars_uswds_preprocess_page_title(array &$vars) {
 
   if ($node instanceof Node) {
     switch ($node->getType()) {
-      case 'page':
-      case 'news_article':
-      case 'person':
       case 'article':
-      case 'about_us':
+      case 'page':
+      case 'person':
       case 'p_page':
+      case 'news_article':
         if ($node->get('field_hide_page_title')->getString() == TRUE) {
           $vars['title'] = '';
         }
