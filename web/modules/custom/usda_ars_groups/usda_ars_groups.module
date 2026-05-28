@@ -7,8 +7,11 @@ use Drupal\group\Entity\GroupInterface;
 use Drupal\group\Entity\GroupRelationshipInterface;
 use Drupal\media_library\MediaLibraryState;
 use Drupal\path_alias\Entity\PathAlias;
+use Drupal\usda_ars_groups\GroupMediaLibraryOpener;
 use Drupal\usda_ars_groups\LocationCRUDOps;
 use Drupal\user\UserInterface;
+use Drupal\views\ViewExecutable;
+
 /**
  * Implements hook_module_implements_alter().
  */
@@ -428,5 +431,26 @@ function usda_ars_groups_field_widget_complete_media_library_widget_form_alter(&
 
       $field_widget_form['widget']['open_button']['#media_library_state'] = $new_state;
     }
+  }
+}
+
+/**
+ * Implements hook_views_pre_view().
+ */
+function usda_ars_groups_views_pre_view(ViewExecutable $view, $display_id, array &$args) {
+
+  // Modify contextual filters for media_library view to restrict media list
+  // by group media.
+
+  if ($view->id() == 'media_library' && in_array($display_id, ['widget_table', 'widget'])) {
+
+    $group_id = \Drupal::service('class_resolver')
+      ->getInstanceFromDefinition(GroupMediaLibraryOpener::class)
+      ->getGroupID();
+    if (empty($group_id)) {
+      return;
+    }
+
+    $args[] = $group_id;
   }
 }
