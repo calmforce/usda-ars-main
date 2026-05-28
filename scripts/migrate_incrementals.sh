@@ -67,7 +67,7 @@ function migrate_import() {
       ];
 
       foreach ($sources as $key => $source) {
-        echo "Importing $source:"
+        echo "Importing $source:";
         $import = shell_exec("$doc_root/vendor/bin/drush migrate:import aris_" . $key . "_update 2>&1");
         $import_log = sprintf("Incremental migration of %s: %s", $source, $import);
 
