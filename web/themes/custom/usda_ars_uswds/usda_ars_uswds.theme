@@ -27,6 +27,7 @@ function usda_ars_uswds_preprocess_node(&$vars) {
     case 'person':
     case 'article':
     case 'about_us':
+    case 'p_page':
       if ($node->get('field_hide_page_title')->getString() == TRUE) {
         $vars['type'] = $node->getType();
         $vars['label'] = '';
@@ -48,6 +49,7 @@ function usda_ars_uswds_preprocess_block__layout_builder(&$vars) {
         case 'person':
         case 'article':
         case 'about_us':
+        case 'p_page':
           if ($fields['#field_name'] == 'title') {
             $vars['content'] = [];
             // Removes the html class to remove the css border.
@@ -77,6 +79,7 @@ function usda_ars_uswds_preprocess_page_title(array &$vars) {
       case 'person':
       case 'article':
       case 'about_us':
+      case 'p_page':
         if ($node->get('field_hide_page_title')->getString() == TRUE) {
           $vars['title'] = '';
         }
