@@ -6,7 +6,6 @@ dependencies:
     - core.entity_view_mode.node.teaser
     - field.field.node.about_us.body
     - field.field.node.about_us.field_admin_quote
-    - field.field.node.about_us.field_hide_page_title
     - field.field.node.about_us.field_image
     - field.field.node.about_us.field_learn_more
     - field.field.node.about_us.layout_builder__layout
@@ -47,7 +46,6 @@ content:
     region: content
 hidden:
   field_admin_quote: true
-  field_hide_page_title: true
   field_learn_more: true
   langcode: true
   layout_builder__layout: true
