@@ -56,9 +56,9 @@ function migrate_import() {
   if [[ $select == '2' ]] || [[ $1 == 'import' ]]; then
     migrate_check_app_path
     
-    echo "Starting incremental migrations:"
+    echo "Starting incremental migrations:"    
     # shellcheck disable=all
-    "$app_root/vendor/bin/drush" php:eval' \
+    "$app_root/vendor/bin/drush" php:eval '
       $doc_root = getenv("app_root");
       $sources = [
         "people" => "People",
@@ -72,14 +72,12 @@ function migrate_import() {
         $import_log = sprintf("Incremental migration of %s: %s", $source, $import);
 
         echo "Indexing imported $source:";
-        $index = shell_exec("$doc_root/vendor/bin/drush usda-aris:index-datasource aris_public_data aris:aris_" . $key . "--no-reset 2>&1");
+        $index = shell_exec("$doc_root/vendor/bin/drush usda-aris:index-datasource aris_public_data aris:aris_" . $key . " --no-reset --yes 2>&1");
         $index_log = sprintf("Indexed %s: %s", $source, $index);
-
-        $log = sprintf("%s\n%s", $import_log . $index_log);
+        $log = sprintf("%s\n%s", $import_log, $index_log);
         print $log;
         \Drupal::logger("usda_ars_migrate")->info($log);
-      };
-    ' || true
+      };' || true
     echo "Drupal Recent Logs (Watchdog) have been created."
   fi
 }
