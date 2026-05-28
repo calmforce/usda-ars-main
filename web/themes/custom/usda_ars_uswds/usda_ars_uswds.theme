@@ -14,27 +14,6 @@ use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\node\NodeInterface;
 
 /**
- * Implements template_preprocess_node().
- */
-function usda_ars_uswds_preprocess_node(&$vars) {
-  /** @var \Drupal\node\Entity\Node $node */
-  $node = $vars['node'];
-
-  // Toggle node title.
-  switch ($node->getType()) {
-    case 'article':
-    case 'page':
-    case 'person':
-    case 'p_page':
-    case 'news_article':
-      if ($node->get('field_hide_page_title')->getString() == TRUE) {
-        $vars['type'] = $node->getType();
-        $vars['label'] = '';
-      }
-  }
-}
-
-/**
  * Implements template_preprocess_block().
  */
 function usda_ars_uswds_preprocess_block__layout_builder(&$vars) {
@@ -45,7 +24,7 @@ function usda_ars_uswds_preprocess_block__layout_builder(&$vars) {
       switch ($fields['#bundle']) {
         case 'article':
         case 'page':
-        case 'person':        
+        case 'person':
         case 'p_page':
         case 'news_article':
           if ($fields['#field_name'] == 'title') {
@@ -80,6 +59,11 @@ function usda_ars_uswds_preprocess_page_title(array &$vars) {
         if ($node->get('field_hide_page_title')->getString() == TRUE) {
           $vars['title'] = '';
         }
+    }
+
+    if ($node->getType() == 'about_us') {
+      // Always remove the title.
+      $vars['title'] = '';
     }
   }
   // @see usda_ars_uswds_preprocess_node() for related handling of title.
