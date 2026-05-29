@@ -1,0 +1,23 @@
+uuid: b71766e5-77c1-4944-8386-1e78e8ce4b30
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_hide_page_title
+    - node.type.p_page
+id: node.p_page.field_hide_page_title
+field_name: field_hide_page_title
+entity_type: node
+bundle: p_page
+label: 'Hide Page Title'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'Yes'
+  off_label: 'No'
+field_type: boolean
