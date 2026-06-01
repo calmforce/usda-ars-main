@@ -252,12 +252,27 @@ class GroupMediaLibraryOpener implements MediaLibraryOpenerInterface {
    * @return integer|null
    *   The Group ID if found.
    */
-  public function getGroupID() {
+  public function getGroupID(): ?int {
     if (empty($this->group)) {
       return NULL;
     }
     else {
       return $this->group->id();
+    }
+  }
+
+  /**
+   * Provides Group found from the route.
+   *
+   * @return integer|null
+   *   The Group if found.
+   */
+  public function getGroup(): GroupInterface|null {
+    if (empty($this->group)) {
+      return NULL;
+    }
+    else {
+      return $this->group;
     }
   }
 
