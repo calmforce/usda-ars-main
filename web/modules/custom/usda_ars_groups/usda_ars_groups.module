@@ -443,12 +443,10 @@ function usda_ars_groups_views_pre_view(ViewExecutable $view, $display_id, array
   // by group media.
 
   if ($view->id() == 'media_library' && in_array($display_id, ['widget_table', 'widget'])) {
-
     $group_id = \Drupal::service('usda_ars_groups.media_library_opener_decorator')->getGroupID();
     if (empty($group_id)) {
       return;
     }
-
     $args[] = $group_id;
   }
 }

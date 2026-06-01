@@ -257,7 +257,7 @@ class GroupMediaLibraryOpener implements MediaLibraryOpenerInterface {
       return NULL;
     }
     else {
-      return $this->group->getId();
+      return $this->group->id();
     }
   }
 
