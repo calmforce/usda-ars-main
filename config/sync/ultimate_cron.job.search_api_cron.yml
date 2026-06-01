@@ -1,0 +1,29 @@
+uuid: bc4e083a-d699-4e7b-a6c9-cffba29a8d2f
+langcode: en
+status: false
+dependencies:
+  module:
+    - search_api
+title: 'Execute pending server tasks and update indexes'
+id: search_api_cron
+weight: 0
+module: search_api
+callback: 'search_api#cron'
+scheduler:
+  id: simple
+  configuration:
+    rules:
+      - '*/15+@ * * * *'
+launcher:
+  id: serial
+  configuration:
+    timeouts:
+      lock_timeout: 3600
+    launcher:
+      thread: 0
+logger:
+  id: database
+  configuration:
+    method: '3'
+    expire: 1209600
+    retain: 1000
