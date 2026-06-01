@@ -36,7 +36,8 @@
 
       {% set link_uri = row.content['#row']._entity.field_join_ars_link.entity.field_join_ars_link.value.0.uri %}
       {% set link_title = row.content['#row']._entity.field_join_ars_link.entity.field_join_ars_link.value.0.title %}      
-      {% set internal_path = link_uri|replace({'internal:': ''}) %}
+      {#% set internal_path = link_uri|replace({'internal:': ''}) % #}
+      {% set internal_path = link_uri|replace({'entity:': '/'})  %}
 
   <div>
     <div {{ row.attributes.addClass(row_classes) }} style="background-image:url('{{ file_url(image_path)}}'); height:350px;">
@@ -50,7 +51,6 @@
                         <div class="usa-hero__callout">
                            <h4>Promoting careers at ARS</h4>
                            <a class="usa-button" href="{{ internal_path }}">{{ link_title }}</a>
-
                         </div>
                      </div>
                     <div class="desktop:grid-col-4 tablet:grid-col-4"></div>
