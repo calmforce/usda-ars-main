@@ -15,20 +15,23 @@ final class UsdaArsSoftwareDownloadController extends ControllerBase {
    * Builds the response.
    */
   public function __invoke(): array {
-
     $build['content'] = [
       '#type' => 'item',
-      '#markup' => $this->querySoftwareDownloads(),
+      '#markup' => sprintf('<b>%s</b>', t('Software Download Requests:')),
     ];
+    $build['table'] = $this->querySoftwareDownloads();
 
     return $build;
   }
 
-  public function querySoftwareDownloads() {    
+  /**
+   * Create a list of software download requests.
+   */
+  public function querySoftwareDownloads() {
     $submission_storage = \Drupal::entityTypeManager()->getStorage('webform_submission');
     $query = $submission_storage->getQuery()
-      ->condition('webform_id', 'download_form') // Filter by your specific webform machine name
-      ->accessCheck(FALSE); // Crucial for cron tasks or background processes to avoid empty results
+      ->condition('webform_id', 'download_form')
+      ->accessCheck(FALSE);
     $sids = $query->execute();
 
     if (!empty($sids)) {
@@ -36,11 +39,8 @@ final class UsdaArsSoftwareDownloadController extends ControllerBase {
       /** @var Drupal\webform\Entity\WebformSubmission $submissions */
 
       foreach ($submissions as $submission) {
-        // Get all custom field values as an associative array.
+        // Get all webform submission field values as an associative array.
         $data = $submission->getData();
-        // dump($data);
-        // $email = $data['email_address'];
-        // dump($media_id);
 
         if (is_numeric($data['media_id'])) {
           $media_id = $data['media_id'];
@@ -49,15 +49,36 @@ final class UsdaArsSoftwareDownloadController extends ControllerBase {
           $owner_id = $media_item->getOwnerId();
 
           if ($owner_id == \Drupal::currentUser()->id()) {
-            $downloads[$submission->id()] = ['media_item' => $media_item, 'submission' => $data];
+            unset($data['subject']);
+            unset($data['reference']);
+            unset($data['purpose']);
+
+            $header = array_keys($data);
+            $header['sid'] = 'SID';
+            $header['media_name'] = 'Media';
+            $header['recipients'] = 'Notification Recipients';
+            unset($header['subject']);
+
+            $data['sid'] = $submission->id();
+            $data['media_name'] = $media_item->get('name')->value;
+            $data['media_recipient'] = $media_item->get('field_recipients')->value;
+            $rows[] = $data;
           }
         }
       }
-//      dump($downloads);
     }
-    
 
-    return ''; // $downloads;
+    $table['table'] = [
+      '#theme' => 'table',
+      '#header' => $header,
+      '#rows' => $rows,
+      '#attributes' => [
+        'class' => ['my-custom-table-class'],
+      ],
+      '#empty' => t('No data available.'),
+    ];
+
+    return $table;
   }
 
 }
