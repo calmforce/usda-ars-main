@@ -57,11 +57,13 @@ final class UsdaArsSoftwareDownloadController extends ControllerBase {
             $header['sid'] = 'SID';
             $header['media_name'] = 'Media';
             $header['recipients'] = 'Notification Recipients';
+            $header['created_date'] = 'Request Created';
             unset($header['subject']);
 
             $data['sid'] = $submission->id();
             $data['media_name'] = $media_item->get('name')->value;
             $data['media_recipient'] = $media_item->get('field_recipients')->value;
+            $data['create_date'] = \Drupal::service('date.formatter')->format($submission->get('created')->value, 'custom', 'Y-m-d H:i:s');
             $rows[] = $data;
           }
         }
