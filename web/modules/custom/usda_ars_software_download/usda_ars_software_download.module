@@ -1,7 +1,16 @@
 <?php
 
-use Drupal\webform\WebformSubmissionInterface;
+/**
+ * @file
+ * USDA ARS Software Download custom module.
+ */
+
+use Drupal\Core\Access\AccessResult;
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Session\AccountInterface;
 use Drupal\media\Entity\Media;
+use Drupal\webform\WebformSubmissionInterface;
+use Symfony\Component\HttpFoundation\Cookie;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 
 /**
@@ -20,13 +29,15 @@ function usda_ars_software_download_mail($key, &$message, $params) {
 /**
  * Implements hook_webform_submission_insert().
  *
- * After the user submits the webform at /form/download?group_id={id}&media_id={mid}:
+ * After the user submits the webform at
+ *   /form/download?group_id={id}&media_id={mid}:
  * - Sends emails to recipients defined on the media entity (field_recipients).
  * - Sets a cookie granting anonymous users access for 1 hour.
  * - Redirects the user to /media/{mid}.
  */
 function usda_ars_software_download_webform_submission_insert(WebformSubmissionInterface $submission) {
-  $webform_id = 'download_form'; // Change to your actual webform machine name
+  // Change to your actual webform machine name.
+  $webform_id = 'download_form';
 
   if ($submission->getWebform()->id() === $webform_id) {
     $data = $submission->getData();
@@ -35,7 +46,7 @@ function usda_ars_software_download_webform_submission_insert(WebformSubmissionI
       $media_id = (int) $data['media_id'];
       $media = Media::load($media_id);
 
-      // Send emails if recipients field is present
+      // Send emails if recipients field is present.
       if ($media && $media->hasField('field_recipients')) {
         $recipients = $media->get('field_recipients')->getValue();
         $recipient_emails = array_filter(array_column($recipients, 'value'));
@@ -72,14 +83,14 @@ function usda_ars_software_download_webform_submission_insert(WebformSubmissionI
         }
       }
 
-      // Set a cookie granting access for 1 hour (for anonymous users)
-      $expire = time() + 3600; // 1 hour
+      // Set a cookie granting access for 1 hour (for anonymous users).
+      $expire = time() + 3600;
       $cookie_name = 'software_access_' . $media_id;
       $cookie_value = 'granted';
 
       $response = new RedirectResponse('/media/' . $media_id);
       $response->headers->setCookie(
-        new \Symfony\Component\HttpFoundation\Cookie($cookie_name, $cookie_value, $expire, '/', NULL, FALSE, TRUE)
+        new Cookie($cookie_name, $cookie_value, $expire, '/', NULL, FALSE, TRUE)
       );
       $response->send();
       exit();
@@ -97,24 +108,24 @@ function usda_ars_software_download_webform_submission_insert(WebformSubmissionI
  * - Authenticated users: Always allowed.
  * - Anonymous users: Must have the cookie set by form submission.
  */
-function usda_ars_software_download_entity_access(\Drupal\Core\Entity\EntityInterface $entity, $operation, \Drupal\Core\Session\AccountInterface $account) {
+function usda_ars_software_download_entity_access(EntityInterface $entity, $operation, AccountInterface $account) {
   if ($entity->getEntityTypeId() === 'media' && $entity->bundle() === 'software') {
     if ($operation === 'view') {
-      // If the user is authenticated, grant access
+      // If the user is authenticated, grant access.
       if ($account->isAuthenticated()) {
-        return \Drupal\Core\Access\AccessResult::allowed();
+        return AccessResult::allowed();
       }
 
-      // If the user is anonymous, require the cookie
+      // If the user is anonymous, require the cookie.
       $cookie_name = 'software_access_' . $entity->id();
       $cookies = \Drupal::request()->cookies;
       if (!$cookies->has($cookie_name)) {
-        return \Drupal\Core\Access\AccessResult::forbidden();
+        return AccessResult::forbidden();
       }
       else {
-        return \Drupal\Core\Access\AccessResult::allowed();
+        return AccessResult::allowed();
       }
     }
   }
-  return \Drupal\Core\Access\AccessResult::neutral();
+  return AccessResult::neutral();
 }
