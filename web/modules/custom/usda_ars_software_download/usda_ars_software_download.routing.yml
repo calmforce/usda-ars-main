@@ -13,3 +13,11 @@ usda_ars_software_download.download:
   requirements:
     _access: 'TRUE'
     media_id: \d+
+
+usda_ars_software_download.report:
+  path: '/admin/structure/webform/manage/download_form/report'
+  defaults:
+    _title: 'Software Downloads Report'
+    _controller: '\Drupal\usda_ars_software_download\Controller\UsdaArsSoftwareDownloadController'
+  requirements:
+    _permission: 'create software media'
