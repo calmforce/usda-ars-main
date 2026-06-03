@@ -1,14 +1,22 @@
 <?php
 // Restored use statements. Do not remove.
+use Drupal\Core\Access\AccessResult;
+use Drupal\Core\Access\AccessResultInterface;
 use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
 use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Session\AccountInterface;
 use Drupal\group\Entity\GroupInterface;
 use Drupal\group\Entity\GroupRelationshipInterface;
+use Drupal\group\Entity\GroupMembership as GroupMembershipEntity;
 use Drupal\media_library\MediaLibraryState;
 use Drupal\path_alias\Entity\PathAlias;
-use Drupal\usda_ars_groups\LocationCRUDOps;
 use Drupal\user\UserInterface;
+use Drupal\views\ViewExecutable;
+use Drupal\usda_ars_groups\GroupMediaLibraryOpener;
+use Drupal\usda_ars_groups\LocationCRUDOps;
+use Drupal\usda_ars_groups\GroupAccess;
+
 /**
  * Implements hook_module_implements_alter().
  */
@@ -363,8 +371,8 @@ function usda_ars_groups_user_view_alter(array &$build, UserInterface $account, 
           '#options' => [
             'attributes' => [
               'class' => 'user-group-link',
-              'target' => '_blank'
-            ]
+              'target' => '_blank',
+            ],
           ],
         ];
       }
@@ -429,4 +437,74 @@ function usda_ars_groups_field_widget_complete_media_library_widget_form_alter(&
       $field_widget_form['widget']['open_button']['#media_library_state'] = $new_state;
     }
   }
+}
+
+/**
+ * Implements hook_views_pre_view().
+ */
+function usda_ars_groups_views_pre_view(ViewExecutable $view, $display_id, array &$args) {
+
+  // Modify contextual filters for media_library view to restrict media list
+  // by group media.
+
+  if ($view->id() == 'media_library' && in_array($display_id, ['widget_table', 'widget'])) {
+    $group_id = \Drupal::service('usda_ars_groups.media_library_opener_decorator')->getGroupID();
+    if (empty($group_id)) {
+      return;
+    }
+    $args[] = $group_id;
+  }
+}
+
+/**
+ * Implements hook_entity_create_access().
+ */
+function usda_ars_groups_entity_create_access(AccountInterface $account, array $context, $entity_bundle): AccessResultInterface {
+  // Media library opener routes.
+  $route_names = [
+    'media_library.ui',
+    'view.media_library.widget',
+    'view.media_library.widget_table',
+    'entity.node.edit_form'
+  ];
+  if (in_array($context['entity_type_id'], ['group', 'media', 'node'])
+    && in_array(\Drupal::routeMatch()->getRouteName(), $route_names)) {
+
+    if (isset($context['media_library_state'])) {
+      return \Drupal::service('usda_ars_groups.media_library_opener_decorator')
+        ->checkAccess($context['media_library_state'], $account, $context, $entity_bundle);
+    }
+
+    $group = \Drupal::service('usda_ars_groups.media_library_opener_decorator')->getGroup();
+    if (empty($group)) {
+      return AccessResult::neutral();
+    }
+
+    // Bypass for superuser or permission.
+    if ((int) $account->id() === 1 || $account->hasPermission('bypass group entities access control')) {
+      return AccessResult::allowed();
+    }
+
+    // Collect group IDs the user is a member of.
+    $memberships = GroupMembershipEntity::loadByUser($account);
+    $group_ids = [];
+    foreach ($memberships as $membership) {
+      $user_group = $membership->getGroup();
+      if ($user_group && $user_group->id() == $group->id()) {
+        // If the user has the 'community-owner' role, include all subgroups.
+        $roles = $membership->getRoles();
+        if (isset($roles['hq_office-group_content_editor']) ||
+          isset($roles['headquarters-grp_content_editor']) ||
+          isset($roles['nat_prog_grp-grp_content_editor']) ||
+          isset($roles['nat_progrm-grp_cont_editor']) ||
+          isset($roles['rsch_center-grp_content_edit']) ||
+          isset($roles['resrch_unit-grp_content_editor'])
+        ) {
+          return AccessResult::allowed();
+        }
+      }
+    }
+  }
+
+  return AccessResult::neutral();
 }
