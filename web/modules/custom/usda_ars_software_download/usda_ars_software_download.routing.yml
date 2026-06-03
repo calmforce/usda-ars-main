@@ -20,4 +20,4 @@ usda_ars_software_download.report:
     _title: 'Software Download Report'
     _controller: '\Drupal\usda_ars_software_download\Controller\UsdaArsSoftwareDownloadController'
   requirements:
-    _permission: 'create software media'
+    _role: 'authenticated'
