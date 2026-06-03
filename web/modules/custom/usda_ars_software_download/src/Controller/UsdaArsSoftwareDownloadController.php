@@ -36,12 +36,13 @@ final class UsdaArsSoftwareDownloadController extends ControllerBase {
 
     if (!empty($sids)) {
       $submissions = $submission_storage->loadMultiple($sids);
+      $header = [];
+      $rows = [];
       /** @var Drupal\webform\Entity\WebformSubmission $submissions */
 
       foreach ($submissions as $submission) {
         // Get all webform submission field values as an associative array.
         $data = $submission->getData();
-
         if (is_numeric($data['media_id'])) {
           $media_id = $data['media_id'];
           $media_item = \Drupal::entityTypeManager()->getStorage('media')->load($media_id);
