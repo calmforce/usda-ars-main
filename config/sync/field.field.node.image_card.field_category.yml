@@ -12,7 +12,7 @@ entity_type: node
 bundle: image_card
 label: Category
 description: "Image Card Category, such as 'Research', 'Agency', 'About Us'"
-required: false
+required: true
 translatable: false
 default_value: {  }
 default_value_callback: ''
