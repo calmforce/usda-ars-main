@@ -15,9 +15,9 @@ usda_ars_software_download.download:
     media_id: \d+
 
 usda_ars_software_download.report:
-  path: '/admin/structure/webform/manage/download_form/report'
+  path: '/user/{user}/software-download/report'
   defaults:
-    _title: 'Software Downloads Report'
+    _title: 'Software Download Report'
     _controller: '\Drupal\usda_ars_software_download\Controller\UsdaArsSoftwareDownloadController'
   requirements:
     _permission: 'create software media'
