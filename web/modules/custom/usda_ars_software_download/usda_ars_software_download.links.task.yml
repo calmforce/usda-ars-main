@@ -1,0 +1,5 @@
+usda_ars_software_download.user.content_task:
+  title: 'Software Download Report'
+  route_name: usda_ars_software_download.report
+  base_route: entity.user.canonical
+  weight: 1
