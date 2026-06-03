@@ -47,7 +47,7 @@ setTimeout(function () {
       });
     }
     if ($headerLocationName.length > 0) {
-      $headerLocationName.css('padding-left', '75px');
+      $headerLocationName.css('padding-left', '20px');
     }
   } else {
     var $searchForm = jQuery('#search-block-form');

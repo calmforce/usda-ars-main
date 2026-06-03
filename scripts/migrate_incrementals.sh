@@ -56,33 +56,28 @@ function migrate_import() {
   if [[ $select == '2' ]] || [[ $1 == 'import' ]]; then
     migrate_check_app_path
     
-    echo "Importing people:"
+    echo "Starting incremental migrations:"    
     # shellcheck disable=all
-    "$app_root/vendor/bin/drush" php:eval \
-    '$app_root = getenv("app_root");
-    $import = shell_exec("$app_root/vendor/bin/drush migrate:import aris_people_update 2>&1");
-    $log = sprintf("Incremental migration of People: %s", $import);
-    print $log;
-    \Drupal::logger("usda_ars_migrate")->info($log);' || true
+    "$app_root/vendor/bin/drush" php:eval '
+      $doc_root = getenv("app_root");
+      $sources = [
+        "people" => "People",
+        "projects" => "Projects",
+        "pubs" => "Publications",
+      ];
 
-    echo "Importing projects:"
-    # shellcheck disable=all
-    "$app_root/vendor/bin/drush" php:eval \
-    '$app_root = getenv("app_root");
-    $import = shell_exec("$app_root/vendor/bin/drush migrate:import aris_projects_update 2>&1");
-    $log = sprintf("Incremental migration of Projects: %s", $import);
-    print $log;
-    \Drupal::logger("usda_ars_migrate")->info($log);' || true
+      foreach ($sources as $key => $source) {
+        echo "Importing $source:";
+        $import = shell_exec("$doc_root/vendor/bin/drush migrate:import aris_" . $key . "_update 2>&1");
+        $import_log = sprintf("Incremental migration of %s: %s", $source, $import);
 
-    echo "Importing publications:"
-    # shellcheck disable=all
-    "$app_root/vendor/bin/drush" php:eval \
-    '$app_root = getenv("app_root");
-    $import = shell_exec("$app_root/vendor/bin/drush migrate:import aris_pubs_update 2>&1");
-    $log = sprintf("Incremental migration of Publications: %s", $import);
-    print $log;
-    \Drupal::logger("usda_ars_migrate")->info($log);' || true
-
+        echo "Indexing imported $source:";
+        $index = shell_exec("$doc_root/vendor/bin/drush usda-aris:index-datasource aris_public_data aris:aris_" . $key . " --no-reset --yes 2>&1");
+        $index_log = sprintf("Indexed %s: %s", $source, $index);
+        $log = sprintf("%s\n%s", $import_log, $index_log);
+        print $log;
+        \Drupal::logger("usda_ars_migrate")->info($log);
+      };' || true
     echo "Drupal Recent Logs (Watchdog) have been created."
   fi
 }

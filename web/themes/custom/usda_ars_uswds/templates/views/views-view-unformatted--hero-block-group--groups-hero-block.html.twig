@@ -60,7 +60,8 @@
   {# Set link details for the hero button #}
   {% set link_uri = row.content['#row']._entity.field_hero_link.entity.field_hero_link.value.0.uri %}
   {% set link_title = row.content['#row']._entity.field_hero_link.entity.field_hero_link.value.0.title %}
-  {% set internal_path = link_uri|replace({'internal:': ''}) %}
+ 
+  {% set internal_path = link_uri|replace({'entity:': '/'})  %}
 
   {% set check_hero_callout_value = row.content['#row']._entity.field_hero_callout.value %}
 
@@ -71,7 +72,7 @@
         <div class="grid-container">
           <div class="usa-hero__callout">
             <h1 class="usa-hero__heading">{{ row.content['#row']._entity.field_hero_callout.value }}</h1>
-            <a class="usa-button" href="{{ internal_path }}">{{ link_title }}</a>
+                  <a class="usa-button" href="{{ internal_path }}">{{ link_title }}</a>
           </div>
         </div>
       </div>
