@@ -42,15 +42,22 @@ trait ArsGroupBlockTrait {
    *
    * @return void
    */
-  protected function setGroupFromRoute() {
+  public function setGroupFromRoute() {
     // Get Group ID from path.
     $route_match = \Drupal::routeMatch();
     $route_name = $route_match->getRouteName();
     if (empty($route_name) || $route_name == 'system.404') {
       return;
     }
-    if (in_array($route_name, ['entity.group.canonical', 'entity.node.canonical'])) {
-      if ($route_name == 'entity.group.canonical') {
+    if (in_array($route_name, [
+      'entity.group.canonical',
+      'entity.node.canonical',
+      'entity.node.edit_form',
+      'entity.node.add',
+      'entity.group.edit_form',
+      'entity.group.add',
+      ])) {
+      if (str_contains($route_name, 'entity.group')) {
         $group = $route_match->getParameter('group');
       }
       else {

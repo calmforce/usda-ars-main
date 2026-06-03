@@ -10,6 +10,7 @@ use Drupal\group\Entity\GroupInterface;
 use Drupal\group\Entity\GroupRelationship;
 use Drupal\media_library\MediaLibraryOpenerInterface;
 use Drupal\media_library\MediaLibraryState;
+use Drupal\usda_ars_groups\ArsGroupBlockTrait;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Drupal\Core\Routing\RouteProviderInterface;
 use Drupal\Core\Path\CurrentPathStack;
@@ -18,6 +19,8 @@ use Drupal\Core\Path\CurrentPathStack;
  * Decorates the media library opener for field widgets to support Groups.
  */
 class GroupMediaLibraryOpener implements MediaLibraryOpenerInterface {
+
+  use ArsGroupBlockTrait;
 
   /**
    * The decorated service.
@@ -74,6 +77,8 @@ class GroupMediaLibraryOpener implements MediaLibraryOpenerInterface {
     $this->requestStack = $request_stack;
     $this->routeProvider = $route_provider;
     $this->currentPath = $current_path;
+    // Calling ArsGroupBlockTrait function.
+    $this->setGroupFromRoute();
   }
 
   /**
@@ -239,6 +244,36 @@ class GroupMediaLibraryOpener implements MediaLibraryOpenerInterface {
    */
   public function getSelectionResponse(MediaLibraryState $state, array $selected_ids) {
     return $this->innerService->getSelectionResponse($state, $selected_ids);
+  }
+
+  /**
+   * Provides Group ID found from the route.
+   *
+   * @return integer|null
+   *   The Group ID if found.
+   */
+  public function getGroupID(): ?int {
+    if (empty($this->group)) {
+      return NULL;
+    }
+    else {
+      return $this->group->id();
+    }
+  }
+
+  /**
+   * Provides Group found from the route.
+   *
+   * @return integer|null
+   *   The Group if found.
+   */
+  public function getGroup(): GroupInterface|null {
+    if (empty($this->group)) {
+      return NULL;
+    }
+    else {
+      return $this->group;
+    }
   }
 
 }
