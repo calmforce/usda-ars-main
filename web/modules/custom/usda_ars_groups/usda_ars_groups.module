@@ -318,6 +318,33 @@ function usda_ars_groups_form_alter(array &$form, \Drupal\Core\Form\FormStateInt
       }
     }
   }
+
+  // Ensure that our custom opener parameters (group_id) are preserved in the
+  // AJAX URL of the "Insert selected" button in the Media Library.
+  if (strpos($form_id, 'views_form_media_library_widget') !== FALSE) {
+    $request = \Drupal::request();
+    $opener_parameters = $request->query->all('media_library_opener_parameters');
+    $group_id = $opener_parameters['group_id'] ?? NULL;
+
+    if (isset($form['actions']['submit']['#ajax']['options']['query'])) {
+      if ($group_id) {
+        $form['actions']['submit']['#ajax']['options']['query']['media_library_opener_parameters'] = $opener_parameters;
+        try {
+          $state = \Drupal\media_library\MediaLibraryState::create(
+            $request->query->get('media_library_opener_id'),
+            $request->query->all('media_library_allowed_types'),
+            $request->query->get('media_library_selected_type'),
+            $request->query->get('media_library_remaining'),
+            $opener_parameters
+          );
+          $form['actions']['submit']['#ajax']['options']['query']['hash'] = $state->getHash();
+        }
+        catch (\Exception $e) {
+          \Drupal::logger('usda_ars_groups')->error('Error updating Media Library AJAX hash: @msg', ['@msg' => $e->getMessage()]);
+        }
+      }
+    }
+  }
 }
 
 /**
@@ -435,6 +462,13 @@ function usda_ars_groups_field_widget_complete_media_library_widget_form_alter(&
       );
 
       $field_widget_form['widget']['open_button']['#media_library_state'] = $new_state;
+
+      // Update the AJAX URL for the open button to include the new hash and
+      // parameters.
+      if (isset($field_widget_form['widget']['open_button']['#ajax']['options']['query'])) {
+        $field_widget_form['widget']['open_button']['#ajax']['options']['query']['media_library_opener_parameters'] = $opener_parameters;
+        $field_widget_form['widget']['open_button']['#ajax']['options']['query']['hash'] = $new_state->getHash();
+      }
     }
   }
 }
@@ -452,13 +486,18 @@ function usda_ars_groups_views_pre_view(ViewExecutable $view, $display_id, array
     if (empty($group_id)) {
       return;
     }
-    $args[] = $group_id;
+    // If the view already has the correct number of arguments, don't add more.
+    // The first argument is the media type ID. The second is our group ID.
+    if (count($args) < 2) {
+      $args[1] = $group_id;
+    }
   }
 }
 
 /**
  * Implements hook_entity_create_access().
  */
+
 function usda_ars_groups_entity_create_access(AccountInterface $account, array $context, $entity_bundle): AccessResultInterface {
   // Media library opener routes.
   $route_names = [
@@ -467,8 +506,11 @@ function usda_ars_groups_entity_create_access(AccountInterface $account, array $
     'view.media_library.widget_table',
     'entity.node.edit_form'
   ];
+
+  $route_name = \Drupal::routeMatch()->getRouteName();
+
   if (in_array($context['entity_type_id'], ['group', 'media', 'node'])
-    && in_array(\Drupal::routeMatch()->getRouteName(), $route_names)) {
+    && in_array($route_name, $route_names)) {
 
     if (isset($context['media_library_state'])) {
       return \Drupal::service('usda_ars_groups.media_library_opener_decorator')
@@ -508,3 +550,4 @@ function usda_ars_groups_entity_create_access(AccountInterface $account, array $
 
   return AccessResult::neutral();
 }
+
