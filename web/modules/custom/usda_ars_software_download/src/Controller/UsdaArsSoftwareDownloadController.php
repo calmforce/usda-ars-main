@@ -32,6 +32,7 @@ final class UsdaArsSoftwareDownloadController extends ControllerBase {
     $submission_storage = \Drupal::entityTypeManager()->getStorage('webform_submission');
     $query = $submission_storage->getQuery()
       ->condition('webform_id', 'download_form')
+      ->sort('created', 'DESC')
       ->accessCheck(FALSE);
     $sids = $query->execute();
 
@@ -71,11 +72,15 @@ final class UsdaArsSoftwareDownloadController extends ControllerBase {
       '#theme' => 'table',
       '#caption' => t('Software download requests for software media that is owned by your account.'),
       '#header' => $header,
+      '#responsive' => TRUE,
       '#rows' => $rows,
       '#attributes' => [
-        'class' => ['my-custom-table-class'],
+        'class' => [
+          'usa-table',
+          'usa-table--striped',
+        ],
       ],
-      '#empty' => t('No data available.'),
+      '#empty' => t('No submissions found.'),
     ];
 
     return $table;

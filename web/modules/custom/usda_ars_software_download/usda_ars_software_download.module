@@ -129,3 +129,16 @@ function usda_ars_software_download_entity_access(EntityInterface $entity, $oper
   }
   return AccessResult::neutral();
 }
+
+/**
+ * Implements template_preprocess_block().
+ */
+function usda_ars_software_download_preprocess_block__usda_ars_uswds_content(&$vars) {
+  // @todo: temporary until a template is created.
+  // Make the software download report table scrollable.
+  $current_path = \Drupal::service('path.current')->getPath();
+
+  if (str_contains($current_path, '/software-download/report')) {
+    $vars['attributes']['class'][] = 'usa-table-container--scrollable';
+  }
+}

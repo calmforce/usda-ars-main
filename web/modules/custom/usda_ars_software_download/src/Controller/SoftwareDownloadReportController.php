@@ -27,6 +27,7 @@ final class SoftwareDownloadReportController extends ControllerBase {
     $submission_storage = \Drupal::entityTypeManager()->getStorage('webform_submission');
     $query = $submission_storage->getQuery()
       ->condition('webform_id', 'download_form')
+      ->sort('created', 'DESC')
       ->accessCheck(FALSE);
     $sids = $query->execute();
 
@@ -62,13 +63,17 @@ final class SoftwareDownloadReportController extends ControllerBase {
           '@media_name' => $media->getName(),
           '@media_owner' => $media_owner,
         ]),
+      '#responsive' => TRUE,
       '#header' => $header,
       '#description' => 'test',
       '#rows' => $rows,
       '#attributes' => [
-        'class' => ['my-custom-table-class'],
+        'class' => [
+          'usa-table',
+          'usa-table--striped',
+        ],
       ],
-      '#empty' => t('No data available.'),
+      '#empty' => t('No submissions found.'),
     ];
 
     return $table;
