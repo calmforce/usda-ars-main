@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\usda_ars_software_download\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
+use Drupal\media\Entity\Media;
 
 /**
  * Returns responses for USDA ARS Software Download routes.
@@ -36,17 +37,17 @@ final class UsdaArsSoftwareDownloadController extends ControllerBase {
 
     if (!empty($sids)) {
       $submissions = $submission_storage->loadMultiple($sids);
+      /** @var Drupal\webform\Entity\WebformSubmission $submissions */
       $header = [];
       $rows = [];
-      /** @var Drupal\webform\Entity\WebformSubmission $submissions */
 
+      // Get all webform submission field values as an associative array.
       foreach ($submissions as $submission) {
-        // Get all webform submission field values as an associative array.
         $data = $submission->getData();
+
         if (is_numeric($data['media_id'])) {
           $media_id = $data['media_id'];
-          $media_item = \Drupal::entityTypeManager()->getStorage('media')->load($media_id);
-          /** @var Drupal\media\Entity\Media $media_item */
+          $media_item = Media::load($media_id);
           $owner_id = $media_item->getOwnerId();
 
           if ($owner_id == \Drupal::currentUser()->id()) {
