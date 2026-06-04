@@ -753,7 +753,7 @@ display:
           entity_type: media
           entity_field: mid
           plugin_id: field
-          label: ID
+          label: Software
           exclude: false
           alter:
             alter_text: true
