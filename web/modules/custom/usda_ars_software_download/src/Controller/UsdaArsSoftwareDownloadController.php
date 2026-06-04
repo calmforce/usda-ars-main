@@ -18,7 +18,7 @@ final class UsdaArsSoftwareDownloadController extends ControllerBase {
   public function __invoke(): array {
     $build['content'] = [
       '#type' => 'item',
-      '#markup' => sprintf('<b>%s</b>', t('Software Download Requests:')),
+      '#markup' => sprintf('<h4>%s</h4>', t('Software Download Requests:')),
     ];
     $build['table'] = $this->querySoftwareDownloads();
 
@@ -69,6 +69,7 @@ final class UsdaArsSoftwareDownloadController extends ControllerBase {
 
     $table['table'] = [
       '#theme' => 'table',
+      '#caption' => t('Software download requests for software media that is owned by your account.'),
       '#header' => $header,
       '#rows' => $rows,
       '#attributes' => [
