@@ -319,32 +319,6 @@ function usda_ars_groups_form_alter(array &$form, \Drupal\Core\Form\FormStateInt
     }
   }
 
-  // Ensure that our custom opener parameters (group_id) are preserved in the
-  // AJAX URL of the "Insert selected" button in the Media Library.
-  if (strpos($form_id, 'views_form_media_library_widget') !== FALSE) {
-    $request = \Drupal::request();
-    $opener_parameters = $request->query->all('media_library_opener_parameters');
-    $group_id = $opener_parameters['group_id'] ?? NULL;
-
-    if (isset($form['actions']['submit']['#ajax']['options']['query'])) {
-      if ($group_id) {
-        $form['actions']['submit']['#ajax']['options']['query']['media_library_opener_parameters'] = $opener_parameters;
-        try {
-          $state = \Drupal\media_library\MediaLibraryState::create(
-            $request->query->get('media_library_opener_id'),
-            $request->query->all('media_library_allowed_types'),
-            $request->query->get('media_library_selected_type'),
-            $request->query->get('media_library_remaining'),
-            $opener_parameters
-          );
-          $form['actions']['submit']['#ajax']['options']['query']['hash'] = $state->getHash();
-        }
-        catch (\Exception $e) {
-          \Drupal::logger('usda_ars_groups')->error('Error updating Media Library AJAX hash: @msg', ['@msg' => $e->getMessage()]);
-        }
-      }
-    }
-  }
 }
 
 /**
