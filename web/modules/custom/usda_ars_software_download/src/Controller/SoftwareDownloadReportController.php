@@ -36,11 +36,12 @@ final class SoftwareDownloadReportController extends ControllerBase {
       $submissions = $submission_storage->loadMultiple($sids);
       /** @var Drupal\webform\Entity\WebformSubmission $submissions */
 
+      // Get all webform submission field values as an associative array.
       foreach ($submissions as $submission) {
-        // Get all webform submission field values as an associative array.
         $data = $submission->getData();
         if (is_numeric($data['media_id'])) {
           $media_id = $data['media_id'];
+
           if ($media_id == $mid) {
             $header = array_map('ucfirst', array_keys($data));
             $header['sid'] = 'SID';
@@ -56,7 +57,11 @@ final class SoftwareDownloadReportController extends ControllerBase {
 
     $table['table'] = [
       '#theme' => 'table',
-      '#caption' => t('Downloads for @media_name. Owned by @media_owner.', ['@media_name' => $media->getName(), '@media_owner' => $media_owner]),
+      '#caption' => t(
+        'Downloads for @media_name. Owned by @media_owner.', [
+          '@media_name' => $media->getName(),
+          '@media_owner' => $media_owner,
+        ]),
       '#header' => $header,
       '#description' => 'test',
       '#rows' => $rows,
