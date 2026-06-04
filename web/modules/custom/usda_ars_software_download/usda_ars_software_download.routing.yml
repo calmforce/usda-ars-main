@@ -15,7 +15,7 @@ usda_ars_software_download.download:
     media_id: \d+
 
 usda_ars_software_download.report:
-  path: '/user/{user}/software-download/report'
+  path: '/group/{group}/software-download/report'
   defaults:
     _title: 'Software Download Report'
     _controller: '\Drupal\usda_ars_software_download\Controller\UsdaArsSoftwareDownloadController'
