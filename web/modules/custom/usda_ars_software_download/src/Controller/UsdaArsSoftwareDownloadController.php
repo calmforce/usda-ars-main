@@ -50,7 +50,7 @@ final class UsdaArsSoftwareDownloadController extends ControllerBase {
           $owner_id = $media_item->getOwnerId();
 
           if ($owner_id == \Drupal::currentUser()->id()) {
-            $header = array_keys($data);
+            $header = array_map('ucfirst', array_keys($data));
             $header['sid'] = 'SID';
             $header['media_name'] = 'Media';
             $header['recipients'] = 'Notification Recipients';
