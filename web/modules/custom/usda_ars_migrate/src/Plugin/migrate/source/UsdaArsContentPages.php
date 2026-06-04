@@ -49,7 +49,7 @@ class UsdaArsContentPages extends UsdaArsSource {
     // Parent has to be published as well.
     $query->condition('pd.published', 1);
     $query->distinct();
-    $query->condition('c.nodeId', [249016, 244562], 'NOT IN');
+    $query->condition('c.nodeId', [249016, 244562, 190999, 188980, 188984, 188994, 223126], 'NOT IN');
     $or_condition = new Condition('OR');
     $or_condition->condition('u.Url', '%/oc/images/photos/%', 'NOT LIKE');
     $or_condition->isNull('u.Url');
