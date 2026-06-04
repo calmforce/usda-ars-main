@@ -42,7 +42,7 @@ final class SoftwareDownloadReportController extends ControllerBase {
         if (is_numeric($data['media_id'])) {
           $media_id = $data['media_id'];
           if ($media_id == $mid) {
-            $header = array_keys($data);
+            $header = array_map('ucfirst', array_keys($data));
             $header['sid'] = 'SID';
             $header['created_date'] = 'Request Created';
 
