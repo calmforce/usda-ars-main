@@ -410,10 +410,10 @@ function usda_ars_groups_user_view_alter(array &$build, UserInterface $account, 
 /**
  * Implements hook_field_widget_complete_media_library_widget_form_alter().
  */
-function usda_ars_groups_field_widget_complete_media_library_widget_form_alter(&$field_widget_form, FormStateInterface $form_state, $context) {
-  if (isset($field_widget_form['widget']['open_button']['#media_library_state'])) {
-    /** @var \Drupal\media_library\MediaLibraryState $state */
-    $state = $field_widget_form['widget']['open_button']['#media_library_state'];
+//function usda_ars_groups_field_widget_complete_media_library_widget_form_alter(&$field_widget_form, FormStateInterface $form_state, $context) {
+  //if (isset($field_widget_form['widget']['open_button']['#media_library_state'])) {
+  //  /** @var \Drupal\media_library\MediaLibraryState $state */
+/*    $state = $field_widget_form['widget']['open_button']['#media_library_state'];
 
     // If the group_id is already set, we don't need to do anything.
     $opener_parameters = $state->getOpenerParameters();
@@ -472,15 +472,15 @@ function usda_ars_groups_field_widget_complete_media_library_widget_form_alter(&
     }
   }
 }
-
+*/
 /**
  * Implements hook_views_pre_view().
  */
-function usda_ars_groups_views_pre_view(ViewExecutable $view, $display_id, array &$args) {
+//function usda_ars_groups_views_pre_view(ViewExecutable $view, $display_id, array &$args) {
 
   // Modify contextual filters for media_library view to restrict media list
   // by group media.
-
+/*
   if ($view->id() == 'media_library' && in_array($display_id, ['widget_table', 'widget'])) {
     $group_id = \Drupal::service('usda_ars_groups.media_library_opener_decorator')->getGroupID();
     if (empty($group_id)) {
@@ -491,20 +491,20 @@ function usda_ars_groups_views_pre_view(ViewExecutable $view, $display_id, array
     if (count($args) < 2) {
       $args[1] = $group_id;
     }
-  }
-}
+  }*/
+//}
 
 /**
  * Implements hook_entity_create_access().
  */
-
 function usda_ars_groups_entity_create_access(AccountInterface $account, array $context, $entity_bundle): AccessResultInterface {
   // Media library opener routes.
   $route_names = [
     'media_library.ui',
     'view.media_library.widget',
     'view.media_library.widget_table',
-    'entity.node.edit_form'
+    'entity.node.edit_form',
+    'entity.group_relationship.create_form',
   ];
 
   $route_name = \Drupal::routeMatch()->getRouteName();
@@ -517,10 +517,10 @@ function usda_ars_groups_entity_create_access(AccountInterface $account, array $
         ->checkAccess($context['media_library_state'], $account, $context, $entity_bundle);
     }
 
-    $group = \Drupal::service('usda_ars_groups.media_library_opener_decorator')->getGroup();
-    if (empty($group)) {
+   $group_id = \Drupal::service('usda_ars_groups.media_library_opener_decorator')->getGroupID();
+/*    if (empty($group)) {
       return AccessResult::neutral();
-    }
+    }*/
 
     // Bypass for superuser or permission.
     if ((int) $account->id() === 1 || $account->hasPermission('bypass group entities access control')) {
@@ -529,11 +529,11 @@ function usda_ars_groups_entity_create_access(AccountInterface $account, array $
 
     // Collect group IDs the user is a member of.
     $memberships = GroupMembershipEntity::loadByUser($account);
-    $group_ids = [];
     foreach ($memberships as $membership) {
       $user_group = $membership->getGroup();
-      if ($user_group && $user_group->id() == $group->id()) {
-        // If the user has the 'community-owner' role, include all subgroups.
+      if (($group_id && $user_group && $user_group->id() == $group_id)
+        || in_array($route_name,['media_library.ui', 'entity.group_relationship.create_form'])) {
+        // If the user has the 'Content Editor' role, include all subgroups.
         $roles = $membership->getRoles();
         if (isset($roles['hq_office-group_content_editor']) ||
           isset($roles['headquarters-grp_content_editor']) ||
