@@ -56,7 +56,7 @@ final class SoftwareDownloadReportController extends ControllerBase {
 
     $table['table'] = [
       '#theme' => 'table',
-      '#caption' => t('Downloads for @media_name', ['@media_name' => $media->getName()]),
+      '#caption' => t('Downloads for @media_name. Owned by @media_owner.', ['@media_name' => $media->getName(), '@media_owner' => $media_owner]),
       '#header' => $header,
       '#description' => 'test',
       '#rows' => $rows,
