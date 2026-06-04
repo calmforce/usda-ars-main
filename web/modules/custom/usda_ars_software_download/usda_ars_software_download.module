@@ -129,3 +129,8 @@ function usda_ars_software_download_entity_access(EntityInterface $entity, $oper
   }
   return AccessResult::neutral();
 }
+
+function usda_ars_software_download_preprocess_block__usda_ars_uswds_content(&$vars) {
+  $vars['attributes']['class'][] = 'usa-table-container--scrollable';
+  dump($vars);
+}
