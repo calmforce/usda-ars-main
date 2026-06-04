@@ -431,9 +431,6 @@ function usda_ars_groups_entity_create_access(AccountInterface $account, array $
     }
 
    $group_id = \Drupal::service('usda_ars_groups.media_library_opener_decorator')->getGroupID();
-/*    if (empty($group)) {
-      return AccessResult::neutral();
-    }*/
 
     // Bypass for superuser or permission.
     if ((int) $account->id() === 1 || $account->hasPermission('bypass group entities access control')) {
