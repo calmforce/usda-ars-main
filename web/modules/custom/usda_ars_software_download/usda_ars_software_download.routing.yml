@@ -23,9 +23,9 @@ usda_ars_software_download.report:
     _role: 'authenticated'
 
 usda_ars_software_download.software_download_report:
-  path: '/usda-ars-software-download/{mid}/software-download-report'
+  path: '/software-download-report/{mid}'
   defaults:
     _title: 'Software Download Report'
-    _controller: '\Drupal\usda_ars_software_download\Controller\SoftwareDownloadReportController'
+    _controller: '\Drupal\usda_ars_software_download\Controller\SoftwareDownloadReportController::querySoftwareDownloadsReport'
   requirements:
     _role: 'authenticated'
