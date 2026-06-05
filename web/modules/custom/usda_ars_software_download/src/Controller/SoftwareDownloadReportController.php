@@ -74,7 +74,7 @@ final class SoftwareDownloadReportController extends ControllerBase {
       ],
       '#empty' => t('No submissions found.'),
     ];
-    
+
     $table['pager'] = [
       '#type' => 'pager',
     ];
