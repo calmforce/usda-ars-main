@@ -71,7 +71,7 @@
       <div class="usa-hero__container">
         <div class="grid-container">
           <div class="usa-hero__callout">
-            <h1 class="usa-hero__heading">{{ row.content['#row']._entity.field_hero_callout.value }}</h1>
+            <h1 class="usa-hero__heading">{{ row.content['#row']._entity.field_hero_callout.value|raw }}</h1>
                   <a class="usa-button" href="{{ internal_path }}">{{ link_title }}</a>
           </div>
         </div>
