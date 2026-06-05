@@ -80,7 +80,7 @@ p {
 }
 
 ul.research-menu.usa-nav__primary {
-  z-index: 1;
+  z-index: 999;
   position: relative;
   bottom: 2.75em;
   width: 100%;
@@ -441,6 +441,9 @@ ul.research-menu.usa-nav__primary {
   .research-block {
     .grid-gap {
       flex-wrap: nowrap;
+      &div{
+        width: 100%;
+      }
     }
 
     .usa-card__container.ars-is-wired {
@@ -1108,6 +1111,9 @@ table {
   border: 1px solid #999;
   width: 100%;
   text-align: center;
+  li{
+    list-style-type: none;
+  }
 
   tr {
     td {
