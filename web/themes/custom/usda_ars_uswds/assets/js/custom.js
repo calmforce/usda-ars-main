@@ -15,7 +15,7 @@ setTimeout(function () {
     const $parentaboutDiv = jQuery(this).closest('.location-about-us-block-menu');
 
     if ($parentaboutDiv.length) {
-      $parentaboutDiv.find('.dropbutton-wrapper.dropbutton-multiple').addClass('open');
+      $parentaboutDiv.find('.dropbutton-wrapper.dropbutton-multiple').toggleClass('open');
     } else {
       console.info('Class location-about-us-block-menu of Parent div in about us  block not found');
     }
@@ -28,7 +28,7 @@ setTimeout(function () {
     const $parentDiv = jQuery(this).closest('.location-research-block-menu');
 
     if ($parentDiv.length) {
-      $parentDiv.find('.dropbutton-wrapper.dropbutton-multiple').addClass('open');
+      $parentDiv.find('.dropbutton-wrapper.dropbutton-multiple').toggleClass('open');
     } else {
       console.info('Class location-research-block-menu of Parent div in about us  block not found');
     }
