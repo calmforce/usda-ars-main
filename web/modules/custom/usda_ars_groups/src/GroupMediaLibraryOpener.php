@@ -87,6 +87,7 @@ class GroupMediaLibraryOpener implements MediaLibraryOpenerInterface {
   public function checkAccess(MediaLibraryState $state, AccountInterface $account) {
     // First, check if the original opener allows access.
     $access = $this->innerService->checkAccess($state, $account);
+
     if ($access->isAllowed()) {
       return $access;
     }
