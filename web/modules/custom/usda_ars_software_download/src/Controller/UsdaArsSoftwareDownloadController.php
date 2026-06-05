@@ -33,6 +33,7 @@ final class UsdaArsSoftwareDownloadController extends ControllerBase {
     $query = $submission_storage->getQuery()
       ->condition('webform_id', 'download_form')
       ->sort('created', 'DESC')
+      ->pager(10)
       ->accessCheck(FALSE);
     $sids = $query->execute();
 
@@ -81,6 +82,10 @@ final class UsdaArsSoftwareDownloadController extends ControllerBase {
         ],
       ],
       '#empty' => t('No submissions found.'),
+    ];
+
+    $table['pager'] = [
+      '#type' => 'pager',
     ];
 
     return $table;
