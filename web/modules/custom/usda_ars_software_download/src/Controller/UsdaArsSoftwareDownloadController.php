@@ -32,6 +32,7 @@ final class UsdaArsSoftwareDownloadController extends ControllerBase {
     $submission_storage = \Drupal::entityTypeManager()->getStorage('webform_submission');
     $query = $submission_storage->getQuery()
       ->condition('webform_id', 'download_form')
+      ->currentRevision()
       ->sort('created', 'DESC')
       ->accessCheck(FALSE)
       ->pager(10);
