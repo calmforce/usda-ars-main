@@ -28,8 +28,8 @@ final class SoftwareDownloadReportController extends ControllerBase {
     $query = $submission_storage->getQuery()
       ->condition('webform_id', 'download_form')
       ->sort('created', 'DESC')
-      ->pager(10)
-      ->accessCheck(FALSE);
+      ->accessCheck(FALSE)
+      ->pager(10);
     $sids = $query->execute();
 
     if (!empty($sids)) {
@@ -41,18 +41,16 @@ final class SoftwareDownloadReportController extends ControllerBase {
       // Get all webform submission field values as an associative array.
       foreach ($submissions as $submission) {
         $data = $submission->getData();
-        if (is_numeric($data['media_id'])) {
-          $media_id = $data['media_id'];
+        $media_id = $data['media_id'];
 
-          if ($media_id == $mid) {
-            $header = array_map('ucfirst', array_keys($data));
-            $header['sid'] = 'SID';
-            $header['created_date'] = 'Request Created';
+        if ($media_id == $mid) {
+          $header = array_map('ucfirst', array_keys($data));
+          $header['sid'] = 'SID';
+          $header['created_date'] = 'Request Created';
 
-            $data['sid'] = $submission->id();
-            $data['create_date'] = \Drupal::service('date.formatter')->format($submission->get('created')->value, 'custom', 'Y-m-d H:i:s');
-            $rows[] = $data;
-          }
+          $data['sid'] = $submission->id();
+          $data['create_date'] = \Drupal::service('date.formatter')->format($submission->get('created')->value, 'custom', 'Y-m-d H:i:s');
+          $rows[] = $data;
         }
       }
     }
