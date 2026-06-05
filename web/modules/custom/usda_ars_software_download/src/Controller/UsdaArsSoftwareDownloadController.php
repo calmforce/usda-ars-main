@@ -33,39 +33,36 @@ final class UsdaArsSoftwareDownloadController extends ControllerBase {
     $query = $submission_storage->getQuery()
       ->condition('webform_id', 'download_form')
       ->sort('created', 'DESC')
-      ->pager(10)
-      ->accessCheck(FALSE);
+      ->accessCheck(FALSE)
+      ->pager(10);
     $sids = $query->execute();
 
     if (!empty($sids)) {
-      $submissions = $submission_storage->loadMultiple($sids);
-      /** @var Drupal\webform\Entity\WebformSubmission $submissions */
       $header = [];
       $rows = [];
+      $submissions = $submission_storage->loadMultiple($sids);
+      /** @var Drupal\webform\Entity\WebformSubmission $submissions */
 
       // Get all webform submission field values as an associative array.
       foreach ($submissions as $submission) {
         $data = $submission->getData();
+        $media_id = $data['media_id'];
+        $media_item = Media::load($media_id);
+        $owner_id = $media_item->getOwnerId();
 
-        if (is_numeric($data['media_id'])) {
-          $media_id = $data['media_id'];
-          $media_item = Media::load($media_id);
-          $owner_id = $media_item->getOwnerId();
+        if ($owner_id == \Drupal::currentUser()->id()) {
+          $header = array_map('ucfirst', array_keys($data));
+          $header['sid'] = 'SID';
+          $header['media_name'] = 'Media';
+          $header['recipients'] = 'Notification Recipients';
+          $header['created_date'] = 'Request Created';
 
-          if ($owner_id == \Drupal::currentUser()->id()) {
-            $header = array_map('ucfirst', array_keys($data));
-            $header['sid'] = 'SID';
-            $header['media_name'] = 'Media';
-            $header['recipients'] = 'Notification Recipients';
-            $header['created_date'] = 'Request Created';
-
-            $data['sid'] = $submission->id();
-            $data['media_name'] = $media_item->get('name')->value;
-            $data['media_recipient'] = $media_item->get('field_recipients')->value;
-            $data['create_date'] = \Drupal::service('date.formatter')->format($submission->get('created')->value, 'custom', 'Y-m-d H:i:s');
-            $rows[] = $data;
-          }
-        }
+          $data['sid'] = $submission->id();
+          $data['media_name'] = $media_item->get('name')->value;
+          $data['media_recipient'] = $media_item->get('field_recipients')->value;
+          $data['create_date'] = \Drupal::service('date.formatter')->format($submission->get('created')->value, 'custom', 'Y-m-d H:i:s');
+          $rows[] = $data;
+        }        
       }
     }
 
