@@ -21,6 +21,7 @@ usda_ars_software_download.report:
     _controller: '\Drupal\usda_ars_software_download\Controller\UsdaArsSoftwareDownloadController'
   requirements:
     _role: 'authenticated'
+    no_cache: 'TRUE'
 
 usda_ars_software_download.software_download_report:
   path: '/software-download-report/{mid}'
@@ -29,3 +30,4 @@ usda_ars_software_download.software_download_report:
     _controller: '\Drupal\usda_ars_software_download\Controller\SoftwareDownloadReportController::querySoftwareDownloadsReport'
   requirements:
     _role: 'authenticated'
+    no_cache: 'TRUE'
