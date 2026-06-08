@@ -61,7 +61,14 @@
   {% set link_uri = row.content['#row']._entity.field_hero_link.entity.field_hero_link.value.0.uri %}
   {% set link_title = row.content['#row']._entity.field_hero_link.entity.field_hero_link.value.0.title %}
  
-  {% set internal_path = link_uri|replace({'entity:': '/'})  %}
+  {# Handle entity links, internal links, and external URLs #}
+  {% if link_uri starts with 'entity:' %}
+    {% set internal_path = link_uri|replace({'entity:': '/'}) %}
+  {% elseif link_uri starts with 'internal:' %}
+    {% set internal_path = link_uri|replace({'internal:': ''}) %}
+  {% else %}
+    {% set internal_path = link_uri %}
+  {% endif %}
 
   {% set check_hero_callout_value = row.content['#row']._entity.field_hero_callout.value %}
 

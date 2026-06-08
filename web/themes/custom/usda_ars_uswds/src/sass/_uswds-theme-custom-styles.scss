@@ -1215,3 +1215,20 @@ h1.border-title {
     margin-bottom: 1em;
   }
 }
+.menu--account.nav{
+  display: flex;
+    width: 100%;    
+    list-style: none;
+    padding:0px;
+    li{
+      &:first-child {
+        margin-right: 1em;
+        padding-right: 1em;
+        border-right: 1px solid #999;
+      }
+      a {
+        color: #005ea1;
+        
+      }
+    }
+}
