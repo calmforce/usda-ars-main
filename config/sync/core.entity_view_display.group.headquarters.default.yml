@@ -23,6 +23,7 @@ dependencies:
     - views.view.wired_for_sharing_science
     - views.view.x_feed
   content:
+    - 'block_content:content_with_image:2530b948-712a-4e96-9572-be7b4f3dbd54'
     - 'block_content:content_with_image:2f0cccb5-167a-4166-94bf-6df8af14e7e7'
     - 'block_content:content_with_image:cba2376a-d39d-4b99-807c-24625ef335dc'
     - 'block_content:hot_topics_section:ec384061-0f88-4230-b5a9-d104dde26886'
@@ -1803,18 +1804,19 @@ third_party_settings:
           remove_gutters: '1'
           context_mapping: {  }
         components:
-          a8f0ac3a-4fd7-41ad-9fd4-b82107393cf2:
-            uuid: a8f0ac3a-4fd7-41ad-9fd4-b82107393cf2
+          996cb1be-e838-4832-97a6-b328a29d66e0:
+            uuid: 996cb1be-e838-4832-97a6-b328a29d66e0
             region: uswds_region_col_1
             configuration:
-              id: 'views_block:wired_for_sharing_science-block_2'
-              label: ''
-              label_display: visible
-              provider: views
+              id: 'block_content:2530b948-712a-4e96-9572-be7b4f3dbd54'
+              label: 'USDA Research: 150 Years of Innovation and Breakthroughs '
+              label_display: '0'
+              provider: block_content
+              status: true
+              info: ''
+              view_mode: full
               context_mapping: {  }
-              views_label: ''
-              items_per_page: none
-            weight: 2
+            weight: 3
             additional:
               uswds_styles:
                 block_style:
