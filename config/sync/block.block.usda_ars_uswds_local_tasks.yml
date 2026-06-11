@@ -2,6 +2,8 @@ uuid: 83b282fc-386c-4d42-b840-872c41bd36fe
 langcode: en
 status: true
 dependencies:
+  module:
+    - user
   theme:
     - usda_ars_uswds
 _core:
@@ -19,4 +21,11 @@ settings:
   provider: core
   primary: true
   secondary: true
-visibility: {  }
+visibility:
+  user_role:
+    id: user_role
+    negate: false
+    context_mapping:
+      user: '@user.current_user_context:current_user'
+    roles:
+      authenticated: authenticated
