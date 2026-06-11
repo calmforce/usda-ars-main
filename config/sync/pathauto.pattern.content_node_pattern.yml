@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - node.type.article
+    - node.type.image_card
     - node.type.news_article
     - node.type.p_page
     - node.type.page
@@ -22,6 +23,7 @@ selection_criteria:
       node: node
     bundles:
       article: article
+      image_card: image_card
       news_article: news_article
       page: page
       person: person

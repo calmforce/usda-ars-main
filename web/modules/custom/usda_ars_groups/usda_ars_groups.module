@@ -15,7 +15,6 @@ use Drupal\user\UserInterface;
 use Drupal\views\ViewExecutable;
 use Drupal\usda_ars_groups\GroupMediaLibraryOpener;
 use Drupal\usda_ars_groups\LocationCRUDOps;
-use Drupal\usda_ars_groups\GroupAccess;
 
 /**
  * Implements hook_module_implements_alter().
@@ -85,7 +84,7 @@ function usda_ars_groups_group_relationship_delete(GroupRelationshipInterface $e
  */
 function usda_ars_groups_group_relationship_insert(GroupRelationshipInterface $entity) {
 
-  if (in_array($entity->getGroup()->bundle(), ['area', 'city', 'rsch_center'])) {
+  if (in_array($entity->getGroup()->bundle(), ['area', 'city', 'rsch_center', 'resrch_unit'])) {
     \Drupal::service('class_resolver')
       ->getInstanceFromDefinition(LocationCRUDOps::class)
       ->onGroupRelationshipInsert($entity);

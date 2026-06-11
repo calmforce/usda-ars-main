@@ -1,0 +1,17 @@
+uuid: 937abeb3-4079-401e-9707-d24d25ac5385
+langcode: en
+status: true
+dependencies:
+  module:
+    - backup_migrate
+title: 'Run scheduled backups'
+id: backup_migrate_cron
+weight: 0
+module: backup_migrate
+callback: 'backup_migrate#cron'
+scheduler:
+  id: simple
+launcher:
+  id: serial
+logger:
+  id: database

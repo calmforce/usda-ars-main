@@ -215,7 +215,8 @@ class LocationCRUDOps implements ContainerInjectionInterface {
    * @throws \Drupal\Core\Entity\EntityStorageException
    */
   public function onGroupRelationshipInsert(GroupRelationshipInterface $entity) {
-    if (strpos($entity->getPluginId(), 'subgroup:') === 0) {
+    $entity_plugin = $entity->getPluginId();
+    if (str_starts_with($entity_plugin, 'subgroup:') || str_starts_with($entity_plugin, 'group_node:')) {
 
       $parent = $entity->getGroup();
       $child = $entity->getEntity();
@@ -224,18 +225,28 @@ class LocationCRUDOps implements ContainerInjectionInterface {
         'path' => '/group/' . $parent->id(),
       ]);
       $parent_alias = !empty($parent_aliases) ? reset($parent_aliases)->getAlias() : '/group/' . $parent->id() . '/';
-      $child_aliases = $this->pathAliasStorage->loadByProperties([
-        'path' => '/group/' . $child->id(),
-      ]);
+      $child_entity_type = $child->getEntityTypeId();
+      if ($child_entity_type !== 'node') {
+        $child_aliases = $this->pathAliasStorage->loadByProperties([
+          'path' => '/group/' . $child->id(),
+        ]);
+      }
+      else {
+        $child_aliases = $this->pathAliasStorage->loadByProperties([
+          'path' => '/node/' . $child->id(),
+        ]);
+      }
+
       $childPathAlias = !empty($child_aliases) ? reset($child_aliases) : NULL;
       if ($childPathAlias) {
-        $child_alias = !empty($childPathAlias) ? $childPathAlias->getAlias() : '/group/' . $child->id();
+        $default_alias = $child_entity_type == 'group' ? '/group/' . $child->id() : '/node/' . $child->id() ;
+        $child_alias = !empty($childPathAlias) ? $childPathAlias->getAlias() : $default_alias;
         $new_child_alias = $parent_alias . $child_alias;
         $childPathAlias->setAlias($new_child_alias);
         $childPathAlias->save();
       }
       if (in_array($child->bundle(), ['area', 'rsch_center', 'resrch_unit'])) {
-        // Update all related node aliases.
+        // Update all related node aliases for default location content nodes.
         $this->updateGroupNodeAliases($child);
       }
     }
