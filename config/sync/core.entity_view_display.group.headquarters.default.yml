@@ -1810,7 +1810,7 @@ third_party_settings:
             configuration:
               id: 'block_content:2530b948-712a-4e96-9572-be7b4f3dbd54'
               label: 'USDA Research: 150 Years of Innovation and Breakthroughs '
-              label_display: '0'
+              label_display: visible
               provider: block_content
               status: true
               info: ''
