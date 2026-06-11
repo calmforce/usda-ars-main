@@ -274,7 +274,7 @@ display:
           element_wrapper_type: ''
           element_wrapper_class: ''
           element_default_classes: true
-          empty: ''
+          empty: '<img loading="lazy" src="/sites/default/files/2026-05/150YearsNew.jpg" width="480" height="360" alt="No Image">'
           hide_empty: false
           empty_zero: false
           hide_alter_empty: true
