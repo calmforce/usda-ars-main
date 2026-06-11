@@ -1,6 +1,6 @@
 uuid: e5612874-69f4-445d-ab44-e024327c7ee9
 langcode: en
-status: true
+status: false
 dependencies:
   config:
     - filter.format.webform_default

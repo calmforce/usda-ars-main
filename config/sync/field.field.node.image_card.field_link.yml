@@ -13,7 +13,7 @@ entity_type: node
 bundle: image_card
 label: Link
 description: 'Link to internal or external content'
-required: false
+required: true
 translatable: false
 default_value: {  }
 default_value_callback: ''

@@ -7,7 +7,7 @@ dependencies:
 id: group_pattern
 label: 'Group Pattern'
 type: 'canonical_entities:group'
-pattern: '[group:title]'
+pattern: '/[group:title]'
 selection_criteria: {  }
 selection_logic: and
 weight: 0
