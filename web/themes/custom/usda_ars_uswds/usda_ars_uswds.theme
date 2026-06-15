@@ -434,12 +434,30 @@ function usda_ars_uswds_theme_suggestions_form_alter(array &$suggestions, array 
   }
 }
 
-/*
+/**
  * Implements template_preprocess_menu().
  */
 function usda_ars_uswds_preprocess_menu__sidebar_first(array &$vars) {
-  /** @vars \Drupal\system\Entity\Menu $menu **/
   // Add the title to the menu.
   $menu = \Drupal::entityTypeManager()->getStorage('menu')->load($vars['menu_name']);
+  /* @vars \Drupal\system\Entity\Menu $menu */
   $vars['menu_label'] = $menu->label();
+}
+
+/**
+ * Implements template_preocess_node().
+ */
+function usda_ars_uswds_preprocess_node(&$vars) {
+  $node = $vars['node'];
+  /* @var \Drupal\node\Entity\Node $node */
+
+  // Dispaly archive message when the field_archived is checked.
+  switch ($node->getType()) {
+    case 'page':
+    case 'news_article':
+      $archived = $node->get('field_archived')->getString();
+      if ($archived == '1') {
+        $vars['archived_message'] = t('This page has been archived and is being provided for reference purposes only. The page is no longer being updated, and therefore, links on the page may be invalid.');
+      }
+  }
 }
