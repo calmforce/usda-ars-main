@@ -42,7 +42,7 @@ empty_behavior:
   text_format: plain_text
   text: 'News Article Year will be here'
 only_visible_when_facet_source_is_visible: true
-show_only_one_result: false
+show_only_one_result: true
 show_title: false
 processor_configs:
   date_item:
