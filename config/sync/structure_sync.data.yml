@@ -1,5 +1,25 @@
 langcode: en
-blocks: {  }
+blocks:
+  -
+    info: 'USDA Research: 150 Years of Innovation and Breakthroughs '
+    langcode: en
+    uuid: 2530b948-712a-4e96-9572-be7b4f3dbd54
+    bundle: content_with_image
+    revision_id: null
+    rev_id_current: null
+    fields:
+      body:
+        -
+          value: '<div class="join-ars-text-container"><h2 class="join-ars-header text-center text-normal green-underline">USDA Research</h2><h2 class="text-center text-normal"><a class="usa-link" href="https://storymaps.arcgis.com/stories/990e122f9b8a42b2af54bd1f779ebafc">150 Years of Innovation and Breakthroughs&nbsp;</a></h2></div>'
+          summary: ''
+          format: full_html
+      field_background_color:
+        -
+          color: DFE1E2
+          opacity: null
+      field_featured_image:
+        -
+          target_id: '251124'
 menus:
   -
     menu_name: right-header-menu-nav
