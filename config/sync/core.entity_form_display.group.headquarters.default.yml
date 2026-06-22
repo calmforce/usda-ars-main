@@ -12,6 +12,7 @@ dependencies:
     - field.field.group.headquarters.field_modecode
     - field.field.group.headquarters.field_umbraco_node_url
     - field.field.group.headquarters.field_umbraco_path
+    - field.field.group.headquarters.layout_builder__layout
     - field.field.group.headquarters.layout_selection
     - field.field.group.headquarters.subgroup_depth
     - field.field.group.headquarters.subgroup_left
@@ -107,6 +108,7 @@ hidden:
   field_umbraco_node_url: true
   field_umbraco_path: true
   langcode: true
+  layout_builder__layout: true
   subgroup_depth: true
   subgroup_left: true
   subgroup_right: true

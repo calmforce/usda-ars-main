@@ -1,0 +1,21 @@
+uuid: 18dfccc0-f1d4-48bf-a82b-d7ee0eb050f6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.group.layout_builder__layout
+    - group.type.headquarters
+  module:
+    - layout_builder
+id: group.headquarters.layout_builder__layout
+field_name: layout_builder__layout
+entity_type: group
+bundle: headquarters
+label: Layout
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: layout_section

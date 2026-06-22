@@ -1,0 +1,14 @@
+uuid: d137b725-1312-429f-85c5-042cd004ecba
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.homepage_editor
+  module:
+    - user
+id: user_add_role_action.homepage_editor
+label: 'Add the Homepage Editor role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: homepage_editor

@@ -1,0 +1,16 @@
+uuid: 6709e89f-f486-4810-8b1f-ffe84e4fa137
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_display.group.headquarters.default
+  module:
+    - layout_builder
+id: homepage_editor
+label: 'Homepage Editor'
+weight: 5
+is_admin: null
+permissions:
+  - 'configure all headquarters group layout overrides'
+  - 'configure editable headquarters group layout overrides'
+  - 'create and edit custom blocks'

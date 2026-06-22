@@ -1,0 +1,14 @@
+uuid: 206c8dc8-1980-4143-9792-e7d0968bf395
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.homepage_editor
+  module:
+    - user
+id: user_remove_role_action.homepage_editor
+label: 'Remove the Homepage Editor role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: homepage_editor
