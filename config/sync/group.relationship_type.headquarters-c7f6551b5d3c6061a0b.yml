@@ -1,0 +1,17 @@
+uuid: 4af229ae-6216-4e62-974a-fcef474a2062
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.headquarters
+    - node.type.multi_link_card
+  module:
+    - gnode
+    - node
+id: headquarters-c7f6551b5d3c6061a0b
+group_type: headquarters
+content_plugin: 'group_node:multi_link_card'
+plugin_config:
+  group_cardinality: 0
+  entity_cardinality: 1
+  use_creation_wizard: false

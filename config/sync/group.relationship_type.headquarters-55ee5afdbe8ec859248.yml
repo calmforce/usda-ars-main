@@ -1,0 +1,17 @@
+uuid: 8694eca8-e607-4bf4-b132-aa483d2769d1
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.headquarters
+    - taxonomy.vocabulary.news_topics
+  module:
+    - group_term
+    - taxonomy
+id: headquarters-55ee5afdbe8ec859248
+group_type: headquarters
+content_plugin: 'group_term:news_topics'
+plugin_config:
+  group_cardinality: 0
+  entity_cardinality: 1
+  use_creation_wizard: false
